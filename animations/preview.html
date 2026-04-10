@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mamahood — Lottie Preview</title>
+<script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.8/dist/lottie-player.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #2C2419;
+    color: #F6EFE3;
+    padding: 40px 24px;
+  }
+  h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    text-align: center;
+    color: #CC9B8B;
+    font-size: 0.9rem;
+    margin-bottom: 40px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .card {
+    background: #F6EFE3;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .card .label {
+    padding: 16px 20px;
+    color: #2C2419;
+  }
+  .card .label h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+  .card .label p {
+    font-size: 0.8rem;
+    color: #A8613F;
+    margin-top: 4px;
+  }
+  lottie-player {
+    width: 100%;
+    height: 300px;
+    background: #F6EFE3;
+  }
+  .note {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 0.8rem;
+    color: #8B9E7C;
+  }
+</style>
+</head>
+<body>
+
+<h1>Lottie Animation Preview</h1>
+<p class="subtitle">Mamahood — in-app moment animations</p>
+
+<div class="grid">
+
+  <div class="card">
+    <lottie-player
+      src="meet-for-coffee.json"
+      background="#F6EFE3"
+      speed="1"
+      loop
+      autoplay
+    ></lottie-player>
+    <div class="label">
+      <h2>"Meet for coffee"</h2>
+      <p>Two profiles match → a plan card pops up with time & place</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <lottie-player
+      src="your-people-are-close.json"
+      background="#F6EFE3"
+      speed="1"
+      loop
+      autoplay
+    ></lottie-player>
+    <div class="label">
+      <h2>"Your people are close"</h2>
+      <p>Nearby moms appear on a map-like view with connection lines</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <lottie-player
+      src="your-pod.json"
+      background="#F6EFE3"
+      speed="1"
+      loop
+      autoplay
+    ></lottie-player>
+    <div class="label">
+      <h2>"Your pod"</h2>
+      <p>Your small group orbits gently, chat bubbles pop in</p>
+    </div>
+  </div>
+
+</div>
+
+<p class="note">Open this file in a browser (needs internet for lottie-player CDN). Animations loop automatically.</p>
+
+</body>
+</html>

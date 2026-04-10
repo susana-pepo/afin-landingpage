@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Afín logomark — V3-A "Just Dots"
+  ════════════════════════════════════════════════════════════
+  Three kindred figures arranged radially at 0° / 120° / 240°.
+  Each figure: head (r=7, cy=-63) + body (r=18.5, cy=-34).
+  No strokes, no arms, no ring. Six filled circles in three
+  colours. Speaks the same vocabulary as icon-pod.html on
+  the landing.
+
+  COLOURS (hex, not CSS color functions)
+  ────────────────────────────────────────────────────────────
+  SVG's presentation-attribute parser doesn't reliably accept
+  CSS colour functions like oklch() inside fill attributes on
+  every browser, so hex is the universally safe choice for
+  standalone SVG files.
+
+  These hex values match the landing's icon-pod / icon-meet /
+  icon-plan animations exactly, so the mark sits in the same
+  colour family as the animations it appears next to:
+
+    #C07252 → clay   (terracotta, primary)
+    #8B9E7C → sage   (light green)
+    #E8B96F → amber  (warm highlight)
+
+  The canonical OKLCH equivalents (the clay, sage, and amber
+  tokens in landing/css/styles.css) are the right ones to use
+  in HTML/CSS contexts. They are very close to these hex
+  values visually but not bit-exact conversions.
+
+  Decision locked: 2026-04-10 (see Mamahood/CLAUDE.md)
+  Source exploration: Design/logo-afin-v3.html
+  ════════════════════════════════════════════════════════════
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Afín">
+  <title>Afín</title>
+
+  <!-- Figure 1 — clay (primary) -->
+  <g transform="translate(100 100) rotate(0)">
+    <circle cx="0" cy="-63" r="7" fill="#C07252"/>
+    <circle cx="0" cy="-34" r="18.5" fill="#C07252"/>
+  </g>
+
+  <!-- Figure 2 — sage -->
+  <g transform="translate(100 100) rotate(120)">
+    <circle cx="0" cy="-63" r="7" fill="#8B9E7C"/>
+    <circle cx="0" cy="-34" r="18.5" fill="#8B9E7C"/>
+  </g>
+
+  <!-- Figure 3 — amber -->
+  <g transform="translate(100 100) rotate(240)">
+    <circle cx="0" cy="-63" r="7" fill="#E8B96F"/>
+    <circle cx="0" cy="-34" r="18.5" fill="#E8B96F"/>
+  </g>
+</svg>

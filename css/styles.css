@@ -1,0 +1,3479 @@
+/* ==========================================================================
+   Mamahood Landing Page — Styles
+   Design tokens, components, layout, animations
+   ========================================================================== */
+
+/* ==========================================================================
+   Design Tokens — OKLCH earth system
+   ==========================================================================
+   Palette philosophy: warm cream paper with terracotta-led earth accents.
+   All neutrals tinted toward brand hue (~40°, terracotta orange) for
+   subliminal cohesion. Chroma reduced at extreme lightness per OKLCH
+   perceptual-uniformity principles.
+
+   60-30-10: paper dominant, ink/moss supporting, clay (terracotta) rare accent.
+   ========================================================================== */
+
+:root {
+  /* --- Primary palette (OKLCH, semantic names) --- */
+  --paper:        oklch(96%  0.018  78);    /* warm parchment — main surface */
+  --paper-edge:   oklch(92%  0.024  72);    /* slightly deeper surface */
+  --paper-soft:   oklch(98%  0.012  82);    /* input backgrounds, cards */
+
+  --ink:          oklch(18%  0.018  55);    /* warm near-black, primary text */
+  --ink-dim:      oklch(18%  0.018  55 / 0.72);
+  --ink-mute:     oklch(18%  0.018  55 / 0.48);
+  --ink-soft:     oklch(18%  0.018  55 / 0.28);
+  --ink-hair:     oklch(18%  0.018  55 / 0.14);
+  --ink-ghost:    oklch(18%  0.018  55 / 0.06);
+
+  --clay:         oklch(60%  0.138  40);    /* terracotta, primary accent */
+  --clay-deep:    oklch(51%  0.140  38);    /* hover */
+  --clay-darker:  oklch(44%  0.130  36);    /* active */
+  --clay-wash:    oklch(94%  0.032  48);    /* tinted surface */
+
+  --moss:         oklch(38%  0.035  140);   /* dark-section ground */
+  --moss-deep:    oklch(28%  0.032  140);   /* footer-adjacent */
+  --sage:         oklch(66%  0.050  130);   /* lighter green accent */
+
+  --amber:        oklch(80%  0.120  75);    /* accent — count-ups, highlights */
+  --clay-pink:    oklch(74%  0.055  30);    /* soft warm pink */
+
+  --footer-ink:   oklch(22%  0.020  50);    /* warm footer (replaces charcoal) */
+  --footer-dim:   oklch(22%  0.020  50 / 0.45);
+
+  --error:        oklch(55%  0.180  25);    /* warm error red */
+
+  --paper-on-dark:        oklch(96% 0.018 78);
+  --paper-on-dark-dim:    oklch(96% 0.018 78 / 0.72);
+  --paper-on-dark-mute:   oklch(96% 0.018 78 / 0.42);
+  --paper-on-dark-hair:   oklch(96% 0.018 78 / 0.18);
+  --paper-on-dark-ghost:  oklch(96% 0.018 78 / 0.08);
+
+  /* --- Typography — Literata (display serif) + Figtree (body sans) --- */
+  --font-heading: 'Literata', 'Literata Fallback', Georgia, 'Times New Roman', serif;
+  --font-body:    'Figtree', 'Figtree Fallback', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+
+  /* --- Fluid Type Scale (≥1.3× ratio, editorial-grade hero) --- */
+  /* Hero headline: 48–84px is the safe baseline that fits ALL three locales
+     (EN/DE/ES) inside the 35% text column. German ("Muttersein war nie
+     dafür gedacht…") and Spanish ("La maternidad no estaba pensada…") have
+     longer compound words than English and start to break/overflow at
+     >84px. English gets a slightly larger override below for stronger
+     visual hierarchy. */
+  --hero-headline:  clamp(3rem, 5.5vw, 5.25rem);   /* 48–84px (DE/ES safe) */
+  --section-title:  clamp(2.25rem, 4.5vw, 3.75rem); /* 36–60px  */
+  --card-title:     clamp(1.375rem, 2vw,  1.875rem);/* 22–30px  */
+  --body-lg:        clamp(1.0625rem, 1.3vw, 1.25rem); /* 17–20px */
+  --stat-number:    clamp(3.25rem, 9vw,   6rem);    /* 52–96px  */
+  --step-number:    clamp(5rem, 12vw,     8rem);    /* 80–128px */
+  --kicker-size:    clamp(0.75rem, 0.9vw, 0.875rem); /* 12–14px */
+
+  /* --- Spacing (4pt scale w/ 12 and 48 rungs added) --- */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-3:   12px;          /* added — avoids the 8→16 gap */
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-6:   32px;
+  --space-xl:  40px;
+  --space-7:   48px;          /* added */
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 120px;
+  --space-5xl: 160px;
+
+  --section-padding-y: clamp(56px, 10vw, 120px);
+
+  /* --- Border Radius --- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* --- Shadows (OKLCH-tinted, subtle) --- */
+  --shadow-sm:        0 1px 3px oklch(18% 0.018 55 / 0.06);
+  --shadow-md:        0 4px 12px oklch(18% 0.018 55 / 0.08);
+  --shadow-lg:        0 8px 24px oklch(18% 0.018 55 / 0.10);
+  --shadow-card:      0 4px 24px oklch(18% 0.018 55 / 0.08);
+  --shadow-btn:       0 2px 6px oklch(60% 0.138 40 / 0.22);
+  --shadow-btn-hover: 0 6px 18px oklch(60% 0.138 40 / 0.28);
+
+  /* --- Layout --- */
+  --navbar-height: 56px;
+  --measure: 65ch;  /* max body-text width for readability */
+
+  /* --- Transitions --- */
+  --transition-fast: 150ms;
+  --transition-med:  320ms;
+  --ease-out-expo:   cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+/* ---------- Reset & Base ---------- */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  animation: bodyReveal 0s 2s forwards; /* fallback: show after 2s even without JS */
+  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+  text-rendering: optimizeLegibility;
+}
+
+body.js-loaded {
+  opacity: 1;
+  animation: none;
+}
+
+/* Descending z-index: each section paints above the one below,
+   so blobs at the bottom of a section visually overlap the next section.
+   Order: hero → recognition → social-proof → promise → how-it-works → cta */
+.hero          { position: relative; z-index: 7; }
+.recognition   { position: relative; z-index: 6; }
+.social-proof  { position: relative; z-index: 5; }
+.promise       { position: relative; z-index: 4; }
+.how-it-works  { position: relative; z-index: 3; }
+.cta-section   { position: relative; z-index: 1; }
+
+@keyframes bodyReveal {
+  to { opacity: 1; }
+}
+
+img, svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--moss);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--ink-soft);
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+a:hover {
+  color: var(--clay);
+  text-decoration-color: var(--clay);
+}
+
+/* Custom selection color */
+::selection {
+  background: oklch(60% 0.138 40 / 0.22);
+  color: var(--ink);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ink-soft);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-mute);
+}
+
+/* Global focus ring */
+:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+}
+
+
+/* ---------- Screen Reader Only ---------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* ---------- Skip to Content ---------- */
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 200;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: var(--space-sm);
+}
+
+
+/* ---------- Container ---------- */
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+/* Hero uses the same container width as every other section.
+   (Earlier the hero was 1400px — that shifted the hero left-edge 140px
+   further out than the sections below it, creating a visible horizontal
+   misalignment as the user scrolled from hero → promise → social-proof.
+   One width, one left edge, one vertical spine.) */
+
+
+/* ---------- Navbar ---------- */
+
+/* Navbar contents align to the same 1120px container spine as the rest of
+   the page. The bar itself still spans the viewport (for the backdrop-blur
+   sweep), but the logo and language toggle sit on the same left/right edges
+   as the hero + all sections below. */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--navbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  z-index: 100;
+  transition: background-color var(--transition-med) ease, backdrop-filter var(--transition-med) ease, border-color var(--transition-med) ease;
+  border-bottom: 1px solid transparent;
+}
+
+.navbar__inner {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar.scrolled {
+  background-color: oklch(96% 0.018 78 / 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: var(--ink-hair);
+}
+
+.navbar__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 24px;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  font-variation-settings: 'opsz' 36;
+  transition: color var(--transition-fast) ease;
+}
+
+.navbar__logo:hover {
+  color: var(--clay);
+}
+
+
+/* ---------- Language Toggle ---------- */
+
+.lang-toggle {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.lang-toggle__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0 var(--space-3);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--ink-hair);
+  background: transparent;
+  color: var(--ink-dim);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms var(--ease-out-expo);
+}
+
+.lang-toggle__btn[aria-pressed="true"] {
+  background-color: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.lang-toggle__btn:hover:not([aria-pressed="true"]) {
+  border-color: var(--clay);
+  color: var(--clay);
+}
+
+.lang-toggle__btn:active {
+  transform: scale(0.94);
+  transition-duration: 80ms;
+}
+
+.lang-toggle__btn:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 2px;
+}
+
+
+/* ---------- Sections — General ---------- */
+
+.section {
+  padding: var(--section-padding-y) 0;
+}
+
+.section__title {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: var(--section-title);
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+  margin-bottom: var(--space-xl);
+  text-align: center;
+  font-variation-settings: 'opsz' 72;
+  max-width: 22ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+/* ---------- Section Kicker — untranslated Spanish voice-over ---------- */
+/* These stay in Spanish across all three locales. They lean into the brand
+   name ("Afín" = kindred in Spanish) and signal Mediterranean soul. Hard-
+   coded in HTML (not i18n'd) — the point is they DON'T translate. */
+
+.section__kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--kicker-size);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--ink-mute);
+  margin: 0 0 var(--space-md) 0;
+  font-variation-settings: 'opsz' 14;
+  text-transform: none;
+}
+
+.section__kicker::after {
+  content: '';
+  flex: 0 0 48px;
+  height: 1px;
+  background: var(--ink-soft);
+}
+
+.section__kicker--center {
+  justify-content: center;
+}
+
+.section__kicker--center::before {
+  content: '';
+  flex: 0 0 48px;
+  height: 1px;
+  background: var(--ink-soft);
+}
+
+/* On dark sections (moss-background), kicker flips to light ink */
+.section__kicker--light {
+  color: var(--paper-on-dark-mute);
+}
+
+.section__kicker--light::after,
+.section__kicker--light::before {
+  background: var(--paper-on-dark-hair);
+}
+
+/* Recognition section is already dark — its kicker needs the light variant too */
+.recognition .section__kicker {
+  color: var(--paper-on-dark-mute);
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+.recognition .section__kicker::after,
+.recognition .section__kicker::before {
+  background: var(--paper-on-dark-hair);
+}
+
+/* Promise kicker — left-aligned to match .promise__title */
+.promise .section__kicker {
+  justify-content: flex-start;
+}
+
+
+/* ---------- Letter Signature — one quiet line at the bottom of the final CTA ---------- */
+/* Stays in Spanish universally. Acknowledges the 2am use context and gives
+   the page a letter-like close without restructuring. */
+
+.letter-sign {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+  line-height: 1.5;
+  letter-spacing: 0.005em;
+  color: var(--ink-mute);
+  margin: clamp(var(--space-xl), 4vw, var(--space-2xl)) auto 0 auto;
+  max-width: 40ch;
+  text-align: center;
+  font-variation-settings: 'opsz' 18;
+}
+
+
+/* ---------- Hero ---------- */
+
+.hero {
+  /* Exactly one viewport tall. Content is vertically centered inside via
+     flex align-items:center, with padding-top equal to the fixed navbar
+     height (so content clears the navbar but is centered in the REMAINING
+     space below it). This replaces the earlier pattern of adding big extra
+     padding on top + bottom on top of navbar-height, which pushed the
+     content down and created a visible empty band between the navbar and
+     the Afín App masthead. */
+  min-height: 100svh;
+  padding-top: var(--navbar-height);
+  padding-bottom: 0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+/* The .hero is a flex row/column wrapper for vertical centering of its
+   container. Flex children default to content-size, so a `.container` with
+   `max-width: clamp(1120px, 82vw, 1440px)` would stay at its intrinsic
+   content width instead of growing to max-width. Forcing `width: 100%`
+   on the hero's container (capped by max-width via `min()`) makes the
+   container actually fill the available horizontal space on wide viewports,
+   which is what unlocks the wider layout for the hero__content grid below. */
+.hero > .container {
+  width: 100%;
+}
+
+/* Warm radial accent behind hero — ambient clay + sage glow */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 8%;
+  right: -12%;
+  width: 62%;
+  max-width: 900px; /* cap on ultra-wide viewports so the glow doesn't bloom across half the screen */
+  height: 82%;
+  background:
+    radial-gradient(ellipse at center,
+      oklch(60% 0.138 40 / 0.08) 0%,
+      oklch(66% 0.050 130 / 0.04) 42%,
+      transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero__app-name {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  /* Clamp trimmed from 7rem max → 5.75rem (and fluid slope 8vw → 6.8vw) so
+     "Afín App" fits comfortably inside the 40% text column on desktop
+     without awkward wrapping. Still monumental — 48–92px keeps the masthead
+     impact. Was 56–112px when the app-name sat in the full container above
+     the two-column row. */
+  font-size: clamp(3rem, 6.8vw, 5.75rem);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  color: var(--clay);
+  margin-bottom: 0;
+  font-variation-settings: 'opsz' 72;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  font-feature-settings: 'ss01' 1;
+}
+
+/* ---------- Hero: brand mark (editorial colophon) ---------- */
+/* First child of .hero__text. Inherits parent's align-items
+   (center on mobile, flex-start on desktop). Entry animation
+   precedes charReveal — mark settles, then letters cascade.
+   Size deliberately subordinate to both app-name (92px) and
+   headline (88px) — it's a brand stamp, not a heading. */
+/* ---------- Navbar Mark (Afín logo lockup) ---------- */
+
+.navbar__mark {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.hero__app-name .char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.3em);
+  animation: charReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes charReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Hero: dictionary definition ---------- */
+/* Editorial dictionary entry that sits immediately below the hero app name
+   as the second child of .hero__text. Clarifies what "Afín" means from the
+   first frame — the Spanish word, its pronunciation, its part of speech,
+   and the gloss. Typography mirrors real dictionary typesetting: Literata
+   (slightly bold) headword, Literata italic pronunciation + part-of-speech,
+   Figtree body for the gloss. Headword and IPA are identical across locales;
+   pos + gloss are per-locale (i18n.js). No hairline rule — the size drop
+   from the ~90px app name to ~15px body is separation enough. */
+.hero__definition {
+  /* Pull the definition up against the app name. .hero__text has a 24px
+     flex gap between all its children, which is right for headline/subhead/
+     form spacing but too loose between a huge display word and its small
+     meta line. Negative top margin tightens app-name → definition to ~6px
+     (24px gap − 18px = 6px) so they read as a single dictionary masthead
+     block, not two unrelated elements. */
+  margin-top: calc(var(--space-lg) * -0.75);
+  max-width: 56ch;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 0.96vw, 0.9375rem);
+  line-height: 1.65;
+  color: var(--ink-dim);
+}
+
+/* <dt> — the "headword line": a·fín /aˈfin/ adj. */
+.hero__definition-head {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5em;
+  color: var(--ink);
+}
+
+.hero__definition-word {
+  font-family: var(--font-heading);
+  font-weight: 560;
+  font-variation-settings: 'opsz' 18;
+  color: var(--ink);
+  letter-spacing: 0.002em;
+  font-feature-settings: 'ss01' 1;
+}
+
+.hero__definition-ipa {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: 'opsz' 18;
+  color: var(--ink-mute);
+  font-feature-settings: 'kern' 1;
+}
+
+.hero__definition-pos {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: 'opsz' 18;
+  color: var(--ink-mute);
+}
+
+/* <dd> — the gloss line. Figtree body so it reads as "reading content",
+   distinct from the Literata headword above it. */
+.hero__definition-gloss {
+  max-width: 50ch;
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--ink-dim);
+  text-wrap: pretty;
+}
+
+/* Emphasized lead word inside the gloss — the per-locale keystone term
+   ("Kindred" / "Verwandt" / "Afines") that anchors the definition. Stronger
+   weight + full ink color so it stands out against the `--ink-dim` rest of
+   the gloss. Stays Figtree (not Literata) to keep it inside the body-text
+   voice of the gloss, not the dictionary-head voice above. */
+.hero__definition-emph {
+  font-weight: 620;
+  color: var(--ink);
+  letter-spacing: 0.002em;
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  /* Center both children (text block + animation) on the stacked layout.
+     In column flex, align-items: center = horizontal centering. Desktop
+     (1024px+) switches to row, where align-items: center = vertical
+     centering — axis meaning changes with flex-direction automatically. */
+  align-items: center;
+  text-align: center;
+  /* Generous vertical gap between text block and animation on stacked layout.
+     The old 8px (--space-sm) was tighter than the gaps WITHIN .hero__text
+     (24px), making the text→animation transition feel cramped. At 640px the
+     gap reaches ~32px; desktop (1024px+) overrides to its own row-layout gap. */
+  gap: clamp(var(--space-lg), 5vw, var(--space-7));
+  position: relative;
+  z-index: 1;
+}
+
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  /* Center narrower children (form at 420px, subhead at 52ch) within the
+     text block so they sit on the same centerline as the wider headline.
+     Desktop (1024px+) overrides to flex-start for the editorial left-align. */
+  align-items: center;
+  /* Cap text block width so it's proportionate to the phone mock below.
+     Without this, the text fills ~688px on tablet while the phone is 320px
+     (a 2:1 ratio that feels visually heavy on top). 560px narrows the ratio
+     to ~1.75:1, and the shared centerline ties them together. Desktop
+     (1024px+) overrides to max-width: none for the flex-column layout. */
+  max-width: 560px;
+  gap: var(--space-lg);
+}
+
+.hero__animation {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  overflow: visible;
+  /* Center the iframe inside its column when the iframe is height-capped
+     and ends up narrower than the column. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__animation iframe {
+  display: block;
+  /* MOBILE-FIRST: width-driven sizing. The 300px-wide scene content inside
+     the iframe fits naturally at this size with no zoom. On stacked (column)
+     layouts below 1024px, a width-driven iframe gives a predictable phone-
+     preview shape without overflowing or getting clipped by the hero's
+     overflow:hidden. Desktop (1024px+) switches to height-driven + scale(1.6)
+     for the side-by-side layout — see the 1024px+ media query override.
+     Reduced from min(82vw, 320px) → min(68vw, 280px) for more proportionate
+     phone preview on small screens (the old 320px was 87% of a 375px phone,
+     dominating the stacked layout). */
+  width: min(68vw, 280px);
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: 3 / 4;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  transform: scale(1);
+  transform-origin: center center;
+  /* Force compositor layer so the scaled raster is redrawn at target size,
+     not upscaled from the native bitmap. Fixes the soft-text look on WebKit. */
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hero__headline {
+  font-family: var(--font-heading);
+  font-weight: 450;
+  font-size: var(--hero-headline);
+  line-height: 0.98;
+  letter-spacing: -0.028em;
+  color: var(--ink);
+  font-variation-settings: 'opsz' 72;
+  /* max-width removed from base — the 14ch cap was too narrow on tablet
+     (640–1023px), capping the headline at ~350px inside a ~560–820px
+     container while every other text element filled the width. Desktop
+     1024px+ overrides to 16ch for the narrower flex-column. */
+  text-wrap: balance;
+}
+
+/* English-only headline override: a slightly larger clamp (52–88px instead
+   of 48–84px) for stronger visual hierarchy. EN words are shorter than DE/ES
+   compound words ("Motherhood" vs "Muttersein", "lonely" vs "einsam") so EN
+   can carry the bigger size without breaking the line layout in the 40%
+   text column. The :lang() pseudo follows the <html lang> attribute that
+   js/i18n.js updates on language switch — when the user toggles to DE or
+   ES, this override drops away and the safer 84px max from the var kicks
+   back in automatically. */
+.hero__headline:lang(en) {
+  font-size: clamp(3.25rem, 5.7vw, 5.5rem); /* 52–88px (EN only) */
+}
+
+.hero__subhead {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(1rem, 1.4vw, 1.1875rem);
+  line-height: 1.65;
+  color: var(--ink-dim);
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+
+.hero__illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  position: relative;
+}
+
+.hero-illustration {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Scroll indicator */
+.hero__scroll-indicator {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.4;
+  color: inherit;
+  text-decoration: none;
+  animation: scrollBounce 2s ease-in-out 6;
+  transition: opacity var(--transition-fast) ease;
+}
+
+.hero__scroll-indicator:hover {
+  opacity: 0.7;
+}
+
+.hero__scroll-indicator:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--clay);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.hero__scroll-indicator svg {
+  width: 20px;
+  height: 20px;
+  color: var(--ink);
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+
+/* ---------- Animated Hero SVG ---------- */
+
+.hero-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform-origin: center center;
+  animation: heroBreathe 10s ease-in-out 2.5s infinite;
+}
+
+@keyframes heroBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.008); }
+}
+
+.hero-svg__scene {
+  transform-origin: 1039px 1013px;
+  animation: heroOscillate 120s ease-in-out infinite;
+}
+
+@keyframes heroOscillate {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(2deg); }
+  75% { transform: rotate(-2deg); }
+}
+
+.hero-svg__figure-lines {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: heroLinesIn 1.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+.hero-svg__figure--left .hero-svg__figure-lines  { animation-delay: 0.3s; }
+.hero-svg__figure--mid .hero-svg__figure-lines    { animation-delay: 0.6s; }
+.hero-svg__figure--right .hero-svg__figure-lines  { animation-delay: 0.9s; }
+
+@keyframes heroLinesIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-svg__figure-colors {
+  opacity: 0;
+  animation: heroColorsIn 1s ease forwards;
+}
+
+.hero-svg__figure--left .hero-svg__figure-colors  { animation-delay: 0.8s; }
+.hero-svg__figure--mid .hero-svg__figure-colors    { animation-delay: 1.1s; }
+.hero-svg__figure--right .hero-svg__figure-colors  { animation-delay: 1.4s; }
+
+@keyframes heroColorsIn {
+  to { opacity: 1; }
+}
+
+.hero-svg__figure--left {
+  transform-origin: 394px 880px;
+  animation: heroSway1 7s ease-in-out 2s infinite;
+}
+
+@keyframes heroSway1 {
+  0%, 100% { transform: rotate(0deg) translate(0, 0); }
+  25%      { transform: rotate(0.8deg) translate(1.5px, -1px); }
+  50%      { transform: rotate(-0.5deg) translate(-1px, 1.5px); }
+  75%      { transform: rotate(0.3deg) translate(0.5px, -0.5px); }
+}
+
+/* Pause the infinite hero breathe + figure sway when the SVG scrolls off.
+   Class toggled by an IntersectionObserver in main.js. */
+.hero-svg.is-offscreen,
+.hero-svg.is-offscreen .hero-svg__figure--left {
+  animation-play-state: paused;
+}
+
+/* When SVG loads, hide placeholder */
+.hero-illustration:has(.hero-svg) .placeholder-art {
+  display: none;
+}
+
+
+/* ---------- CSS Placeholder Illustrations ---------- */
+
+.placeholder-art {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 4 / 3;
+}
+
+.placeholder-art--hero .shape {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.placeholder-art--hero .shape:nth-child(1) {
+  width: 55%;
+  height: 65%;
+  background: var(--clay);
+  opacity: 0.2;
+  top: 10%;
+  left: 5%;
+}
+
+.placeholder-art--hero .shape:nth-child(2) {
+  width: 40%;
+  height: 50%;
+  background: var(--sage);
+  opacity: 0.25;
+  top: 25%;
+  left: 35%;
+}
+
+.placeholder-art--hero .shape:nth-child(3) {
+  width: 35%;
+  height: 45%;
+  background: var(--amber);
+  opacity: 0.2;
+  top: 5%;
+  right: 5%;
+}
+
+.placeholder-art--hero .shape:nth-child(4) {
+  width: 30%;
+  height: 40%;
+  background: var(--clay-pink);
+  opacity: 0.25;
+  bottom: 10%;
+  left: 25%;
+}
+
+.placeholder-art--hero .shape:nth-child(5) {
+  width: 25%;
+  height: 35%;
+  background: var(--moss);
+  opacity: 0.15;
+  bottom: 15%;
+  right: 15%;
+}
+
+
+
+/* ---------- Waitlist Form ---------- */
+
+.waitlist-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+  max-width: 420px;
+}
+
+.waitlist-form__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.waitlist-form__input {
+  width: 100%;
+  height: 52px;
+  padding: 14px 20px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--paper-soft);
+  border: 1px solid var(--ink-hair);
+  border-radius: var(--radius-full);
+  outline: none;
+  box-shadow: inset 0 1px 2px oklch(18% 0.018 55 / 0.04);
+  transition: border-color var(--transition-fast) ease, box-shadow var(--transition-fast) ease;
+}
+
+.waitlist-form__input::placeholder {
+  color: var(--ink-mute);
+}
+
+.waitlist-form__input:hover {
+  border-color: var(--ink-soft);
+}
+
+.waitlist-form__input:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px oklch(18% 0.018 55 / 0.08);
+}
+
+.waitlist-form__input.has-error {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px oklch(55% 0.180 25 / 0.10);
+}
+
+.waitlist-form__input.has-error:focus {
+  border-color: var(--error);
+}
+
+/* Error reveal: the old approach was `transition: min-height` which never
+   actually ran (you can't interpolate to auto). Replaced with a pure
+   transform+opacity keyframe that fires whenever the element becomes
+   non-empty. GPU-accelerated, no layout thrash. */
+.waitlist-form__error {
+  font-size: 13px;
+  color: var(--error);
+  padding-left: 20px;
+}
+
+.waitlist-form__error:empty {
+  display: none;
+}
+
+.waitlist-form__error:not(:empty) {
+  animation: errorSlideIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes errorSlideIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.waitlist-form__disclaimer {
+  font-size: 13px;
+  color: var(--ink-mute);
+  padding-left: 4px;
+}
+
+/* Optional field in CTA section */
+.waitlist-form__optional {
+  width: 100%;
+}
+
+.waitlist-form__optional-label {
+  display: block;
+  font-size: 14px;
+  color: var(--ink-dim);
+  margin-bottom: var(--space-sm);
+}
+
+.waitlist-form__optional-tag {
+  color: var(--ink-mute);
+  font-weight: 400;
+}
+
+.waitlist-form__textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 14px 20px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper-soft);
+  border: 1px solid var(--ink-hair);
+  border-radius: var(--radius-md);
+  outline: none;
+  resize: vertical;
+  transition: border-color var(--transition-fast) ease, box-shadow var(--transition-fast) ease;
+}
+
+.waitlist-form__textarea:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px oklch(18% 0.018 55 / 0.08);
+}
+
+
+/* ---------- CTA Button ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 200px;
+  min-height: 48px;
+  padding: 16px 32px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast) ease,
+    color var(--transition-fast) ease,
+    transform var(--transition-fast) var(--ease-out-expo),
+    box-shadow var(--transition-med) var(--ease-out-expo);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn--primary {
+  background-color: var(--clay);
+  color: var(--paper);
+  box-shadow: var(--shadow-btn);
+  position: relative;
+  transition:
+    background-color var(--transition-fast) ease,
+    transform var(--transition-fast) var(--ease-out-expo),
+    box-shadow var(--transition-med) var(--ease-out-expo);
+}
+
+.btn--primary:hover {
+  background-color: var(--clay-deep);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-btn-hover);
+}
+
+.btn--primary:active {
+  background-color: var(--clay-darker);
+  transform: scale(0.97);
+  box-shadow: var(--shadow-sm);
+  transition-duration: 80ms;
+}
+
+.btn--primary:focus-visible {
+  /* Double outline in ink reads cleanly against both the warm hero paper and
+     the footer's dark ink — the semi-transparent clay ring we had before
+     disappeared into the hero radial glow. */
+  outline: 4px double var(--ink);
+  outline-offset: 3px;
+}
+
+.btn--primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn--primary.is-loading {
+  pointer-events: none;
+  position: relative;
+  color: transparent;
+}
+
+.btn--primary.is-loading::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--paper);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ---------- Recognition — Editorial Quiet List ---------- */
+
+.recognition {
+  position: relative;
+  background: var(--moss);
+  padding-top: clamp(32px, 5vw, 60px);
+  padding-bottom: clamp(32px, 5vw, 60px);
+}
+
+.recognition__title {
+  text-align: left;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: var(--space-xl);
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: 'opsz' 72;
+  color: var(--paper-on-dark);
+  letter-spacing: -0.015em;
+}
+
+.recognition__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 640px;
+  margin: 0 auto;
+  counter-reset: recog;
+}
+
+/* Editorial numbered list — numeric counter in the margin, full-width hairline
+   rules between items. No accent stripe (BAN 1). The .is-visible class from
+   the existing IntersectionObserver now drives a subtle top-hairline brighten
+   instead of a left-border reveal. */
+.recognition__item {
+  counter-increment: recog;
+  position: relative;
+  padding: 20px 0 20px 52px;
+  transition: border-top-color 0.45s var(--ease-out-expo);
+}
+
+.recognition__item::before {
+  content: counter(recog, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 24px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--paper-on-dark-mute);
+  font-feature-settings: 'tnum' 1;
+}
+
+.recognition__item + .recognition__item {
+  border-top: 1px solid transparent;
+}
+
+/* Reveal the hairline rule when the item scrolls into view */
+.recognition__item + .recognition__item.is-visible {
+  border-top-color: var(--paper-on-dark-hair);
+}
+
+/* Counter also brightens on reveal for a subtle life cue */
+.recognition__item.is-visible::before {
+  color: var(--paper-on-dark-dim);
+  transition: color 0.6s var(--ease-out-expo);
+}
+
+.recognition__item-icon {
+  display: none;
+}
+
+.recognition__item-title {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: var(--card-title);
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: var(--paper-on-dark);
+  margin-bottom: 6px;
+  font-variation-settings: 'opsz' 48;
+}
+
+.recognition__item-body {
+  font-size: var(--body-lg);
+  line-height: 1.6;
+  color: var(--paper-on-dark-dim);
+  max-width: 52ch;
+}
+
+
+/* ---------- Recognition — Matisse Figure + Text (2-Column) ----------
+   Single Matisse figure (la-nostalgica) on the left, editorial text
+   on the right. 2-column grid at ≥1024px. On mobile, figure hides
+   and text fills the width.
+
+   Dark SVG fills on --moss ground need filter: invert to read as
+   warm cream ghosts — same technique as the social proof figures.
+
+   Content wrapper .recognition__content absorbs the kicker, title,
+   and numbered list so the grid can treat them as a single column. */
+
+.recognition__figure {
+  pointer-events: none;
+  user-select: none;
+  filter: invert(1) sepia(0.1) brightness(0.95);
+  display: none; /* hidden below 1024px */
+}
+
+.recognition__figure img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  will-change: transform;
+}
+
+.js-loaded .recognition__figure {
+  transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Low-opacity target — 4-class specificity beats .js-animate.is-visible (0,3,0) */
+.js-loaded .recognition__figure.recognition__figure--left.is-visible {
+  opacity: 0.12;
+  transform: translateY(0);
+}
+
+@media (min-width: 1024px) {
+  .recognition .container {
+    display: grid;
+    grid-template-columns: minmax(160px, 280px) 1fr;
+    align-items: start;
+    column-gap: clamp(32px, 4vw, 64px);
+  }
+
+  .recognition__figure {
+    display: block;
+  }
+
+  .recognition__figure--left {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .recognition__content {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* Ambient drift — shared keyframes with social proof (spFigureDrift) */
+.recognition__figure.is-visible img {
+  animation: spFigureDrift 20s ease-in-out infinite;
+}
+
+.recognition__figure.is-offscreen img {
+  animation-play-state: paused;
+}
+
+/* Reduced-motion: show at target opacity immediately, no animation.
+   Overrides the global .js-loaded .js-animate { opacity: 1 } rule
+   which would make ghostly figures appear at full brightness. */
+@media (prefers-reduced-motion: reduce) {
+  .js-loaded .recognition__figure {
+    opacity: 0.12 !important;
+    transform: none !important;
+  }
+  .js-loaded .social-proof__figure.social-proof__figure--left {
+    opacity: 0.08 !important;
+    transform: none !important;
+  }
+  .js-loaded .social-proof__figure.social-proof__figure--right {
+    opacity: 0.06 !important;
+    transform: none !important;
+  }
+  .recognition__figure img,
+  .social-proof__figure img {
+    animation: none !important;
+  }
+}
+
+
+/* ---------- Promise — Numbered Editorial Essay ----------
+
+   This block deliberately replaces the earlier "icon + headline + body"
+   row layout. The Promise section is dominated on the left by the 3:4
+   editorial photo carousel; on the right we run a three-movement
+   typographic essay marked by lowercase italic Roman numerals (i / ii /
+   iii) that share vocabulary with the carousel pagination dots.
+
+   Why no icons here anymore: the earlier 140px iframe animation discs
+   pulled the eye away from the photo. The carousel is the section's one
+   visual statement. Numbered prose is the right counter-weight — it
+   reads as the *body of the article* the photograph illustrates, not as
+   a competing feature card grid. The icon-*.html iframes still live in
+   /animations/ and can be reused on a future page.
+*/
+
+section.promise {
+  position: relative;
+  background: var(--moss);
+  /* NO padding override. The Promise section inherits the global
+     --section-padding-y (56–120px) from the .section base rule. The
+     earlier clamp(20px, 3vw, 40px) override starved this section of
+     36–80px of padding per side compared to every other content
+     section — which made "the richest section on the page" also the
+     section with the least breathing room. Restored 2026-04-10 in
+     the Promise + CTA spacing audit. The moss-green ground reads as
+     an editorial plate now that it has a proper margin on all sides,
+     not as a thin band. As a side benefit, the sticky carousel gets
+     more pre-sticky scroll distance before it pins, which lets the
+     photograph settle more gracefully as the reader enters the section. */
+}
+
+.promise__title {
+  text-align: left;
+  color: var(--paper-on-dark);
+  /* Custom larger clamp than --section-title (36–60px). The two-column
+     layout that follows is the body of the article — the title needs to
+     anchor it as a real editorial headline, not a section label. */
+  font-size: clamp(2.5rem, 5vw, 4.25rem); /* 40–68px */
+  line-height: 1.05;
+  font-weight: 450;
+  letter-spacing: -0.022em;
+  /* Bumped from clamp(40, 5vw, 72) → clamp(56, 6.2vw, 96) on 2026-04-10.
+     With the section now inheriting the global 56–120px vertical padding,
+     the title-to-first-row gap also needed to grow to keep the editorial
+     rhythm consistent. 96px max gives the title a proper "chapter opening"
+     shelf before the prose beats start — it's the same breathing logic
+     as the section padding, applied one level down. */
+  margin: 0 0 clamp(56px, 6.2vw, 96px) 0;
+  max-width: 18ch;
+  text-wrap: balance;
+  /* Literata display optical axis at the larger size — wider apertures,
+     calmer contrast. */
+  font-variation-settings: 'opsz' 72;
+}
+
+.promise__rows {
+  display: flex;
+  flex-direction: column;
+  /* Generous breathing room between movements. Bumped from
+     clamp(40, 4.4vw, 64) → clamp(48, 5.2vw, 84) on 2026-04-10 so each
+     row stands more clearly as its own editorial beat now that the
+     section has more total vertical height. 84px max is the upper
+     bound before the rhythm tips into SaaS-spacey; below that, each
+     movement reads as a separately-breathing "chapter". The earlier
+     hairline dividers were removed — gap + numerals do all the
+     separation work. */
+  gap: clamp(48px, 5.2vw, 84px);
+}
+
+.promise__row {
+  /* Grid layout: icon sits LEFT of the title on row 1, body flows
+     full-width below on row 2. No more icon-on-top, no more flex row,
+     no more --reverse alternation. Named areas keep the HTML order
+     agnostic to visual placement. */
+  padding: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "icon title"
+    "body body";
+  column-gap: clamp(16px, 1.8vw, 22px);
+  row-gap: clamp(10px, 1.2vw, 16px);
+  align-items: center; /* vertically center the icon against the title on row 1 */
+  text-align: left;
+}
+
+/* Editorial icon ornament — 72px brand-colour custom animated icon
+   sitting LEFT of the row title. Reduced from 96px to sit as quieter
+   magazine ornament beside the heading rather than above it. At 72px
+   the icon is ~16% of the 460px photo carousel width — clearly a
+   secondary visual note, not a competing feature-card chrome.
+
+   The iframe is 200×200 native; `transform: scale(0.36)` shrinks the
+   rendered content to ~72px while the wrap's `overflow: hidden` + flex
+   centering clip the scaled content into a clean 72×72 viewport. Same
+   technique as the mobile rule below, verified to center correctly
+   because transform-origin is `center center` and the wrap flex-centers
+   the iframe's 200×200 box.
+
+   No separate IntersectionObserver: the icon-wrap inherits its scale-in
+   entry animation through the descendant selector below, which fires
+   when the parent .promise__row gains .is-visible via the existing
+   .js-animate global observer. */
+.promise__row-icon-wrap {
+  grid-area: icon;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.7s var(--ease-out-expo),
+    transform 0.7s var(--ease-out-expo);
+}
+
+.promise__row.is-visible .promise__row-icon-wrap {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.promise__row-animation {
+  display: block;
+  width: 200px;
+  height: 200px;
+  border: none;
+  background: transparent;
+  pointer-events: none;
+  transform: scale(0.36); /* 200 native → 72 visual */
+  transform-origin: center center;
+}
+
+.promise__row-title {
+  grid-area: title;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  /* Bumped from --card-title (22–30px) to a larger custom clamp so it
+     reads as a chapter heading sitting next to the icon. Still
+     deliberately smaller than the section title above. */
+  font-size: clamp(1.5rem, 2.4vw, 2rem); /* 24–32px */
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  color: var(--paper-on-dark);
+  margin: 0; /* grid row-gap handles spacing */
+  font-variation-settings: 'opsz' 36;
+  text-wrap: balance;
+}
+
+.promise__row-body {
+  grid-area: body;
+  font-size: var(--body-lg);
+  /* +0.05 over standard body leading. Light type on dark moss reads as
+     lighter weight and needs more breathing room — the .impeccable.md
+     typography rule for light-on-dark. */
+  line-height: 1.7;
+  color: var(--paper-on-dark-dim);
+  max-width: 52ch;
+  margin: 0;
+}
+
+
+/* ---------- Promise — 9:16 Editorial Carousel ---------- */
+
+.promise__layout {
+  display: block; /* mobile default: stacked (carousel above content) */
+}
+
+.promise__media {
+  display: flex;
+  justify-content: center;
+  margin-bottom: clamp(var(--space-lg), 8vw, 56px);
+}
+
+.promise__carousel {
+  position: relative;
+  width: 100%;
+  max-width: min(320px, 78vw);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.5vw, 22px);
+}
+
+.promise__carousel-viewport {
+  position: relative;
+  width: 100%;
+  /* 3:4 is the classic photographic portrait ratio (4×6 print, early film,
+     Polaroid proportions). It is deliberately chosen against two alternatives:
+     • 9:16 — too narrow; figures felt cropped, phone-selfie aspect
+     • 4:5  — too square; carousel was ~475px tall next to a ~700px text
+              column, creating visual mismatch and empty vertical space
+     3:4 at the desktop max-width of 460px gives ~613px tall — tall enough
+     to match the text column's rhythm, short enough to leave a meaningful
+     sticky-scroll window, still unmistakably a magazine photograph.
+     Change to 2/3 for a more documentary / 35mm reportage feel. */
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  /* LOCKED 2026-04-10 (Session 8). Editorial restraint, not architectural
+     severity. 4px = matte-board gallery-frame radius — the bevel where a
+     printed photograph meets its mounting board. Sits BELOW --radius-sm
+     (8px) buttons so photos are lower on the radius hierarchy than
+     interactive UI (photo = art, button = control).
+
+     Picked over:
+     • 2px (Session 6 default) — too cold against the dark moss ground.
+       On paper 2px reads as Kinfolk/Monocle editorial restraint, but on
+       a dark moss web ground with a hairline cream rule it tipped into
+       architectural severity / Stockholm-modernist instead of the
+       brand's Mediterranean warmth.
+     • 6px — too warm. Live comparison showed it started blurring the
+       photo-vs-button hierarchy (buttons at 8px, photo at 6px = same
+       material), and it's near the upper bound where the 1px hairline
+       stroke begins to fuzz into the curve. 4px keeps the stroke crisp
+       and the hierarchy intact.
+     • 16px (--radius-lg) — iOS-widget territory, the exact wellness-SaaS
+       convention the brand is positioned against. Banned.
+
+     Don't re-tune. Keep the hairline rule + lifted shadow pair below —
+     both still trace cleanly at this radius. */
+  border-radius: 4px;
+  background-color: var(--paper-edge); /* placeholder while images load */
+  /* Hairline rule (warms against dark moss) + deep lifted shadow pushed
+     down-right, following how print plates sit on a page. A blurry
+     var(--shadow-lg) vanishes into dark moss — needs a hard edge first. */
+  box-shadow:
+    0 0 0 1px var(--paper-on-dark-hair),
+    0 36px 64px -32px oklch(8% 0.015 50 / 0.6),
+    0 12px 24px -12px oklch(8% 0.015 50 / 0.35);
+}
+
+/* The strip is a transform-only translating element that holds all slides.
+   It is the ONLY element in the carousel that has a CSS transition. Every
+   navigation animates `transform: translateX(shift%)` on the strip — all
+   slides move together as a single unit, Instagram-style.
+
+   Why this lives on a separate wrapper element (not on each slide):
+   the wrap-around case (4→0) requires "teleporting" slide 0 from its
+   natural position (left:0) to the post-wrap position (left:500%) at
+   the same moment the animation starts. If the teleport and the
+   animation happened on the SAME element in the same tick, Chrome
+   coalesces the two style changes and the transform transition does
+   not fire reliably — the slide stays stuck, goes blank, or jumps
+   without animating. Splitting them across TWO elements (slide for
+   the instant `left` teleport, strip for the animated `transform`)
+   means neither change can interfere with the other. See goTo() in
+   js/main.js for the full history of failed attempts and the current
+   reasoning. */
+.promise__carousel-strip {
+  position: absolute;
+  inset: 0;
+  /* Default transform; overridden inline by JS on every goTo(). The
+     initial value is 0% because initial slide `left` values already
+     encode the filmstrip positions (slide 0 at left:0, slide 1 at
+     left:100%, etc.) and no filmstrip shift is applied yet. */
+  transform: translateX(0%);
+  /* Compositor-layer promotion: keeps the 1200ms slide transition on
+     the GPU so it doesn't compete with video decode on the main thread.
+     Especially important with all-video carousels (5× preload="auto"). */
+  will-change: transform;
+  /* Duration + easing tuned per Emil Kowalski's motion framework:
+     • 1200ms is deliberately past the 300ms UI ceiling. Emil's rule
+       applies to interactive UI (dropdowns, tooltips, buttons) — slide
+       transitions in a marketing/editorial context are explanatory
+       content and can be longer. The full second+ of travel gives the
+       eye time to absorb the outgoing frame, register the motion, and
+       settle into the incoming frame.
+     • cubic-bezier(0.32, 0.72, 0, 1) is the iOS drawer curve from
+       Ionic Framework (in Emil's recommended set). It's a gentle-start,
+       momentum-through-mid-travel, cushioned-landing curve that matches
+       the editorial / Kinfolk mood of the carousel.
+     Don't shorten below 1000ms — the editorial mood needs breathing
+     room; anything faster tips back into "rushed UI" territory. */
+  transition: transform 1200ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.promise__slide {
+  position: absolute;
+  /* Each slide has its own `left` (its "base filmstrip position":
+     0%, 100%, 200%, 300%, 400% initially). The strip wrapper above
+     carries the shared transform animation. A slide's visible
+     position relative to the viewport = own `left` + strip's transform.
+     Slides themselves have NO transform and NO transition — all
+     motion comes from the strip. The `left` property is written
+     instantly by JS (no transition), which lets us "teleport" slide 0
+     from left:0 to left:500% on the wrap frame without any animation
+     glitching.
+
+     We cannot use `inset: 0` here because `inset` sets `left: 0`
+     which collides with the inline override JS sets on wraps. */
+  top: 0;
+  left: 0; /* overridden inline per slide by JS */
+  right: auto;
+  bottom: auto;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  /* Instagram-style horizontal filmstrip. Each slide sits at its
+     `left` position inside the strip — slide 0 at left:0, slide 1 at
+     left:100%, etc. The strip translates as a whole to reveal
+     different slides. overflow:hidden on the viewport clips the
+     off-screen slides during a transition.
+
+     No opacity fade — this is a pure horizontal slide, like Instagram.
+     No Ken Burns zoom — the editorial settle doesn't fit the slide-
+     through metaphor; the motion IS the effect. The actual animation
+     lives on .promise__carousel-strip above; this rule deliberately
+     has no transform and no transition. */
+  pointer-events: none;
+}
+
+.promise__slide.is-active {
+  pointer-events: auto;
+}
+
+/* img AND video — slides support both. For video, the .is-active state
+   kicks off play() via JS; inactive slides keep their video paused to save
+   GPU and battery. Videos in slides must be muted to autoplay on Safari /
+   Chrome mobile and should be short loops (2–8s), optimized mp4+webm. */
+.promise__slide > img,
+.promise__slide > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Caption-readability overlay. Shorter, deeper, faster fade — let the photo
+   breathe. The old flat 55%-to-55% drowned the top two thirds of the image. */
+.promise__slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    oklch(10% 0.012 50 / 0.78) 0%,
+    oklch(10% 0.012 50 / 0.45) 14%,
+    transparent 38%
+  );
+  pointer-events: none;
+}
+
+.promise__slide-caption {
+  position: absolute;
+  left: clamp(18px, 3.2vw, 24px);
+  right: clamp(18px, 3.2vw, 24px);
+  bottom: clamp(16px, 2.8vw, 22px);
+  margin: 0;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  /* Literata variable axes: display optical (opsz 24) widens the italic
+     apertures and makes the kicker read like a caption set in a magazine,
+     not body text. */
+  font-variation-settings: 'opsz' 24;
+  letter-spacing: 0.005em;
+  line-height: 1.3;
+  color: var(--paper-on-dark);
+  z-index: 1;
+  text-wrap: balance;
+}
+
+/* Photographer credit — top-right, small caps, quiet. Editorial convention:
+   credit the image-maker on their own image. Only rendered when the slide
+   has a slide.credit.name in config.js. */
+.promise__slide-credit {
+  position: absolute;
+  top: clamp(14px, 2.4vw, 18px);
+  right: clamp(14px, 2.4vw, 18px);
+  margin: 0;
+  z-index: 1;
+  font-family: var(--font-body);
+  font-size: 0.625rem; /* 10px — reference, not emphasis */
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  /* 72% cream — the 42% mute is too faint against bright skies / pale
+     skin tones. 72% still reads as "quiet reference" without becoming UI. */
+  color: var(--paper-on-dark-dim);
+  text-decoration: none;
+  padding: 4px 6px;
+  /* Readability chip floor — darker than before (0.5 vs 0.35) because the
+     small type needs a real contrast floor on photographs. The backdrop
+     blur keeps it feeling physical, not like a solid tag. */
+  background-color: oklch(8% 0.012 50 / 0.5);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  /* 2px = half the frame radius (4px). Keeps the chip-to-frame ratio
+     consistent so the credit reads as a proportional insert, not a
+     separate floating element. Moves with the frame if you ever retune. */
+  border-radius: 2px;
+  transition:
+    color var(--transition-fast) ease,
+    background-color var(--transition-fast) ease;
+}
+
+.promise__slide-credit:hover,
+.promise__slide-credit:focus-visible {
+  color: var(--paper-on-dark);
+  background-color: oklch(8% 0.012 50 / 0.7);
+}
+
+/* Double cream outline survives any photograph underneath — single thin
+   lines in clay or paper fade into busy image regions. Double-outline
+   convention matches the .impeccable.md rule for colorful backgrounds. */
+.promise__slide-credit:focus-visible {
+  outline: 3px double var(--paper-on-dark);
+  outline-offset: 2px;
+}
+
+/* Pagination — italic lowercase Roman numerals (i/ii/iii/iv/v) instead of
+   dots. Editorial-magazine convention: figures page themselves with tiny
+   italic indices at the foot of the column. Every generic carousel ever
+   built uses circles; this is the one detail that tells a reader "somebody
+   cared about this page." */
+.promise__carousel-dots {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: clamp(10px, 1.6vw, 16px);
+}
+
+.promise__dot {
+  position: relative;
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 8px 10px 10px; /* numeral (~14px tall) + padding = ≥32px hit area */
+  margin: 0;
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.9375rem; /* 15px */
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--paper-on-dark-mute);
+  font-variation-settings: 'opsz' 18;
+  text-transform: lowercase;
+  transition:
+    color var(--transition-fast) ease,
+    transform var(--transition-fast) var(--ease-out-expo);
+}
+
+.promise__dot:hover {
+  color: var(--paper-on-dark-dim);
+}
+
+.promise__dot.is-active {
+  color: var(--clay);
+}
+
+/* Active-state rule underneath the numeral. Slides in from left on state
+   change via opacity + translateX (NOT scaleX(0) — the .impeccable.md motion
+   rule bans scale(0) origins, and a line fading-and-sliding reads more
+   intentional than a growing stroke anyway). */
+.promise__dot::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 4px;
+  height: 1px;
+  background-color: var(--clay);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity var(--transition-med) var(--ease-out-expo),
+    transform var(--transition-med) var(--ease-out-expo);
+}
+
+.promise__dot.is-active::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.promise__dot:active {
+  transform: scale(0.94);
+  transition-duration: 80ms; /* asymmetric press rule — .impeccable.md small-icon button */
+}
+
+.promise__dot:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 6px;
+  border-radius: 2px;
+}
+
+
+/* ---------- Section overflow containment ----------
+   Keeps absolute-positioned pseudo-elements (e.g. .hero::after radial glow)
+   from bleeding into adjacent sections. */
+.hero,
+.recognition,
+.how-it-works,
+.social-proof {
+  overflow: hidden;
+}
+/* CTA excluded from overflow containment — its radial glow is a background
+   gradient (not a pseudo-element) and the Matisse SVG's ±2° heroOscillate
+   rotation needs breathing room at the edges. Horizontal overflow is still
+   clipped by body/html overflow-x:hidden. */
+
+
+
+/* ---------- How It Works — Ghost Numbers ---------- */
+
+.how-it-works {
+  position: relative;
+  background-color: var(--paper);
+}
+
+.how-it-works__illustration {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-2xl);
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.how-it-works__illustration.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.how-it-works__illustration.is-visible .hero-illustration {
+  animation: illustRock 10s ease-in-out infinite;
+}
+
+@keyframes illustRock {
+  0%, 100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(3deg); }
+}
+
+.how-it-works__illustration .hero-illustration {
+  max-width: 420px;
+  width: 100%;
+}
+
+/* Matisse illustration removed from this section — it's the hero's
+   signature element. The --compact variant is hidden via inline style
+   on the HTML element. CSS kept minimal for cleanup. */
+
+.how-it-works__title {
+  text-align: left;
+  margin-bottom: var(--space-2xl);
+  max-width: 20ch;
+}
+
+.how-it-works .section__kicker {
+  justify-content: flex-start;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+}
+
+.step {
+  position: relative;
+  padding-left: 0;
+}
+
+.step__ghost-number {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-style: italic;
+  font-size: var(--step-number);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: var(--clay);
+  margin-bottom: calc(var(--space-sm) * -1);
+  font-variation-settings: 'opsz' 72;
+  font-feature-settings: 'lnum' 1;
+  opacity: 0.88;
+}
+
+.step__title {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: var(--card-title);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: var(--space-sm);
+  font-variation-settings: 'opsz' 48;
+}
+
+.step__body {
+  font-size: var(--body-lg);
+  line-height: 1.65;
+  color: var(--ink-dim);
+  max-width: 52ch;
+}
+
+
+/* ---------- Shared: Section Subhead (Features intro, etc.) ---------- */
+
+.section__subhead {
+  font-family: var(--font-body);
+  font-size: var(--body-lg);
+  line-height: 1.65;
+  color: var(--ink-dim);
+  max-width: 58ch;
+  margin-top: calc(var(--space-lg) * -0.5);
+  margin-bottom: var(--space-2xl);
+}
+
+
+/* ---------- Features — Compact 3-Column Editorial Grid ---------- */
+/* Redesigned for compactness: 3-column grid on desktop with landscape
+   photo strips on top of each column, centered text below. Matisse
+   illustration removed (it's the hero's signature element — duplicate
+   here was redundant and added ~420px of scroll). */
+
+.features .how-it-works__title {
+  text-align: center;
+  max-width: 22ch;
+  margin-left: auto;
+  margin-right: auto;
+  /* Generous shelf between title and card grid — same approach as Promise
+     section (Session 11): the base var(--space-2xl) = 64px is too tight for
+     a rich content section. This clamp gives the title a proper "chapter
+     opening" shelf before the three pillars begin. */
+  margin-bottom: clamp(56px, 6vw, 96px);
+}
+
+.features .section__kicker {
+  justify-content: center;
+}
+
+.features .section__subhead {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: var(--space-2xl);
+}
+
+.steps--features {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2xl);
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.step--feature {
+  padding-left: 0;
+}
+
+.step--feature .step__title {
+  max-width: none;
+  margin-bottom: var(--space-md); /* 16px — more shelf between title and body */
+}
+
+.step--feature .step__body {
+  max-width: none;
+}
+
+/* ---------- Feature Pillar Photos ---------- */
+/* Controlled-ratio landscape strips above each pillar. 3:2 aspect locks
+   the crop to a consistent photographic landscape at ALL container widths
+   (was fixed height 140px, which gave wildly different ratios: ~2.3:1 on
+   phones, ~4.9:1 on tablets — real photos would have been severely
+   cropped). max-width: 400px prevents extreme width on the single-column
+   tablet layout; on the 3-column desktop grid (columns ~280–300px), the
+   cap doesn't kick in so photos fill naturally. 4px radius (Session 8). */
+
+.step__photo {
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 3 / 2;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 0 auto var(--space-md);
+}
+
+/* Placeholder — warm tinted background with centered Phosphor icon.
+   Replace with <img> when real photos are ready. */
+.step__photo-placeholder {
+  width: 100%;
+  height: 100%;
+  background: oklch(90% 0.038 40);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step__photo-placeholder i {
+  font-size: 1.75rem;
+  color: var(--clay);
+  opacity: 0.45;
+}
+
+/* When real images replace placeholders */
+.step__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Desktop: 3-column grid, centered text, landscape photo strips.
+   Grid max-width removed at this breakpoint — the base 960px cap is for
+   single-column mobile; at 3-column the grid should fill the container
+   (1120px) so each column gets ~347px instead of ~293px. */
+@media (min-width: 900px) {
+  .steps--features {
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(32px, 3.5vw, 56px);
+    align-items: start;
+    max-width: none;
+  }
+
+  .step--feature {
+    text-align: center;
+  }
+
+  .step--feature .step__title {
+    max-width: 18ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .step--feature .step__body {
+    max-width: none;
+  }
+
+  /* Reset the 2-column orphan centering — all 3 cards fit in one row. */
+  .step--feature:last-child:nth-child(odd) {
+    grid-column: auto;
+    justify-self: auto;
+    max-width: none;
+  }
+
+  .step__photo {
+    /* Reset the 640px+ tablet cap (280px) — at 3-column desktop, photos
+       should fill their column width. aspect-ratio: 3/2 from the base rule
+       controls height. */
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: clamp(24px, 2.5vw, 32px); /* generous shelf between photo and title */
+  }
+}
+
+
+/* ---------- Social Proof — Dark Section ---------- */
+
+.social-proof {
+  background: var(--footer-ink);
+  color: var(--paper-on-dark);
+  padding: clamp(56px, 8vw, 96px) 0;
+  position: relative;
+}
+
+/* Warm glow behind stats */
+.social-proof::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  height: 80%;
+  background: radial-gradient(ellipse at center, oklch(60% 0.138 40 / 0.10) 0%, transparent 62%);
+  pointer-events: none;
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.stat {
+  text-align: center;
+  padding: clamp(20px, 4vw, 32px) 0;
+  width: 100%;
+}
+
+.stat + .stat {
+  border-top: 1px solid rgba(246, 239, 227, 0.1);
+}
+
+.stat__number {
+  font-family: var(--font-heading);
+  font-weight: 350;
+  font-size: var(--stat-number);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: var(--clay);
+  margin-bottom: var(--space-sm);
+  font-variation-settings: 'opsz' 72;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+}
+
+.stat__number--animate-in {
+  animation: fadeInScale 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInScale {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.stat__label {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--paper-on-dark-dim);
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.stat__label em {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--paper-on-dark);
+  font-variation-settings: 'opsz' 24;
+}
+
+
+/* ---------- Stats Source Citation ---------- */
+
+.stats__source {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paper-on-dark-mute);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--paper-on-dark-ghost);
+  font-family: var(--font-body);
+}
+
+.stats__source a {
+  color: var(--paper-on-dark-mute);
+  text-decoration-color: var(--paper-on-dark-hair);
+}
+
+
+/* ---------- Social Proof — Matisse Figure Columns ----------
+   Two Matisse figures flank the stats on desktop (≥1024px):
+   left (la-nostalgica, column) + stats center + right (la-caminante, accent).
+
+   Dark SVG fills (#302921 etc) on --footer-ink (oklch 22%) need
+   filter: invert to read as warm cream ghosts — same technique as
+   .figure-note--recognition.
+
+   Each figure fades in via the .js-animate IO pattern but to a LOW
+   target opacity (6–8%), not full opacity. Specificity of
+   .js-loaded .social-proof__figure.social-proof__figure--left.is-visible
+   (4 classes = 0,4,0) beats .js-loaded .js-animate.is-visible (0,3,0).
+
+   Ambient drift: 20s translateY oscillation, IO-paused off-viewport
+   per locked motion rule (infinite animations: cap or IO pause).
+   Right figure offset by half-cycle for organic asynchrony. */
+
+.social-proof__figure {
+  pointer-events: none;
+  user-select: none;
+  /* Flip dark fills to near-white, warm toward paper */
+  filter: invert(1) sepia(0.1) brightness(0.95);
+  display: none; /* hidden below 1024px — stats are the star on mobile */
+}
+
+.social-proof__figure img {
+  width: 100%;
+  height: auto;
+  max-height: 380px;
+  object-fit: contain;
+  display: block;
+  will-change: transform; /* compositor hint for ambient drift */
+}
+
+/* Slower, more atmospheric entrance than the 0.6s .js-animate default */
+.js-loaded .social-proof__figure {
+  transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Entry target: low opacity overrides .js-animate.is-visible (opacity: 1).
+   Left column slightly more visible (the "column"), right is ethereal accent. */
+.js-loaded .social-proof__figure.social-proof__figure--left.is-visible {
+  opacity: 0.08;
+  transform: translateY(0);
+}
+.js-loaded .social-proof__figure.social-proof__figure--right.is-visible {
+  opacity: 0.06;
+  transform: translateY(0);
+}
+
+/* Desktop grid: figure | stats | figure */
+@media (min-width: 1024px) {
+  .social-proof .container {
+    display: grid;
+    grid-template-columns: minmax(100px, 200px) 1fr minmax(80px, 160px);
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: var(--space-xl);
+  }
+
+  .social-proof__figure {
+    display: block;
+  }
+
+  .social-proof__figure--left {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    justify-self: end;
+  }
+
+  .social-proof__figure--right {
+    grid-column: 3;
+    grid-row: 1 / -1;
+    justify-self: start;
+  }
+
+  .social-proof .stats {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .social-proof .stats__source {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+/* Ambient drift — slow vertical float. 20s period = contemplative, not
+   distracting. Not a state transition — intentionally outside the shared
+   motion timing tokens (150/320/80/240ms). Don't token-ify. */
+.social-proof__figure.is-visible img {
+  animation: spFigureDrift 20s ease-in-out infinite;
+}
+
+/* Right figure anti-phase: offset by half-cycle so the two figures
+   breathe asynchronously, like two people in quiet conversation. */
+.social-proof__figure--right.is-visible img {
+  animation-delay: -10s;
+}
+
+/* IO-paused off-viewport — observer in main.js toggles .is-offscreen */
+.social-proof__figure.is-offscreen img {
+  animation-play-state: paused;
+}
+
+@keyframes spFigureDrift {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+/* ---------- Final CTA Section ---------- */
+
+.cta-section {
+  text-align: center;
+  position: relative;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, oklch(60% 0.138 40 / 0.10), transparent 70%),
+    var(--paper);
+  /* padding-top restored — the old tight 62px ceiling was tuned for the
+     Afín mark sitting flush against the radial halo. With the mark removed
+     and the Matisse illustration in a two-column layout, the section needs
+     standard editorial breathing room matching other content sections. */
+  padding-top: clamp(56px, 8vw, 120px);
+  padding-bottom: clamp(56px, 8vw, 120px);
+}
+
+.cta-section .section__title {
+  font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+  font-weight: 450;
+  max-width: 16ch;
+  margin-left: auto;
+  margin-right: auto;
+  letter-spacing: -0.025em;
+}
+
+.cta-section__subhead {
+  font-family: var(--font-body);
+  font-size: var(--body-lg);
+  line-height: 1.65;
+  color: var(--ink-dim);
+  margin-bottom: var(--space-xl);
+  max-width: 48ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- CTA: two-column layout (content + illustration) ---------- */
+/* Content left, Matisse illustration right on desktop. Mobile: single column,
+   illustration above content (natural reading order for the visual hook).
+   Desktop (1024px+): side-by-side grid with order swap. Letter signature
+   sits below the grid, right-aligned to close the page like a letter. */
+
+.cta__layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(var(--space-xl), 5vw, var(--space-2xl));
+}
+
+.cta__illustration {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Override the how-it-works context max-width when inside CTA */
+.cta__illustration .hero-illustration {
+  max-width: 100%;
+}
+
+.cta__content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cta-card {
+  background: var(--paper-soft);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-card);
+  max-width: 520px;
+  margin: 0 auto;
+  transition: box-shadow var(--transition-med) var(--ease-out-expo);
+  border: 1px solid var(--ink-hair);
+}
+
+.cta-card:hover,
+.cta-card:focus-within {
+  box-shadow: 0 6px 28px oklch(18% 0.018 55 / 0.08), 0 0 0 1px oklch(60% 0.138 40 / 0.14);
+}
+
+.cta-card .waitlist-form {
+  max-width: 100%;
+}
+
+.waitlist-counter {
+  font-size: 14px;
+  color: var(--ink-dim);
+  margin-top: var(--space-lg);
+}
+
+.waitlist-counter__number {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  color: var(--clay);
+  font-variation-settings: 'opsz' 24;
+}
+
+.cta-locality {
+  font-size: 13px;
+  color: var(--ink-mute);
+  margin-top: var(--space-3);
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- GDPR Trust Badge ---------- */
+
+.form-trust {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin-top: var(--space-sm);
+}
+
+.form-trust__icon {
+  font-size: 14px;
+  color: var(--sage);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+
+/* ---------- Form Success State ---------- */
+/* The "You're in!" moment is the single most celebratory beat on the page.
+   Entry uses @starting-style to transition from a slightly-offset, slightly-
+   shrunk initial state into the resting state — no pop-in. Falls back to
+   instant reveal on older browsers (still correct, just less delightful). */
+
+.form-success {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  text-align: center;
+}
+
+.form-success.is-visible {
+  display: flex;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 320ms var(--ease-out-expo),
+    transform 320ms var(--ease-out-expo);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+/* Stagger children so the message lands first, then the prompt, then the
+   share buttons. Short delays (60/120ms) — enough to feel intentional,
+   not enough to feel slow. */
+.form-success.is-visible .form-success__message {
+  animation: successLine 400ms var(--ease-out-expo) 0ms both;
+}
+.form-success.is-visible .form-success__share-prompt {
+  animation: successLine 400ms var(--ease-out-expo) 80ms both;
+}
+.form-success.is-visible .share-buttons {
+  animation: successLine 400ms var(--ease-out-expo) 160ms both;
+}
+
+@keyframes successLine {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.form-success__message {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 22px;
+  color: var(--moss);
+  font-variation-settings: 'opsz' 36;
+  letter-spacing: -0.01em;
+}
+
+.form-success__share-prompt {
+  font-size: 15px;
+  color: var(--ink-dim);
+}
+
+
+/* ---------- Share Buttons ---------- */
+
+.share-buttons {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  height: 40px;
+  padding: 0 var(--space-md);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--ink-hair);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 150ms var(--ease-out-expo);
+  text-decoration: none;
+}
+
+.share-btn:hover {
+  border-color: var(--clay);
+  color: var(--clay);
+}
+
+.share-btn:active {
+  transform: scale(0.97);
+  transition-duration: 80ms;
+}
+
+.share-btn:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 2px;
+}
+
+.share-btn--whatsapp:hover {
+  border-color: #25D366;
+  color: #25D366;
+}
+
+.share-btn__icon {
+  width: 18px;
+  height: 18px;
+}
+
+.share-btn__tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  font-size: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.share-btn.show-tooltip .share-btn__tooltip {
+  opacity: 1;
+}
+
+
+/* ---------- Footer — Dark ---------- */
+
+.footer {
+  background: var(--footer-ink);
+  color: var(--paper-on-dark-dim);
+  padding: clamp(40px, 7vw, 56px) 0;
+}
+
+.footer__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  text-align: center;
+}
+
+.footer .navbar__logo {
+  color: var(--paper);
+  font-size: 20px;
+  pointer-events: none;
+}
+
+.footer__wordmark {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 28px;
+  color: var(--paper-on-dark);
+  margin-bottom: calc(var(--space-xs) * -1);
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 36;
+}
+
+.footer__tagline {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-style: italic;
+  color: var(--paper-on-dark-mute);
+  margin-bottom: var(--space-sm);
+  font-variation-settings: 'opsz' 18;
+}
+
+.footer__made-in {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--paper-on-dark-dim);
+  font-variation-settings: 'opsz' 18;
+}
+
+.footer__links {
+  display: flex;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.footer__link {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--paper-on-dark-dim);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.footer__link:hover {
+  color: var(--paper-on-dark);
+}
+
+.footer__copyright {
+  font-size: 12px;
+  color: var(--paper-on-dark-mute);
+  letter-spacing: 0.02em;
+}
+
+/* Footer language toggle on dark background */
+.footer .lang-toggle__btn {
+  border-color: var(--paper-on-dark-hair);
+  color: var(--paper-on-dark-dim);
+}
+
+.footer .lang-toggle__btn[aria-pressed="true"] {
+  background-color: var(--paper-on-dark-hair);
+  color: var(--paper-on-dark);
+  border-color: var(--paper-on-dark-hair);
+}
+
+.footer .lang-toggle__btn:hover:not([aria-pressed="true"]) {
+  border-color: var(--paper-on-dark-mute);
+  color: var(--paper-on-dark);
+}
+
+
+/* ---------- Grain Texture Overlay (pseudo-element) ----------
+   Very subtle paper-grain feel over the whole page. The blend mode is
+   multiply so it only darkens, never lightens. 0.035 is the sweet spot —
+   invisible at a glance, present in peripheral vision. */
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  mix-blend-mode: multiply;
+  /* Force the grain tile to its own compositor layer so the SVG filter
+     is rasterized once and cached, not re-computed on every scroll frame.
+     `translateZ(0)` is the layer-promotion trigger; `will-change` hints
+     the browser to keep the layer around. */
+  transform: translateZ(0);
+  will-change: opacity;
+}
+
+
+/* ---------- Mobile Sticky CTA ---------- */
+
+.sticky-cta {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: oklch(96% 0.018 78 / 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--ink-hair);
+  z-index: 99;
+  transform: translateY(100%);
+  transition: transform var(--transition-med) var(--ease-out-expo);
+  display: none;
+}
+
+.sticky-cta.is-visible {
+  transform: translateY(0);
+}
+
+.sticky-cta__row {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.sticky-cta__input {
+  flex: 1 1 0%;
+  min-width: 0;
+  height: 44px;
+  font-size: 15px;
+  padding: 10px 14px;
+}
+
+.sticky-cta__btn {
+  flex: 0 0 auto;
+  min-width: auto;
+  width: auto;
+  max-width: 120px;
+  padding: 10px 16px;
+  min-height: 44px;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* ---------- Shake Animation (form error) ---------- */
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
+.shake {
+  animation: shake 0.3s ease;
+}
+
+
+/* ---------- Scroll Animations ---------- */
+
+.js-loaded .js-animate {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.js-loaded .js-animate.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* === Matisse Figure Notes ===
+   Editorial margin illustrations — desktop-only decorative figures
+   positioned as quiet companions alongside editorial text sections.
+   Matisse gouache découpée vocabulary: confident flat silhouettes.
+
+   Hidden on mobile/tablet to avoid crowding stacked layouts.
+   Only appear at 1280px+ where the container (1120px) leaves
+   enough margin space (≥80px per side) for the figures to sit
+   without overlapping content.
+
+   Each figure fades in via the existing .js-animate IO pattern
+   but to a LOW target opacity (8–14%), not full opacity.
+   The specificity of .js-loaded .figure-note.figure-note--X.is-visible
+   (4 classes = 0,4,0) beats .js-loaded .js-animate.is-visible
+   (3 classes = 0,3,0), so the figure's low target opacity wins
+   over the generic opacity: 1 — including during CSS transitions. */
+
+.figure-note {
+  display: none;
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  height: auto; /* ensure SVG intrinsic aspect ratio computes height */
+}
+
+@media (min-width: 1280px) {
+  .figure-note {
+    display: block;
+  }
+
+  /* --- Hero: La Sentada (seated) — left of headline, bottom-aligned ---
+     Positioned inside .hero__headline-wrap (a thin wrapper around the
+     h1 + figure). The figure's bottom edge aligns with the headline's
+     bottom edge, sitting to its left as an editorial margin illustration.
+     Wrapper is transparent on mobile (no layout effect). */
+  .hero__headline-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    /* Absorb the h1's desktop margin-top so the wrapper's height equals
+       the h1's content height. The figure at bottom: 0 then touches
+       the headline's actual bottom edge, not a margin-short proxy. */
+    margin-top: clamp(var(--space-sm), 3vh, var(--space-xl));
+  }
+  .hero__headline-wrap > .hero__headline {
+    margin-top: 0;
+  }
+
+  .figure-note--hero {
+    width: clamp(80px, 8vw, 140px);
+    bottom: 0;
+    right: 100%;
+    margin-right: clamp(6px, 0.6vw, 16px);
+  }
+  .js-loaded .figure-note.figure-note--hero.is-visible {
+    opacity: 0.12;
+  }
+
+  /* --- Recognition: La que Mira (standing) — right margin ---
+     Dark figure on dark --moss ground needs inversion to read
+     as a warm cream ghost. filter: invert flips the dark brown
+     fills to near-white; sepia + brightness warm it toward paper. */
+  .figure-note--recognition {
+    width: clamp(80px, 8vw, 130px);
+    top: 50%;
+    right: clamp(16px, 2.5vw, 48px);
+    transform: translateY(-50%);
+    filter: invert(1) sepia(0.1) brightness(0.95);
+  }
+  .js-loaded .figure-note.figure-note--recognition.is-visible {
+    opacity: 0.08;
+    transform: translateY(-50%); /* preserve vertical centering */
+  }
+
+  /* --- Hero right: La que Mira (standing) — right of headline ---
+     Tall portrait figure (~1:2.1) positioned flush with the first
+     line of the headline ("Motherhood"), to its right. The quiet
+     forward gaze reads as a companion to the seated La Sentada
+     on the left — two Matisse figures bracketing the headline.
+     Width matches La Sentada for balanced visual weight. */
+  .figure-note--hero-right {
+    width: clamp(62px, 6.16vw, 108px);
+    top: 0;
+    /* left is set by JS (positionHeroRightFigure in main.js) via
+       Range.getClientRects() to match the first line's rendered text
+       width. CSS can't do this: left-aligned text has a ragged right
+       edge, so left: 100% positions at the h1 BOX edge, not where
+       "Motherhood" visually ends. Fallback for no-JS: */
+    left: 100%;
+  }
+  .js-loaded .figure-note.figure-note--hero-right.is-visible {
+    opacity: 0.12;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figure-note {
+    transition: none !important;
+  }
+}
+
+
+/* Hero load animations — staggered entrance */
+.js-loaded .navbar {
+  opacity: 0;
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.js-loaded .hero__app-name {
+  /* chars handle their own animation; just ensure container is visible */
+}
+
+/* Dictionary definition — slots between hero app-name chars (which finish
+   around 0.7s) and the headline (which starts at 0.9s). 0.75s delay means
+   the definition settles in its final position just as the headline begins
+   its entry. translateY, never scale — motion rules ban scale(0) entries. */
+.js-loaded .hero__definition {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.75s forwards;
+}
+
+.js-loaded .hero__headline {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards;
+}
+
+.js-loaded .hero__subhead {
+  opacity: 0;
+  transform: translateY(32px);
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.1s forwards;
+}
+
+.js-loaded .hero .waitlist-form {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 1.3s forwards;
+}
+
+.js-loaded .hero__animation {
+  opacity: 0;
+  transform: translateY(40px) scale(0.95);
+  animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.6s forwards;
+}
+
+/* Illustration entrance is now handled by .js-animate scroll observer in How It Works */
+
+@keyframes heroIllustIn {
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+
+/* ---------- Reduced Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js-loaded .js-animate,
+  .js-loaded .hero__definition,
+  .js-loaded .hero__headline,
+  .js-loaded .hero__subhead,
+  .js-loaded .hero .waitlist-form,
+  .js-loaded .navbar,
+  .hero__app-name .char {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .hero__scroll-indicator {
+    animation: none;
+  }
+
+  .hero-svg,
+  .hero-svg__scene,
+  .hero-svg__figure--left,
+  .hero-svg__figure--mid,
+  .hero-svg__figure--right {
+    animation: none !important;
+    transform: none !important;
+  }
+  .hero-svg__figure-lines,
+  .hero-svg__figure-colors {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* Promise carousel — kill the filmstrip transform and use instant
+     opacity swaps instead. The default slide state hides off-screen via
+     translateX(--slide-offset), which doesn't apply when transforms are
+     disabled — without this override, all 5 slides would stack on top of
+     each other at translateX(0) with no way to tell which is active.
+     Opacity + visibility fallback gives reduced-motion users a clean
+     instant cut between slides. Auto-advance itself is killed in JS
+     (initPromiseCarousel canAdvance() early-return on reducedMotion). */
+  .promise__carousel-strip,
+  .promise__slide,
+  .promise__dot,
+  .promise__dot::after,
+  .promise__slide-credit {
+    transition: none !important;
+  }
+  /* Kill the strip's filmstrip transform so slides land at their own
+     `left` positions, then override every slide's `left` to 0 so they
+     all stack at the same place — visibility is driven by opacity on
+     .is-active. Without these overrides, slides 1–4 would render at
+     left:100%..400% (off-screen) and the user would never see the
+     "active" slide after navigating to it. */
+  .promise__carousel-strip {
+    transform: none !important;
+  }
+  .promise__slide {
+    left: 0 !important;
+    opacity: 0 !important;
+    visibility: hidden;
+  }
+  .promise__slide.is-active {
+    opacity: 1 !important;
+    visibility: visible;
+  }
+  .promise__dot::after {
+    transform: none !important;
+  }
+}
+
+
+/* ---------- Global: section content above absolute-positioned backgrounds ---------- */
+.container {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* ---------- Mobile only (< 640px) ---------- */
+
+@media (max-width: 639px) {
+  .sticky-cta {
+    display: block;
+  }
+
+  .how-it-works__illustration .hero-illustration {
+    max-width: 280px;
+  }
+
+  /* Promise row icons shrink further on mobile: 72 → 60px. Keeps them
+     as quiet ornament beside the heading at small viewports.
+     transform: scale(0.3) shrinks the 200px iframe content to 60px
+     visual; wrap still flex-centers and overflow: hidden clips. */
+  .promise__row-icon-wrap {
+    width: 60px;
+    height: 60px;
+  }
+  .promise__row-animation {
+    transform: scale(0.3); /* 200 → 60 */
+  }
+
+  /* CTA card — full bleed on mobile */
+  .cta-card {
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+  }
+
+  /* Button full width on mobile */
+  .btn {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+/* Very small screens: smaller illustration */
+@media (max-width: 374px) {
+  .how-it-works__illustration .hero-illustration {
+    max-width: 200px;
+  }
+}
+
+
+/* ---------- Tablet (640px+) ---------- */
+
+@media (min-width: 640px) {
+  body {
+    font-size: 16px;
+  }
+
+  .container {
+    padding: 0 var(--space-xl);
+  }
+
+  .waitlist-form__row {
+    flex-direction: row;
+    gap: var(--space-sm);
+  }
+
+  .waitlist-form__input {
+    flex: 1;
+  }
+
+  .btn {
+    width: auto;
+    min-width: 140px;
+  }
+
+  /* Stats horizontal on tablet */
+  .stats {
+    flex-direction: row;
+  }
+
+  .stat {
+    flex: 1;
+    padding: var(--space-xl);
+  }
+
+  .stat + .stat {
+    border-top: none;
+    border-left: 1px solid var(--paper-on-dark-ghost);
+  }
+
+  .cta-card {
+    padding: 48px;
+  }
+
+  /* Tablet: moderately sized iframe, no scale. Still stacked vertically
+     (row layout starts at 1024px). Retuned 2026-04-10 from min(44vw, 320px)
+     — at 768px the 320px cap made the mock look undersized beneath 560px
+     of text (1.75:1 ratio). clamp(280, 46vw, 380) grows the mock to ~353px
+     at 768px and caps at 380px on large tablets. Desktop 1024px+ overrides
+     to height-driven + scale(1.6). */
+  .hero__animation iframe {
+    width: clamp(280px, 46vw, 380px);
+  }
+
+  /* Tablet: tighter text column so the hero text-to-mock ratio improves.
+     At 768px: min(520, 614) = 520px (was 560px). Mock-to-text ratio goes
+     from 320/560 = 0.57 → 353/520 = 0.68. Desktop 1024px+ overrides to
+     max-width: none via the flex layout. */
+  .hero__text {
+    max-width: min(520px, 80vw);
+  }
+
+  /* Promise carousel grows from the 320px mobile cap to 400px on tablet.
+     At 768px: min(400, 499) = 400px — +25% wider, so the 3:4 photo plate
+     is ~533px tall instead of ~427px. Feels like an editorial plate, not a
+     phone thumbnail. Desktop 1024px+ overrides to 500px inside the grid. */
+  .promise__carousel {
+    max-width: min(400px, 65vw);
+  }
+
+  /* Promise rows: center and cap on tablet so the text block aligns with
+     the carousel above (~400px carousel, ~520px text = proportional pair).
+     Without this, rows fill ~688px at 768px — nearly twice the carousel
+     width. Desktop 1024px+ resets to fill the grid's right column. */
+  .promise__rows {
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Features: 2-column grid bridges the 1→3 column jump. At 640–899px:
+     two columns at ~340px each. Third card wraps to a centered row below.
+     At 900px+ the 3-column rule (earlier in source) takes over — do NOT
+     add an unscoped .steps--features override here, it would win by
+     source order and break the 3-column desktop layout. */
+
+  /* Feature photo cap moved to the scoped 640–899px query below so it
+     doesn't override the 900px+ reset via source order. */
+
+  /* Navbar aligns to same padding as container (was 24px vs 40px,
+     creating a 16px horizontal misalignment between logo edge and
+     section content edge on tablet). */
+  .navbar__inner {
+    padding: 0 var(--space-xl);
+  }
+}
+
+/* Features: 2-column tablet-only layout (640–899px). Scoped with max-width
+   so it doesn't override the 3-column desktop rule at 900px+. */
+@media (min-width: 640px) and (max-width: 899px) {
+  .steps--features {
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(var(--space-lg), 3vw, var(--space-xl));
+  }
+
+  /* Feature photos: proportional cap so they don't fill the full column
+     width on 2-column tablet. At ~340px columns, 280px photo = ~82% fill,
+     centered — reads as an editorial plate above text, not an edge-to-edge
+     banner. Scoped here so it doesn't override the 900px+ full-width reset. */
+  .step__photo {
+    max-width: min(280px, 90%);
+  }
+
+  .step--feature:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    max-width: calc(50% - var(--space-sm));
+  }
+}
+
+
+/* ---------- Desktop (1024px+) ---------- */
+
+@media (min-width: 1024px) {
+  .navbar__inner {
+    padding: 0 var(--space-2xl);
+  }
+
+  .container {
+    padding: 0 var(--space-2xl);
+  }
+
+  .hero {
+    /* Full viewport, content centered in the area below the navbar — but
+       offset slightly upward by adding extra padding-bottom. The flex
+       align-items:center centers content in (height - padding-top -
+       padding-bottom), so a non-zero padding-bottom shifts the centerline
+       up. ~10svh of bottom padding removes about half the space that
+       previously sat above the masthead, pulling "Afín App" closer to the
+       navbar without losing the centered feel entirely. */
+    min-height: 100svh;
+    padding-top: var(--navbar-height);
+    padding-bottom: clamp(60px, 10svh, 140px);
+  }
+
+  .hero__content {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: clamp(var(--space-xl), 5vw, 80px);
+  }
+
+  .hero__text {
+    /* 40% text / 55% animation split. Widened from the earlier 35% (which
+       gave only ~314px at 1024vp — the inline email+button form had just
+       166px for the input, looking cramped and unprofessional). At 40% the
+       text column is ~358px at 1024vp, giving the form ~208px of input
+       width. The animation still dominates at 55% + scale(1.6). */
+    flex: 0 1 40%;
+    min-width: min(340px, 100%);
+    max-width: none; /* override the 560px mobile/tablet cap */
+    align-items: flex-start;
+    /* Vertical breathing room — gap scales with viewport height, so on tall
+       screens the editorial column (app-name → dictionary → headline →
+       subhead → form) spreads out to fill the hero. On shorter screens the
+       clamp keeps it tight. 24px minimum, up to 64px on tall monitors. */
+    gap: clamp(var(--space-lg), 4vh, var(--space-2xl));
+  }
+
+  /* Extra deliberate air between the dictionary/masthead block and the
+     big Motherhood headline. The dictionary entry closes the "what does
+     Afín mean" beat; the headline opens the emotional beat. They deserve
+     a pause between them, not just the default flex gap. Scales with
+     viewport height so tall screens breathe more. */
+  .hero__headline {
+    margin-top: clamp(var(--space-sm), 3vh, var(--space-xl));
+  }
+
+  .hero__animation {
+    /* Rebalanced to 55% (from 60%) to match the wider 40% text column.
+       Still the dominant column — the iframe scale(1.6) makes the phone
+       mock the hero's visual center of gravity. flex-grow:1 means the
+       animation absorbs any leftover space after the text column + gap. */
+    flex: 1 1 55%;
+    max-width: 100%;
+  }
+
+  /* Desktop: height-driven + scale(1.6) for the side-by-side layout.
+     Height-capping prevents the iframe from pushing the hero past 100svh.
+     Scale reduced from 1.8 → 1.6 for more consistent visual cropping
+     across viewport heights (~65% visible at 1024vp vs the old ~55%)
+     and sharper text rendering at the lower magnification. */
+  .hero__animation iframe {
+    width: auto;
+    height: min(75svh, 900px);
+    transform: scale(1.6);
+  }
+
+  .hero__headline {
+    max-width: 16ch;
+  }
+
+  .hero__subhead {
+    max-width: 560px;
+  }
+
+  .how-it-works__illustration .hero-illustration {
+    max-width: 480px;
+  }
+
+  /* Reset tablet promise-row centering — rows fill the grid's right column. */
+  .promise__rows {
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* Promise — two-column editorial layout on desktop.
+     Left column carries the photographic statement (3:4 carousel).
+     Right column carries the numbered prose essay. Grid slightly
+     tilted toward text (1.22fr vs 1.1fr) — less tilted than the old
+     1.25 / 1.05 split because the carousel widened to 500px on
+     2026-04-10 and the proportions needed a matching rebalance so
+     neither column dwarfs the other. Gap widened from 72px → 88px
+     max so the two columns feel like separate editorial plates with
+     real margin between them, not two half-columns sharing a gutter. */
+  .promise__layout {
+    display: grid;
+    grid-template-columns: minmax(320px, 1.1fr) minmax(0, 1.22fr);
+    gap: clamp(var(--space-xl), 5vw, 88px);
+    align-items: start;
+  }
+
+  .promise__media {
+    margin-bottom: 0;
+    position: sticky;
+    top: calc(var(--navbar-height) + var(--space-xl));
+    /* Vertically centered against the text column at rest. When the
+       user scrolls, sticky kicks in as the carousel's top edge hits the
+       navbar offset — so it starts centered, then pins while the reader
+       works through the three movements. */
+    align-self: center;
+  }
+
+  /* Carousel widens from the mobile floor (320px) to a desktop ceiling
+     of 500px. Bumped from 460 → 500 on 2026-04-10 with the section's
+     vertical breathing room restored. At 500px × 3:4 the photo plate is
+     ~667px tall, which sits against the now-taller text-column height
+     (~720–840px with the rebalanced row gaps + restored section padding)
+     without either element dwarfing the other and leaves a meaningful
+     sticky-scroll window (~50–170px) for the eye to track the photo
+     while reading. A larger plate also gives each slide more surface
+     area to carry the editorial weight — 667px tall is squarely
+     magazine-page-scale. */
+  .promise__carousel {
+    max-width: 500px;
+  }
+
+  /* Steps horizontal on desktop */
+  .steps {
+    flex-direction: row;
+    gap: var(--space-xl);
+    position: relative;
+  }
+
+  /* Horizontal connector line behind steps — a quiet clay hairline */
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--step-number) / 2);
+    left: 15%;
+    right: 15%;
+    height: 1px;
+    background: linear-gradient(90deg,
+      transparent,
+      oklch(60% 0.138 40 / 0.18) 20%,
+      oklch(60% 0.138 40 / 0.18) 80%,
+      transparent);
+    z-index: 0;
+  }
+
+  .step {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step__ghost-number {
+    text-align: center;
+  }
+
+  .step__body {
+    max-width: none;
+  }
+
+  .how-it-works__title {
+    text-align: center;
+  }
+
+  /* CTA — two-column layout on desktop. Content left, illustration right.
+     Grid is nearly balanced (1.15fr content / 1fr illustration) so the
+     Matisse SVG reads as an equal editorial partner, not a sidebar accent.
+     Illustration placed via order so HTML source (illustration first for
+     mobile stacking) stays semantic. */
+  .cta__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 1fr);
+    align-items: center;
+    gap: clamp(var(--space-xl), 3.5vw, 64px);
+  }
+
+  .cta__illustration {
+    max-width: 100%;
+    order: 2;
+    justify-self: center;
+  }
+
+  .cta__content {
+    order: 1;
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .cta__content .section__kicker--center {
+    justify-content: flex-start;
+  }
+
+  .cta__content .section__title {
+    margin-left: 0;
+    margin-right: 0;
+    text-align: left;
+  }
+
+  .cta__content .cta-section__subhead {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .cta__content .cta-card {
+    margin-left: 0;
+    margin-right: 0;
+    max-width: 100%;
+  }
+
+  .cta__content .waitlist-counter {
+    text-align: left;
+  }
+
+  .cta__content .cta-locality {
+    text-align: left;
+  }
+
+  /* Letter signature on desktop — right-aligned to close under the
+     illustration column, completing the letter metaphor (content = letter
+     body on the left, signature drifts right toward the visual). */
+  .letter-sign {
+    text-align: right;
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  /* Radial halo repositioned for two-column layout — emanates from
+     the illustration column (right side) instead of dead center */
+  .cta-section {
+    background:
+      radial-gradient(ellipse 70% 70% at 70% 40%, oklch(60% 0.138 40 / 0.08), transparent 65%),
+      var(--paper);
+  }
+}
+
+
+/* ---------- Wide (1280px+) ---------- */
+/* The content spine stays at 1120px on narrow laptops (1280–1440) — that width
+   is right for editorial reading and matches the baseline tuning of the hero
+   flex split + iframe scale. On wider monitors, the spine grows so the page
+   stops looking like a narrow column stranded in a wide-screen frame:
+   ~1120 at 1280–1440vp, smoothly scaling up to ~1440 around 1800vp and capping
+   there so text lines never become unreadably long. The editorial feel (Matisse,
+   Malika-Favre reference list) argues against going wider than ~1440 — past that
+   the page starts to read as SaaS/dashboard, not magazine-page. */
+@media (min-width: 1280px) {
+  .container,
+  .navbar__inner {
+    max-width: clamp(1120px, 82vw, 1440px);
+    padding: 0;
+  }
+}

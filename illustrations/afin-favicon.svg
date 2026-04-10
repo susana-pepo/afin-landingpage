@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Afín favicon — V3-A "Just Dots"
+  ════════════════════════════════════════════════════════════
+  Standalone favicon file — optimised independently from the
+  main mark (afin-mark.svg) for browser tab-icon rendering.
+
+  Referenced from landing/index.html:
+    link rel="icon" type="image/svg+xml" href="illustrations/afin-favicon.svg"
+
+  WHY THIS FILE IS DIFFERENT FROM afin-mark.svg
+  ────────────────────────────────────────────────────────────
+  1. HEX FILLS (not CSS color functions). Some browsers'
+     favicon rendering path doesn't yet support oklch() in
+     SVG attributes. Same three hex values used in the main
+     mark and in the landing's animation iframes:
+       #C07252  clay   (terracotta, primary)
+       #8B9E7C  sage   (light green)
+       #E8B96F  amber  (warm highlight)
+
+  2. TIGHT VIEWBOX CROP — "35 27 129 115" instead of the
+     master's "0 0 200 200". Same six circles, same exact
+     positions and radii, same colours. Only the framing
+     changes. The viewBox is the mark's geometric bounding
+     box (x 38.44 to 161.56 × y 30 to 138.5) padded by 3
+     units on each side, so the mark occupies about 96%
+     of the favicon tab icon instead of 60%.
+
+     Result at 16px tab size: bodies render at 4.59 px
+     (was 2.96 px, up 55%); heads render at 1.74 px (was
+     1.12 px, up 55%). At 32px: bodies 9.18 px, heads
+     3.47 px — clearly legible as six distinct dots.
+
+     Non-square aspect (129 × 115) because the mark is
+     slightly wider than tall — the two bottom heads
+     spread past the single top head. Browsers render
+     with preserveAspectRatio "xMidYMid meet" by default,
+     so the mark fits the wider dimension of the tab icon
+     square with minimal letterbox top and bottom.
+  ════════════════════════════════════════════════════════════
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="35 27 129 115">
+  <title>Afín</title>
+
+  <!-- Figure 1 — clay -->
+  <g transform="translate(100 100) rotate(0)">
+    <circle cx="0" cy="-63" r="7" fill="#C07252"/>
+    <circle cx="0" cy="-34" r="18.5" fill="#C07252"/>
+  </g>
+
+  <!-- Figure 2 — sage -->
+  <g transform="translate(100 100) rotate(120)">
+    <circle cx="0" cy="-63" r="7" fill="#8B9E7C"/>
+    <circle cx="0" cy="-34" r="18.5" fill="#8B9E7C"/>
+  </g>
+
+  <!-- Figure 3 — amber -->
+  <g transform="translate(100 100) rotate(240)">
+    <circle cx="0" cy="-63" r="7" fill="#E8B96F"/>
+    <circle cx="0" cy="-34" r="18.5" fill="#E8B96F"/>
+  </g>
+</svg>

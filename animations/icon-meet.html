@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meet Animation</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: transparent; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+
+  .container {
+    width: 200px; height: 200px;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /*
+    Two circles arrive from opposite sides, meet, a warm spark appears,
+    then they begin orbiting gently together — moving as a pair.
+    "Meet, don't just match" = they're actually doing something together now.
+  */
+
+  .circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0;
+  }
+
+  .circle-a {
+    width: 40px; height: 40px;
+    background: #C07252;
+    /* Phase 1: slide in. Phase 2: shared orbit */
+    animation: arriveA 1.6s cubic-bezier(0.25,0.46,0.45,0.94) 0.2s forwards,
+               orbitA 7s ease-in-out 2.4s infinite;
+  }
+  .circle-b {
+    width: 34px; height: 34px;
+    background: #8B9E7C;
+    animation: arriveB 1.6s cubic-bezier(0.25,0.46,0.45,0.94) 0.5s forwards,
+               orbitB 7s ease-in-out 2.4s infinite;
+  }
+
+  /* Arrive from opposite sides to near-center */
+  @keyframes arriveA {
+    0%   { opacity: 0; transform: translate(-55px, 0); }
+    25%  { opacity: 1; }
+    100% { opacity: 1; transform: translate(-16px, 0); }
+  }
+  @keyframes arriveB {
+    0%   { opacity: 0; transform: translate(55px, 0); }
+    25%  { opacity: 1; }
+    100% { opacity: 1; transform: translate(16px, 0); }
+  }
+
+  /* Shared gentle orbit — they move together now, like a slow dance */
+  @keyframes orbitA {
+    0%, 100% { transform: translate(-16px, 0); }
+    25%      { transform: translate(-10px, -14px); }
+    50%      { transform: translate(-20px, -4px); }
+    75%      { transform: translate(-12px, 12px); }
+  }
+  @keyframes orbitB {
+    0%, 100% { transform: translate(16px, 0); }
+    25%      { transform: translate(10px, 14px); }
+    50%      { transform: translate(20px, 4px); }
+    75%      { transform: translate(12px, -12px); }
+  }
+
+  /* Warm spark — small amber dot that appears when they meet */
+  .spark {
+    position: absolute;
+    width: 14px; height: 14px;
+    background: #E8B96F;
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0.6);
+    animation: sparkIn 0.5s cubic-bezier(0.34,1.56,0.64,1) 1.8s forwards,
+               sparkOrbit 7s ease-in-out 2.4s infinite;
+  }
+  @keyframes sparkIn {
+    0%   { opacity: 0; transform: scale(0.6); }
+    60%  { opacity: 1; transform: scale(1.15); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  /* Spark floats gently between them */
+  @keyframes sparkOrbit {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25%      { transform: translate(2px, -5px) scale(1.05); }
+    50%      { transform: translate(-3px, 2px) scale(0.95); }
+    75%      { transform: translate(1px, 5px) scale(1.03); }
+  }
+
+  /* Soft glow behind */
+  .glow {
+    position: absolute;
+    width: 90px; height: 90px;
+    background: radial-gradient(circle, rgba(232,185,111,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+    animation: glowIn 0.8s ease 1.8s forwards,
+               glowPulse 5s ease-in-out 2.8s infinite;
+  }
+  @keyframes glowIn {
+    to { opacity: 1; }
+  }
+  @keyframes glowPulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50%      { transform: scale(1.2); opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; }
+    .circle-a { opacity: 1; transform: translate(-16px, 0); }
+    .circle-b { opacity: 1; transform: translate(16px, 0); }
+    .spark { opacity: 1; transform: scale(1); }
+    .glow { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="glow"></div>
+    <div class="circle circle-a"></div>
+    <div class="circle circle-b"></div>
+    <div class="spark"></div>
+  </div>
+</body>
+</html>

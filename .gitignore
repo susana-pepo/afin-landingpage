@@ -1,0 +1,41 @@
+# macOS Finder metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows Explorer metadata
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Claude Code local config
+.claude/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
+# Env / secrets (in case a form backend key ever lands here)
+.env
+.env.local
+.env.*.local
+
+# Node (shouldn't exist — static site — but blocks accidental installs)
+node_modules/
+
+# Video originals — never deploy the 4GB+ ProRes source .mov files.
+# They live at /Mamahood/video-originals/ outside this folder, but this
+# rule is a belt-and-suspenders guard against accidentally copying them
+# back in during editing.
+*.mov
+
+# ffmpeg scratch
+/tmp/

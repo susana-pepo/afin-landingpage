@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mamahood — App Preview Animations</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --terracotta: #C07252;
+    --terracotta-dark: #A8613F;
+    --sage: #8B9E7C;
+    --parchment: #F6EFE3;
+    --charcoal: #2C2419;
+    --amber: #E8B96F;
+    --clay-pink: #CC9B8B;
+    --moss: #4A5C41;
+    --white: #FFFFFF;
+    --cream-dark: #EDE5D8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--charcoal);
+    color: var(--parchment);
+    padding: 40px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.6rem;
+    margin-bottom: 0;
+  }
+  .subtitle { color: var(--clay-pink); font-size: 0.85rem; margin-bottom: 24px; }
+
+  .grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1200px;
+  }
+
+  /* === PHONE FRAME === */
+  .phone {
+    width: 320px;
+    background: var(--parchment);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+    position: relative;
+  }
+
+  .phone-notch {
+    width: 100px;
+    height: 6px;
+    background: var(--cream-dark);
+    border-radius: 3px;
+    margin: 12px auto 0;
+  }
+
+  .phone-screen {
+    padding: 16px 18px 24px;
+    min-height: 440px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phone-label {
+    padding: 12px 18px 16px;
+    background: var(--white);
+    border-top: 1px solid var(--cream-dark);
+  }
+  .phone-label h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1rem;
+    color: var(--charcoal);
+    font-weight: 600;
+  }
+  .phone-label p {
+    font-size: 0.72rem;
+    color: var(--terracotta-dark);
+    margin-top: 2px;
+  }
+
+  /* === SHARED ANIMATION CLASSES === */
+  @keyframes slideDown {
+    from { transform: translateY(-30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes scaleIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  @keyframes springIn {
+    0% { transform: scale(0); opacity: 0; }
+    60% { transform: scale(1.06); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 0.4; }
+    100% { transform: scale(3); opacity: 0; }
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+  @keyframes dotPulse {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 0.8; transform: scale(1); }
+  }
+  @keyframes bubbleIn {
+    0% { transform: scaleX(0) scaleY(0.8); opacity: 0; transform-origin: left bottom; }
+    60% { transform: scaleX(1.03) scaleY(1.03); opacity: 1; }
+    100% { transform: scaleX(1) scaleY(1); opacity: 1; }
+  }
+  @keyframes bubbleInRight {
+    0% { transform: scaleX(0) scaleY(0.8); opacity: 0; transform-origin: right bottom; }
+    60% { transform: scaleX(1.03) scaleY(1.03); opacity: 1; }
+    100% { transform: scaleX(1) scaleY(1); opacity: 1; }
+  }
+
+  /* ============================================================
+     ANIMATION 1: MEET FOR COFFEE
+     ============================================================ */
+  #coffee .match-notification {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 12px rgba(44,36,25,0.08);
+    animation: slideDown 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: 0.2s;
+    opacity: 0;
+  }
+
+  #coffee .avatars {
+    display: flex;
+    position: relative;
+    flex-shrink: 0;
+  }
+  #coffee .avatars .av {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--white);
+  }
+  #coffee .avatars .av:nth-child(2) { margin-left: -12px; }
+  #coffee .avatars .heart {
+    position: absolute;
+    top: -6px; left: 50%; transform: translateX(-50%);
+    width: 16px; height: 16px;
+    background: var(--clay-pink);
+    border-radius: 50%;
+    border: 2px solid var(--white);
+    animation: springIn 0.4s ease both;
+    animation-delay: 0.8s;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8px; color: var(--white);
+  }
+  #coffee .match-text h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 2px;
+  }
+  #coffee .match-text p {
+    font-size: 10.5px;
+    color: var(--terracotta-dark);
+    line-height: 1.3;
+  }
+
+  #coffee .plan-card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 20px;
+    margin-top: 16px;
+    box-shadow: 0 4px 20px rgba(44,36,25,0.1);
+    animation: slideUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: 1.2s;
+    opacity: 0;
+  }
+  #coffee .plan-card .accent-bar {
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--amber), var(--terracotta));
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+  #coffee .plan-card .plan-content {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  #coffee .plan-card .icon-circle {
+    width: 48px; height: 48px;
+    background: var(--parchment);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  #coffee .plan-card .plan-details h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 4px;
+  }
+  #coffee .plan-card .plan-details .time {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--terracotta);
+    margin-bottom: 3px;
+  }
+  #coffee .plan-card .plan-details .place {
+    font-size: 11.5px;
+    color: var(--sage);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  #coffee .plan-card .plan-details .place .pin {
+    width: 6px; height: 6px;
+    background: var(--sage);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  #coffee .cta-btn {
+    margin-top: 16px;
+    background: var(--charcoal);
+    color: var(--parchment);
+    border: none;
+    border-radius: 24px;
+    padding: 13px 0;
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    animation: slideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: 1.8s;
+    opacity: 0;
+  }
+
+  #coffee .breathe {
+    animation: slideUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+               breathe 3s ease-in-out infinite;
+    animation-delay: 1.2s, 2.5s;
+  }
+
+  /* ============================================================
+     ANIMATION 2: YOUR PEOPLE ARE CLOSE
+     ============================================================ */
+  #people .map-header {
+    margin-bottom: 16px;
+    animation: fadeIn 0.5s ease both;
+    text-align: center;
+  }
+  #people .map-header h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--charcoal);
+  }
+  #people .map-header p {
+    font-size: 11px;
+    color: var(--sage);
+    margin-top: 2px;
+  }
+
+  #people .map-area {
+    position: relative;
+    height: 280px;
+    background: var(--cream-dark);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  #people .you-dot {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  #people .you-dot .dot-wrapper {
+    position: relative;
+    width: 28px; height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #people .you-dot .dot {
+    width: 28px; height: 28px;
+    background: var(--terracotta);
+    border-radius: 50%;
+    border: 3px solid var(--white);
+    box-shadow: 0 2px 8px rgba(192,114,82,0.3);
+    animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    position: relative;
+    z-index: 2;
+  }
+  #people .you-dot .label {
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--terracotta);
+    text-align: center;
+    margin-top: 4px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  #people .you-dot .pulse-ring {
+    position: absolute;
+    top: 0; left: 0;
+    width: 28px; height: 28px;
+    border: 2px solid var(--terracotta);
+    border-radius: 50%;
+    animation: pulse 2.2s ease-out infinite;
+    z-index: 1;
+  }
+  #people .you-dot .pulse-ring:nth-child(2) { animation-delay: 0.8s; }
+
+  #people .mom-card {
+    position: absolute;
+    background: var(--white);
+    border-radius: 10px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 10px rgba(44,36,25,0.08);
+    white-space: nowrap;
+    opacity: 0;
+  }
+  #people .mom-card .av {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  #people .mom-card .info h4 {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+  #people .mom-card .info .detail {
+    font-size: 9px;
+    color: #8a7e70;
+    margin-top: 1px;
+  }
+  #people .mom-card .dist {
+    font-size: 9.5px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 8px;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  #people .mom-card:nth-child(1) { top: 12%; left: 6%; animation: springIn 0.5s ease both; animation-delay: 0.6s; }
+  #people .mom-card:nth-child(2) { top: 8%; right: 4%; animation: springIn 0.5s ease both; animation-delay: 1.1s; }
+  #people .mom-card:nth-child(3) { bottom: 22%; left: 4%; animation: springIn 0.5s ease both; animation-delay: 1.6s; }
+  #people .mom-card:nth-child(4) { bottom: 5%; right: 2%; animation: springIn 0.5s ease both; animation-delay: 2.1s; }
+
+  #people .counter {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--terracotta);
+    animation: fadeIn 0.5s ease both;
+    animation-delay: 2.6s;
+    opacity: 0;
+  }
+
+  /* ============================================================
+     ANIMATION 3: YOUR POD
+     ============================================================ */
+  #pod .pod-header {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 2px 10px rgba(44,36,25,0.06);
+    margin-bottom: 14px;
+    animation: fadeIn 0.4s ease both;
+  }
+  #pod .pod-avatars {
+    display: flex;
+    flex-shrink: 0;
+  }
+  #pod .pod-avatars .pav {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--white);
+  }
+  #pod .pod-avatars .pav + .pav { margin-left: -8px; }
+  #pod .pod-header .pod-info h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--charcoal);
+  }
+  #pod .pod-header .pod-info p {
+    font-size: 10px;
+    color: var(--sage);
+    margin-top: 1px;
+  }
+
+  #pod .chat-area {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #pod .msg {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    opacity: 0;
+    max-width: 90%;
+  }
+  #pod .msg.right {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+  }
+  #pod .msg .msg-av {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  #pod .msg .bubble {
+    padding: 9px 13px;
+    border-radius: 14px 14px 14px 4px;
+    background: var(--white);
+    box-shadow: 0 1px 4px rgba(44,36,25,0.05);
+  }
+  #pod .msg.right .bubble {
+    border-radius: 14px 14px 4px 14px;
+    background: var(--charcoal);
+    color: var(--parchment);
+  }
+  #pod .msg .sender {
+    font-size: 9.5px;
+    font-weight: 600;
+    margin-bottom: 2px;
+    letter-spacing: 0.02em;
+  }
+  #pod .msg .text {
+    font-size: 12.5px;
+    color: var(--charcoal);
+    line-height: 1.35;
+  }
+  #pod .msg.right .text {
+    color: var(--parchment);
+  }
+
+  #pod .msg:nth-child(1) { animation: bubbleIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: 0.6s; }
+  #pod .msg:nth-child(2) { animation: bubbleIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: 1.4s; }
+  #pod .msg:nth-child(3) { animation: bubbleInRight 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: 2.2s; }
+  #pod .msg:nth-child(4) { animation: bubbleIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: 3.0s; }
+
+  #pod .typing {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    opacity: 0;
+    animation: fadeIn 0.3s ease both;
+    animation-delay: 3.8s;
+  }
+  #pod .typing .msg-av {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  #pod .typing .dots {
+    display: flex;
+    gap: 3px;
+    background: var(--white);
+    padding: 8px 12px;
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(44,36,25,0.05);
+  }
+  #pod .typing .dots span {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--sage);
+    animation: dotPulse 1s ease-in-out infinite;
+  }
+  #pod .typing .dots span:nth-child(2) { animation-delay: 0.15s; }
+  #pod .typing .dots span:nth-child(3) { animation-delay: 0.3s; }
+
+  /* === LOOPING === */
+  .phone-screen {
+    animation: fadeOut 0.5s ease both;
+    animation-delay: 6s;
+    animation-fill-mode: both;
+    animation-iteration-count: 1;
+  }
+  .loop-container {
+    animation: loopFade 7.5s ease infinite;
+  }
+  @keyframes loopFade {
+    0% { opacity: 0; }
+    3% { opacity: 1; }
+    85% { opacity: 1; }
+    95% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  /* Reset animations for loop */
+  .phone-screen * {
+    animation-fill-mode: both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>App Preview Animations</h1>
+<p class="subtitle">Mamahood — what the app feels like</p>
+
+<div class="grid">
+
+  <!-- ====== MEET FOR COFFEE ====== -->
+  <div class="phone">
+    <div class="phone-notch"></div>
+    <div class="phone-screen" id="coffee">
+      <!-- Match notification -->
+      <div class="match-notification">
+        <div class="avatars">
+          <div class="av" style="background:var(--terracotta)"></div>
+          <div class="av" style="background:var(--sage)"></div>
+          <div class="heart">&hearts;</div>
+        </div>
+        <div class="match-text">
+          <h3>It's a match!</h3>
+          <p>You and Maria both love<br>parks &amp; weekend mornings</p>
+        </div>
+      </div>
+
+      <!-- Plan card -->
+      <div class="plan-card breathe">
+        <div class="accent-bar"></div>
+        <div class="plan-content">
+          <div class="icon-circle">&xutri;</div>
+          <div class="plan-details">
+            <h3>Meet for coffee</h3>
+            <div class="time">Thursday, 10:00 am</div>
+            <div class="place">
+              <span class="pin"></span>
+              The good coffee place nearby
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <button class="cta-btn">Send a message &rarr;</button>
+    </div>
+    <div class="phone-label">
+      <h2>"Meet for coffee"</h2>
+      <p>Match &rarr; Plan &rarr; Meet. Not just another match.</p>
+    </div>
+  </div>
+
+  <!-- ====== YOUR PEOPLE ARE CLOSE ====== -->
+  <div class="phone">
+    <div class="phone-notch"></div>
+    <div class="phone-screen" id="people">
+      <div class="map-header">
+        <h3>Moms near you</h3>
+        <p>Your neighborhood &amp; around</p>
+      </div>
+
+      <div class="map-area">
+        <!-- You dot -->
+        <div class="you-dot">
+          <div class="dot-wrapper">
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring"></div>
+            <div class="dot"></div>
+          </div>
+          <div class="label">You</div>
+        </div>
+
+        <!-- Mom cards -->
+        <div class="mom-card">
+          <div class="av" style="background:var(--sage)"></div>
+          <div class="info">
+            <h4>Ana</h4>
+            <div class="detail">Mom of Leo, 8mo</div>
+          </div>
+          <span class="dist" style="background:#8B9E7C20;color:var(--sage)">0.3 km</span>
+        </div>
+
+        <div class="mom-card">
+          <div class="av" style="background:var(--amber)"></div>
+          <div class="info">
+            <h4>Leila</h4>
+            <div class="detail">Mom of twins, 1yr</div>
+          </div>
+          <span class="dist" style="background:#E8B96F20;color:var(--amber)">0.8 km</span>
+        </div>
+
+        <div class="mom-card">
+          <div class="av" style="background:var(--clay-pink)"></div>
+          <div class="info">
+            <h4>Priya</h4>
+            <div class="detail">Mom of Anika, 4mo</div>
+          </div>
+          <span class="dist" style="background:#CC9B8B20;color:var(--clay-pink)">1.2 km</span>
+        </div>
+
+        <div class="mom-card">
+          <div class="av" style="background:var(--moss)"></div>
+          <div class="info">
+            <h4>Sofie</h4>
+            <div class="detail">Mom of Emil, 11mo</div>
+          </div>
+          <span class="dist" style="background:#4A5C4120;color:var(--moss)">0.5 km</span>
+        </div>
+      </div>
+
+      <div class="counter">12 moms within 2 km</div>
+    </div>
+    <div class="phone-label">
+      <h2>"Your people are close"</h2>
+      <p>Moms near you, right now.</p>
+    </div>
+  </div>
+
+  <!-- ====== YOUR POD ====== -->
+  <div class="phone">
+    <div class="phone-notch"></div>
+    <div class="phone-screen" id="pod">
+      <!-- Pod header -->
+      <div class="pod-header">
+        <div class="pod-avatars">
+          <div class="pav" style="background:var(--terracotta)"></div>
+          <div class="pav" style="background:var(--sage)"></div>
+          <div class="pav" style="background:var(--amber)"></div>
+          <div class="pav" style="background:var(--clay-pink)"></div>
+        </div>
+        <div class="pod-info">
+          <h3>Saturday Park Mamas</h3>
+          <p>4 moms &middot; Active now</p>
+        </div>
+      </div>
+
+      <!-- Chat messages -->
+      <div class="chat-area">
+        <div class="msg">
+          <div class="msg-av" style="background:var(--terracotta)"></div>
+          <div class="bubble">
+            <div class="sender" style="color:var(--terracotta)">Ana</div>
+            <div class="text">Who's free this Saturday?</div>
+          </div>
+        </div>
+
+        <div class="msg">
+          <div class="msg-av" style="background:var(--sage)"></div>
+          <div class="bubble">
+            <div class="sender" style="color:var(--sage)">Leila</div>
+            <div class="text">I am! Park or cafe?</div>
+          </div>
+        </div>
+
+        <div class="msg right">
+          <div class="msg-av" style="background:var(--amber)"></div>
+          <div class="bubble">
+            <div class="sender" style="color:var(--amber)">You</div>
+            <div class="text">Park! Leo needs to run around</div>
+          </div>
+        </div>
+
+        <div class="msg">
+          <div class="msg-av" style="background:var(--clay-pink)"></div>
+          <div class="bubble">
+            <div class="sender" style="color:var(--clay-pink)">Priya</div>
+            <div class="text">I'll bring snacks &hearts;</div>
+          </div>
+        </div>
+
+        <!-- Typing indicator -->
+        <div class="typing">
+          <div class="msg-av" style="background:var(--moss)"></div>
+          <div class="dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">
+      <h2>"Your pod"</h2>
+      <p>Your small group. Real plans, not just likes.</p>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strand Shape Test</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #F6EFE3; font-family: system-ui, sans-serif; color: #2C2419; padding: 2rem; }
+    h1 { font-size: 1.25rem; font-weight: 500; margin-bottom: 1rem; opacity: 0.6; }
+    .container { max-width: 600px; width: 100%; }
+    svg { width: 100%; height: auto; border: 1px solid rgba(0,0,0,0.1); border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Matisse Ribbon Strand Test</h1>
+  <div class="container">
+    <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+      <!-- Head silhouette placeholder (simple oval) to see strand placement -->
+      <ellipse cx="500" cy="260" rx="80" ry="110" fill="#1a1a1a"/>
+
+      <!-- THICK RIBBON STRANDS — Matisse cutout style -->
+      <!-- Each is a closed filled shape, wide at skull tapering to pointed tip -->
+      <!-- The original has ~4 major strands + gaps between them -->
+
+      <!-- Strand 1 (bottom) — thickest, heaviest mass, curves down then sweeps right -->
+      <path class="ribbon" fill="#1a1a1a">
+        <animate attributeName="d" dur="4.2s" repeatCount="indefinite"
+          calcMode="spline" keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"
+          values="
+            M 530 185 C 540 175, 555 165, 575 160 C 600 155, 635 152, 670 155 C 710 158, 740 168, 760 182 L 755 195 C 735 185, 705 178, 670 175 C 635 172, 600 175, 575 182 C 555 188, 540 195, 530 200 Z;
+            M 530 185 C 542 172, 562 158, 590 150 C 625 142, 670 138, 720 145 C 760 150, 795 165, 815 182 L 808 195 C 788 182, 755 172, 718 168 C 670 162, 625 165, 590 175 C 562 182, 542 192, 530 200 Z;
+            M 530 185 C 540 175, 555 165, 575 160 C 600 155, 635 152, 670 155 C 710 158, 740 168, 760 182 L 755 195 C 735 185, 705 178, 670 175 C 635 172, 600 175, 575 182 C 555 188, 540 195, 530 200 Z
+          "/>
+      </path>
+
+      <!-- Strand 2 (lower-mid) — thick, sweeps up and right -->
+      <path class="ribbon" fill="#1a1a1a">
+        <animate attributeName="d" dur="3.8s" repeatCount="indefinite"
+          calcMode="spline" keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"
+          values="
+            M 535 168 C 548 155, 568 142, 600 132 C 640 120, 685 118, 725 128 C 750 135, 762 148, 758 158 L 748 162 C 745 155, 735 145, 715 140 C 680 132, 640 135, 605 145 C 575 155, 555 165, 535 178 Z;
+            M 535 168 C 550 150, 578 132, 618 118 C 665 105, 720 100, 770 112 C 798 120, 812 138, 808 150 L 795 155 C 792 145, 780 135, 758 128 C 718 118, 665 122, 622 135 C 585 148, 558 162, 535 178 Z;
+            M 535 168 C 548 155, 568 142, 600 132 C 640 120, 685 118, 725 128 C 750 135, 762 148, 758 158 L 748 162 C 745 155, 735 145, 715 140 C 680 132, 640 135, 605 145 C 575 155, 555 165, 535 178 Z
+          "/>
+      </path>
+
+      <!-- Strand 3 (upper-mid) — medium, more upward arc -->
+      <path class="ribbon" fill="#1a1a1a">
+        <animate attributeName="d" dur="3.5s" repeatCount="indefinite"
+          calcMode="spline" keySplines="0.35 0 0.65 1; 0.35 0 0.65 1"
+          values="
+            M 538 152 C 555 135, 580 115, 620 102 C 660 90, 705 88, 738 98 C 758 105, 765 118, 758 128 L 745 130 C 748 122, 742 112, 728 108 C 700 100, 660 102, 625 112 C 588 125, 562 142, 538 162 Z;
+            M 538 152 C 558 130, 592 105, 640 88 C 688 72, 742 68, 785 80 C 808 88, 818 105, 808 118 L 795 120 C 798 110, 790 98, 772 92 C 740 82, 688 85, 645 98 C 600 112, 568 135, 538 162 Z;
+            M 538 152 C 555 135, 580 115, 620 102 C 660 90, 705 88, 738 98 C 758 105, 765 118, 758 128 L 745 130 C 748 122, 742 112, 728 108 C 700 100, 660 102, 625 112 C 588 125, 562 142, 538 162 Z
+          "/>
+      </path>
+
+      <!-- Strand 4 (upper) — thinner ribbon -->
+      <path class="ribbon" fill="#1a1a1a">
+        <animate attributeName="d" dur="3.2s" repeatCount="indefinite"
+          calcMode="spline" keySplines="0.35 0 0.65 1; 0.35 0 0.65 1"
+          values="
+            M 540 140 C 558 120, 588 98, 630 85 C 668 74, 708 75, 735 85 C 752 92, 755 105, 745 112 L 735 114 C 738 108, 735 98, 722 94 C 700 86, 668 88, 635 98 C 598 110, 568 128, 540 152 Z;
+            M 540 140 C 562 115, 600 88, 652 70 C 698 58, 745 58, 778 70 C 798 78, 802 95, 790 105 L 778 108 C 782 100, 778 88, 762 82 C 738 72, 698 74, 658 85 C 612 100, 575 122, 540 152 Z;
+            M 540 140 C 558 120, 588 98, 630 85 C 668 74, 708 75, 735 85 C 752 92, 755 105, 745 112 L 735 114 C 738 108, 735 98, 722 94 C 700 86, 668 88, 635 98 C 598 110, 568 128, 540 152 Z
+          "/>
+      </path>
+
+      <!-- Strand 5 (top accent) — thinnest, most dramatic movement -->
+      <path class="ribbon" fill="#1a1a1a">
+        <animate attributeName="d" dur="2.9s" repeatCount="indefinite"
+          calcMode="spline" keySplines="0.3 0 0.7 1; 0.3 0 0.7 1"
+          values="
+            M 542 130 C 562 108, 595 82, 640 68 C 675 58, 710 60, 732 70 C 745 78, 745 90, 735 96 L 725 98 C 728 92, 728 82, 718 78 C 700 70, 672 72, 645 80 C 605 92, 572 115, 542 142 Z;
+            M 542 130 C 565 102, 608 70, 665 52 C 708 42, 750 42, 778 55 C 795 64, 795 80, 782 88 L 770 90 C 775 82, 775 70, 762 64 C 742 55, 710 55, 672 65 C 622 80, 580 108, 542 142 Z;
+            M 542 130 C 562 108, 595 82, 640 68 C 675 58, 710 60, 732 70 C 745 78, 745 90, 735 96 L 725 98 C 728 92, 728 82, 718 78 C 700 70, 672 72, 645 80 C 605 92, 572 115, 542 142 Z
+          "/>
+      </path>
+    </svg>
+  </div>
+</body>
+</html>

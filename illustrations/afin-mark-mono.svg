@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Afín logomark — V3-A "Just Dots" · monochrome clay variant
+  ════════════════════════════════════════════════════════════
+  Same geometry as afin-mark.svg (three figures at 0° / 120° /
+  240°, head r=7 cy=-63, body r=18.5 cy=-34), but all six
+  circles rendered in a single colour: clay (#C07252).
+
+  WHY HARDCODED, NOT CURRENTCOLOR
+  ────────────────────────────────────────────────────────────
+  An earlier version used fill="currentColor" so the mark
+  could inherit its colour from a parent HTML element. But
+  currentColor only works when the SVG is embedded inline in
+  an HTML document — opening this file standalone, using it
+  as an img src, or as a CSS background, all render the mark
+  as black because there is no parent colour context.
+
+  Hardcoding a hex colour makes the file work everywhere.
+
+  WHICH MONOCHROME
+  ────────────────────────────────────────────────────────────
+  Clay (#C07252) was chosen because it has decent contrast on
+  most grounds:
+
+    ✓ paper (96% lightness)         — clay is visible
+    ✓ paper-soft (98% lightness)    — clay is visible
+    ✓ ink (18% lightness)           — clay is visible
+    ✓ moss (38% lightness)          — clay is visible
+    ✓ footer-ink (22% lightness)    — clay is visible
+    ✗ clay grounds                  — invisible (same colour)
+
+  IF YOU NEED A DIFFERENT MONOCHROME
+  ────────────────────────────────────────────────────────────
+  For a cream-on-dark version (e.g. for dark hero sections),
+  create afin-mark-cream.svg as a separate file with
+  fill="#F6EFE3". For the polychrome rendering on any ground,
+  use afin-mark.svg instead.
+  ════════════════════════════════════════════════════════════
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Afín">
+  <title>Afín</title>
+
+  <g transform="translate(100 100) rotate(0)">
+    <circle cx="0" cy="-63" r="7" fill="#C07252"/>
+    <circle cx="0" cy="-34" r="18.5" fill="#C07252"/>
+  </g>
+
+  <g transform="translate(100 100) rotate(120)">
+    <circle cx="0" cy="-63" r="7" fill="#C07252"/>
+    <circle cx="0" cy="-34" r="18.5" fill="#C07252"/>
+  </g>
+
+  <g transform="translate(100 100) rotate(240)">
+    <circle cx="0" cy="-63" r="7" fill="#C07252"/>
+    <circle cx="0" cy="-34" r="18.5" fill="#C07252"/>
+  </g>
+</svg>

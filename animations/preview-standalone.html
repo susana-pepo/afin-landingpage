@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mamahood — Lottie Preview</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #2C2419;
+    color: #F6EFE3;
+    padding: 32px 20px;
+  }
+  h1 { font-size: 1.6rem; text-align: center; margin-bottom: 6px; }
+  .sub { text-align: center; color: #CC9B8B; font-size: 0.85rem; margin-bottom: 32px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .card {
+    background: #F6EFE3;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .card canvas {
+    width: 100%;
+    height: 280px;
+    display: block;
+    background: #F6EFE3;
+  }
+  .card .info {
+    padding: 14px 18px;
+    color: #2C2419;
+  }
+  .card .info h2 { font-size: 1.1rem; margin-bottom: 3px; }
+  .card .info p { font-size: 0.78rem; color: #A8613F; }
+  .note { text-align: center; margin-top: 32px; font-size: 0.75rem; color: #8B9E7C; }
+</style>
+</head>
+<body>
+
+<h1>Lottie Animation Preview</h1>
+<p class="sub">Mamahood — in-app moment animations (Batch 1)</p>
+
+<div class="grid">
+  <div class="card">
+    <canvas id="c1"></canvas>
+    <div class="info">
+      <h2>"Meet for coffee"</h2>
+      <p>Two profiles match, a plan card springs up</p>
+    </div>
+  </div>
+  <div class="card">
+    <canvas id="c2"></canvas>
+    <div class="info">
+      <h2>"Your people are close"</h2>
+      <p>Nearby dots appear, pulse, connect</p>
+    </div>
+  </div>
+  <div class="card">
+    <canvas id="c3"></canvas>
+    <div class="info">
+      <h2>"Your pod"</h2>
+      <p>Orbiting circles, chat bubbles pop in</p>
+    </div>
+  </div>
+</div>
+
+<p class="note">Rendered with lottie-web. Animations loop automatically.</p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+<script>
+// Load each animation from the JSON files in the same directory
+const anims = [
+  { container: 'c1', path: 'meet-for-coffee.json' },
+  { container: 'c2', path: 'your-people-are-close.json' },
+  { container: 'c3', path: 'your-pod.json' },
+];
+
+anims.forEach(a => {
+  lottie.loadAnimation({
+    container: document.getElementById(a.container),
+    renderer: 'canvas',
+    loop: true,
+    autoplay: true,
+    path: a.path
+  });
+});
+</script>
+
+</body>
+</html>

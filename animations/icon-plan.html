@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Animation</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: transparent; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+
+  .container {
+    width: 200px; height: 200px;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /*
+    "A plan, not a maybe."
+
+    Story — one gesture, two marks.
+    A warm terracotta dot appears: the moment. The café. The day. The yes.
+    Then a single continuous Matisse-style line loops around it in clay ink
+    — the hand circling a day on paper, the moment of committing.
+
+    No calendar widget, no checkbox, no date-grid. Just a mark and the ink
+    line drawn around it — like a note in the margin of a paperback. Same
+    dot-language as its sibling icons (icon-meet, icon-pod); distinct in
+    composition because this one is about the gesture of marking, not the
+    gesture of meeting or gathering.
+
+    Visual read at 72px thumbnail: a warm point + a hand-drawn circle =
+    "committed to something."
+  */
+
+  /* Amber ambient glow — paper-warmth lighting baked into the background,
+     never a techy neon ring. Sized to match the sibling icons' glows
+     (icon-meet: 90px, icon-pod: 100px). Infinite to match the sibling
+     iframes (icon-meet glow + icon-pod glow are both infinite) — the
+     user explicitly noted "the other two stay in motion but this one
+     doesnt", so consistency across all three siblings wins over the
+     iteration-cap rule for this iframe layer. */
+  .glow {
+    position: absolute;
+    width: 100px; height: 100px;
+    background: radial-gradient(circle, rgba(232,185,111,0.17) 0%, transparent 65%);
+    border-radius: 50%;
+    opacity: 0;
+    animation: glowIn 0.8s ease 0.2s forwards,
+               glowBreathe 5s ease-in-out 2.4s infinite;
+  }
+  @keyframes glowIn {
+    to { opacity: 1; }
+  }
+  @keyframes glowBreathe {
+    0%, 100% { opacity: 0.65; transform: scale(1); }
+    50%      { opacity: 1;    transform: scale(1.1); }
+  }
+
+  /* Central terracotta mark — "the moment." Dominant color, same clay
+     (#C07252) used as the primary element across all three promise icons,
+     so the three read as a family. Sized to sit between icon-meet's two
+     circles (40px / 34px) and icon-pod's largest dot (38px). Entry
+     origin scale(0.85) — never 0. Breathe is infinite to match siblings. */
+  .moment {
+    position: absolute;
+    width: 34px; height: 34px;
+    background: #C07252;
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0.85);
+    animation: momentIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards,
+               momentBreathe 5s ease-in-out 2.4s infinite;
+  }
+  @keyframes momentIn {
+    0%   { opacity: 0; transform: scale(0.85); }
+    55%  { opacity: 1; transform: scale(1.06); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes momentBreathe {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.04); }
+  }
+
+  /* SVG wrapper for the hand-drawn ring. transform-origin is explicit
+     so the pulse scales around the composition center, not the SVG
+     top-left. will-change: transform promotes it to its own compositor
+     layer so the scale loop stays buttery and doesn't fight the draw.
+
+     The ring pulses — scale 1 ↔ 1.06 — a gentle breath rather than a
+     rotation. Rotation (both the 1.4° sway and the full 360° spin)
+     drew the eye too aggressively and made the icon feel mechanical;
+     a breath is quieter and more editorial, the way a hand-drawn mark
+     on paper sits still but feels alive. The hand-drawn quality
+     survives the pulse because the path itself is asymmetric — when
+     it scales, it scales asymmetrically.
+
+     7s period is deliberately slower than the moment dot's 5s breathe
+     and the glow's 5s breathe, so the three elements drift in and out
+     of phase — organic, never mechanical sync. ease-in-out is
+     symmetric at the top and bottom of the curve, which is what a
+     real breath feels like (inhale, pause, exhale, pause). Infinite to
+     match the sibling iframes' motion lifetime. Reduced-motion
+     catch-all below kills it entirely. Peak 1.06 is mid-range of the
+     .impeccable.md motion rule (1.04–1.08 ceiling). */
+  .ring-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    overflow: visible;
+    transform-origin: 50% 50%;
+    will-change: transform;
+    animation: ringPulse 7s ease-in-out 2.4s infinite;
+  }
+  @keyframes ringPulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.06); }
+  }
+
+  /* The ring itself — stroke-dasharray draw animation. pathLength="300"
+     on the SVG path normalizes the dash math, so dasharray/dashoffset
+     work the same regardless of the actual Bezier perimeter. Stroke
+     width tuned so the line reads at 72px visual (landing) and scales
+     down cleanly.
+
+     Two animations stacked: drawRing fires once at page load to ink the
+     ring in (0.75s delay, 1.15s draw), then ringInk takes over as a
+     continuous stroke-opacity breath (1.0 ↔ 0.55 over 6s, infinite).
+     The ringInk breath is the icon's PRIMARY perceptible motion — the
+     scale pulse on .ring-svg reads as ~1.7 px at the 0.36 iframe scale
+     (invisible), while opacity changes are screen-pixel-independent
+     and read identically at any scale. The 6s period is a deliberate
+     mismatch with the ring-svg's 7s pulse so the two motions drift in
+     and out of phase, organic rather than mechanical. Sibling iframes
+     already use opacity breathing in their glow keyframes (icon-meet
+     0.8↔1.0, icon-pod 0.6↔1.0), so this is family vocabulary. */
+  .ring-path {
+    fill: none;
+    stroke: #C07252;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+    animation: drawRing 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.75s forwards,
+               ringInk 6s ease-in-out 2.4s infinite;
+  }
+  @keyframes ringInk {
+    0%, 100% { stroke-opacity: 1; }
+    50%      { stroke-opacity: 0.55; }
+  }
+  @keyframes drawRing {
+    to { stroke-dashoffset: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; }
+    .glow      { opacity: 0.75; }
+    .moment    { opacity: 1; transform: scale(1); }
+    .ring-path { stroke-dashoffset: 0; stroke-opacity: 1; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="glow"></div>
+    <svg class="ring-svg" viewBox="-20 -20 240 240" aria-hidden="true">
+      <!--
+        Hand-drawn Matisse ellipse circling center (100, 100).
+
+        Intentionally asymmetric (slight right-bias in the horizontal
+        radius, slight top-bias in the vertical) and closes just past
+        where it started — ends at (104, 62) vs. the M start of (100, 60)
+        — so the pen overshoots the closing point by a few pixels.
+        That's the confident hand-drawn-circle gesture, not a CAD
+        ellipse.
+
+        viewBox is "-20 -20 240 240" (NOT "0 0 200 200") so the path
+        coordinates draw at ~83% of their nominal size inside the same
+        200px element. This shrinks the ring from ~29px visual to ~24px
+        visual at the 72px row icon size, bringing it in line with the
+        visual weight of icon-meet's clustered circles (~23px) and
+        icon-pod's dot spread (~25–31px). The user noted the original
+        ring read as "gigantic in comparison with the other two".
+        Stroke-width also shrinks proportionally with the viewBox change
+        (5 SVG units → 4.17 rendered px), softening the outline weight
+        without rewriting the path. Center remains at (100, 100) in SVG
+        space, which maps to the visual center of the element because
+        viewBox min is (-20, -20) and span is 240, so 100 → (100+20)/240
+        × 200 = 100 px element-space.
+
+        Four cubic Beziers, one per quadrant, traced clockwise from
+        the top so the draw animation feels like a right-handed
+        person circling a day on paper.
+
+        pathLength="300" normalizes dash math — CSS dasharray/dashoffset
+        work against 300 units regardless of actual perimeter.
+      -->
+      <path class="ring-path" pathLength="300"
+            d="M 100 60
+               C 124 58, 141 74, 140 100
+               C 141 124, 123 140, 100 140
+               C 75 140, 59 124, 60 99
+               C 62 76, 78 59, 104 62" />
+    </svg>
+    <div class="moment"></div>
+  </div>
+</body>
+</html>
