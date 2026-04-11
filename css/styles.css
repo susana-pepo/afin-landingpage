@@ -2772,7 +2772,7 @@ section.promise {
     /* la-que-mira (1211×2519) is narrower than la-caminante (1505×2570),
        so at the same width it renders ~22% taller. Scale width down by
        the aspect-ratio ratio (0.4808/0.5856 ≈ 0.82) to match heights. */
-    width: clamp(90px, 8.2vw, 131px);
+    width: clamp(81px, 7.4vw, 118px);
     animation-name: matisseSwayFooterRight;
     animation-duration: 22s;
   }
