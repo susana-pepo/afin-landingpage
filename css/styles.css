@@ -715,19 +715,18 @@ a:hover {
 
 .hero__animation iframe {
   display: block;
-  /* MOBILE-FIRST: width-driven sizing. The 300px-wide scene content inside
-     the iframe fits naturally at this size with no zoom. On stacked (column)
-     layouts below 1024px, a width-driven iframe gives a predictable phone-
-     preview shape without overflowing or getting clipped by the hero's
-     overflow:hidden. Desktop (1024px+) switches to height-driven + scale(1.6)
-     for the side-by-side layout — see the 1024px+ media query override.
-     Reduced from min(82vw, 320px) → min(68vw, 280px) for more proportionate
-     phone preview on small screens (the old 320px was 87% of a 375px phone,
-     dominating the stacked layout). */
-  width: min(62vw, 260px);
+  /* MOBILE-FIRST: width-driven sizing. The iframe internal content is
+     designed at 300px wide, so the iframe must be at least 300px to avoid
+     horizontal clipping. min(82vw, 320px) gives 320px at 390px viewport
+     (iPhone 12) — enough for the 300px content + 10px padding each side.
+     aspect-ratio 3/5 (taller than 3/4) accommodates the full card stack
+     height without a blank gap below the last card.
+     Desktop (1024px+) switches to height-driven + scale(1.6) for the
+     side-by-side layout — see the 1024px+ media query override. */
+  width: min(82vw, 320px);
   height: auto;
   max-width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 3 / 5;
   border: none;
   border-radius: 0;
   background: transparent;
@@ -3571,10 +3570,12 @@ body::after {
      Height-capping prevents the iframe from pushing the hero past 100svh.
      Scale reduced from 1.8 → 1.6 for more consistent visual cropping
      across viewport heights (~65% visible at 1024vp vs the old ~55%)
-     and sharper text rendering at the lower magnification. */
+     and sharper text rendering at the lower magnification.
+     aspect-ratio restored to 3/4 (mobile uses 3/5 for taller scenes). */
   .hero__animation iframe {
     width: auto;
     height: min(75svh, 900px);
+    aspect-ratio: 3 / 4;
     transform: scale(1.6);
   }
 
