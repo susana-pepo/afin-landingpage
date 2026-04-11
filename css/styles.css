@@ -2642,7 +2642,7 @@ section.promise {
 
 .footer__made-in {
   font-family: var(--font-heading);
-  font-style: italic;
+  font-style: normal;
   font-size: 14px;
   color: var(--paper-on-dark-dim);
   font-variation-settings: 'opsz' 18;
