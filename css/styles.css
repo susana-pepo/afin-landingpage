@@ -3176,25 +3176,14 @@ body::after {
   transform: translateY(100%);
   transition: transform var(--transition-med) var(--ease-out-expo);
   display: none;
+  /* Cover the gap that appears on mobile browsers (Chrome, Safari)
+     when the toolbar shows/hides during scroll. Box-shadow extends
+     the bar color below without creating scrollable overflow. */
+  box-shadow: 0 100px 0 oklch(96% 0.018 78);
 }
 
 .sticky-cta.is-visible {
   transform: translateY(0);
-}
-
-/* Extend background below the bar to cover the gap that appears on
-   mobile browsers (Chrome, Safari) when the toolbar shows/hides
-   during scroll. 100px generous overshoot. */
-.sticky-cta::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -100px;
-  height: 100px;
-  background: oklch(96% 0.018 78 / 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
 
 .sticky-cta__row {
