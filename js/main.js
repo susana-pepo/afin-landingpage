@@ -268,7 +268,7 @@
       hiwFigureObserver.observe(hiwFigure);
     }
 
-    // Footer figures (la-caminante left + la-que-mira right) — CSS starts
+    // Footer figures (la-caminante left + la-que-mira right) — sizing calibrated for this pair. CSS starts
     // animation-play-state: paused; observer switches to running when visible.
     var footerFigures = document.querySelectorAll('.footer__figure');
     if (footerFigures.length) {

@@ -2371,6 +2371,10 @@ section.promise {
   will-change: transform; /* compositor hint for ambient drift */
 }
 
+/* Height matching: la-que-carga (square, 1:1) needs a wider column than
+   la-nostalgica (0.895 AR) to render at the same height. Grid right column
+   max is set to 290px (= 260 / 0.895) so both figures match visually. */
+
 /* Slower, more atmospheric entrance than the 0.6s .js-animate default */
 .js-loaded .social-proof__figure {
   transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1),
@@ -2392,7 +2396,9 @@ section.promise {
 @media (min-width: 1024px) {
   .social-proof .container {
     display: grid;
-    grid-template-columns: minmax(120px, 260px) 1fr minmax(100px, 220px);
+    /* Right column widened for la-que-carga (square) to read at confident
+       scale alongside la-nostalgica. 346px = 384px × 0.9 final tuning. */
+    grid-template-columns: minmax(120px, 260px) 1fr minmax(120px, 346px);
     grid-template-rows: auto auto;
     align-items: center;
     column-gap: var(--space-xl);
@@ -2427,15 +2433,15 @@ section.promise {
 
 /* Matisse sway — rotation-based motion replaces generic vertical-bob.
    Left figure (la-nostalgica, contemplative) gets general sway at 22s.
-   Right figure (la-caminante, walking) gets lateral walk-sway at 16s.
+   Right figure (la-que-carga, carrying) gets weight-shift at 19s.
    Prime periods prevent sync. Anti-phase offset for organic asynchrony. */
 .social-proof__figure.is-visible img {
   animation: matisseSway 22s ease-in-out infinite;
 }
 
 .social-proof__figure--right.is-visible img {
-  animation: matisseWalkSway 16s ease-in-out infinite;
-  animation-delay: -8s;
+  animation: matisseWeightShift 19s ease-in-out infinite;
+  animation-delay: -9s;
 }
 
 /* IO-paused off-viewport — observer in main.js toggles .is-offscreen */
@@ -2706,9 +2712,10 @@ section.promise {
   overflow: hidden;
 }
 
-/* ---------- Footer — La Que Carga Watermark ----------
-   "The one who carries" as a closing editorial motif on the dark footer-ink
-   ground. Swapped from la-caminante (which was duplicated with social proof).
+/* ---------- Footer — La Caminante Watermark ----------
+   "The walker" as a closing editorial motif on the dark footer-ink ground.
+   Swapped back from social proof (la-que-carga moved to social proof right).
+   Footer sizing was originally calibrated for la-caminante + la-que-mira.
    Dark fills flip to warm cream via invert(1) + sepia warmth. */
 
 .footer__figure {
