@@ -1055,7 +1055,7 @@
 
   function showFormError(input, errorEl, message) {
     input.classList.add('has-error');
-    errorEl.textContent = message;
+    if (errorEl) errorEl.textContent = message;
 
     // Trigger shake animation
     void input.offsetWidth; // force reflow

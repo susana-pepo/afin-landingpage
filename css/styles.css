@@ -486,18 +486,22 @@ a:hover {
 /* ---------- Hero ---------- */
 
 .hero {
-  /* Exactly one viewport tall. Content is vertically centered inside via
-     flex align-items:center, with padding-top equal to the fixed navbar
+  /* Min-height is one viewport tall. Content is vertically centered inside
+     via flex align-items:center, with padding-top equal to the fixed navbar
      height (so content clears the navbar but is centered in the REMAINING
-     space below it). This replaces the earlier pattern of adding big extra
-     padding on top + bottom on top of navbar-height, which pushed the
-     content down and created a visible empty band between the navbar and
-     the Afín App masthead. */
+     space below it).
+     padding-bottom on mobile adds breathing room between the GDPR badge
+     and the section edge — without it the trust badge sits flush against
+     the next section. Desktop (1024px+) overrides with a larger value.
+     overflow: visible on mobile so the hero animation iframe isn't clipped
+     by the section boundary. Desktop restores overflow:hidden via the
+     1024px+ media query where the iframe is scale(1.6) and intentionally
+     cropped. */
   min-height: 100svh;
   padding-top: var(--navbar-height);
-  padding-bottom: 0;
+  padding-bottom: clamp(32px, 5vw, 56px);
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   display: flex;
   align-items: center;
 }
@@ -1860,8 +1864,11 @@ section.promise {
 
 /* ---------- Section overflow containment ----------
    Keeps absolute-positioned pseudo-elements (e.g. .hero::after radial glow)
-   from bleeding into adjacent sections. */
-.hero,
+   from bleeding into adjacent sections.
+   .hero is EXCLUDED on mobile — the unscaled animation iframe must not be
+   clipped. Desktop (1024px+) restores overflow:hidden on .hero via its own
+   media query block. The radial glow (.hero::after) is contained by
+   body/html overflow-x:hidden on mobile. */
 .recognition,
 .how-it-works,
 .social-proof {
@@ -3483,10 +3490,14 @@ body::after {
        padding-bottom), so a non-zero padding-bottom shifts the centerline
        up. ~10svh of bottom padding removes about half the space that
        previously sat above the masthead, pulling "Afín App" closer to the
-       navbar without losing the centered feel entirely. */
+       navbar without losing the centered feel entirely.
+       overflow:hidden restored on desktop — the iframe scale(1.6) is
+       intentionally cropped at the section boundary. Mobile uses
+       overflow:visible so the unscaled iframe isn't clipped. */
     min-height: 100svh;
     padding-top: var(--navbar-height);
     padding-bottom: clamp(60px, 10svh, 140px);
+    overflow: hidden;
   }
 
   .hero__content {
