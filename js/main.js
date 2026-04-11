@@ -1259,13 +1259,15 @@
     var stickyCTA = document.getElementById('sticky-cta');
     var heroForm = document.getElementById('hero-form');
     var ctaSection = document.getElementById('cta');
+    var footer = document.querySelector('.footer');
     if (!stickyCTA || !heroForm || !ctaSection) return;
 
     var heroFormVisible = true;
     var ctaSectionVisible = false;
+    var footerVisible = false;
 
     function updateStickyVisibility() {
-      if (!heroFormVisible && !ctaSectionVisible) {
+      if (!heroFormVisible && !ctaSectionVisible && !footerVisible) {
         stickyCTA.classList.add('is-visible');
       } else {
         stickyCTA.classList.remove('is-visible');
@@ -1284,6 +1286,14 @@
 
     heroObserver.observe(heroForm);
     ctaObserver.observe(ctaSection);
+
+    if (footer) {
+      var footerObserver = new IntersectionObserver(function (entries) {
+        footerVisible = entries[0].isIntersecting;
+        updateStickyVisibility();
+      }, { threshold: 0 });
+      footerObserver.observe(footer);
+    }
 
     // Handle sticky form submission — delegate to main form logic
     var stickyForm = document.getElementById('sticky-form');
