@@ -87,8 +87,7 @@
     // Update waitlist counter
     updateWaitlistCounter();
 
-    // Reposition hero-right figure for the new language's text width
-    positionHeroRightFigure();
+    // (hero-right figure removed — new hero illustrations use pure CSS positioning)
 
     // Persist
     localStorage.setItem('mamahood-lang', lang);
@@ -1078,9 +1077,6 @@
       }
     }
 
-    // Remember submission so returning visitors see the success state
-    try { localStorage.setItem('afin-submitted', Date.now().toString()); } catch (_) { /* private browsing */ }
-
     // Hide the sticky CTA bar on success
     var stickyCta = document.getElementById('sticky-cta');
     if (stickyCta) {
@@ -1126,46 +1122,6 @@
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254;
   }
 
-  /**
-   * If the user already submitted, skip the forms and show the success state.
-   * This is a UX convenience — returning visitors don't see the form again.
-   */
-  function restoreSubmittedState() {
-    try {
-      var submitted = localStorage.getItem('afin-submitted');
-      if (!submitted) return;
-
-      // Show success state on both forms (hero + CTA) without animation
-      ['hero', 'cta'].forEach(function (section) {
-        var formId = section === 'hero' ? 'hero-form' : 'cta-form';
-        var successId = section === 'hero' ? 'hero-form-success' : 'cta-form-success';
-        var form = document.getElementById(formId);
-        var successEl = document.getElementById(successId);
-        if (form) {
-          form.style.display = 'none';
-        }
-        if (successEl) {
-          var messageEl = successEl.querySelector('.form-success__message');
-          if (messageEl) messageEl.textContent = I18N[currentLang].form_already;
-          successEl.classList.add('is-visible');
-
-          // Wire up "add another" for restored state too
-          var addBtn = successEl.querySelector('.form-success__add-another');
-          if (addBtn && form) {
-            addBtn.addEventListener('click', function () {
-              successEl.classList.remove('is-visible');
-              form.style.display = '';
-              form.querySelector('input[type="email"]').focus();
-            }, { once: true });
-          }
-        }
-      });
-
-      // Hide sticky CTA
-      var stickyCta = document.getElementById('sticky-cta');
-      if (stickyCta) stickyCta.style.display = 'none';
-    } catch (_) { /* localStorage unavailable — show form normally */ }
-  }
 
   // ---------- Language Toggle ----------
 
@@ -1269,43 +1225,30 @@
     }
   }
 
-  // ---------- Figure Note Positioning ----------
-  // La que Mira (hero-right) must sit right after the first line of the
-  // headline. CSS can't do this because left-aligned text has a ragged
-  // right edge — the h1 box is wider than the text visually extends.
-  // We measure the first line's rendered width via Range.getClientRects()
-  // and set the figure's `left` to match.
+  // ---------- Hero Illustration Figures ----------
+  // Three editorial margin illustrations (la-ronda, las-caminantes,
+  // la-que-abraza) placed via pure CSS positioning. Staggered entry
+  // after all hero content has settled (~2s post-load).
 
-  function positionHeroRightFigure() {
-    var figure = document.querySelector('.figure-note--hero-right');
-    var h1 = document.querySelector('.hero__headline');
-    var wrap = document.querySelector('.hero__headline-wrap');
-    if (!figure || !h1 || !wrap || window.innerWidth < 1280) return;
+  function initHeroFigures() {
+    var heroFigures = document.querySelectorAll('.hero__figure');
+    if (!heroFigures.length) return;
 
-    // Find the text node inside h1
-    var textNode = null;
-    for (var i = 0; i < h1.childNodes.length; i++) {
-      if (h1.childNodes[i].nodeType === 3 && h1.childNodes[i].textContent.trim()) {
-        textNode = h1.childNodes[i];
-        break;
-      }
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      // Instant visibility, no stagger
+      heroFigures.forEach(function(el) { el.classList.add('is-visible'); });
+      return;
     }
-    if (!textNode) return;
 
-    // getClientRects() on a Range spanning inline text returns one rect
-    // per line. rects[0] is the first line — its .right is where the
-    // first line's text visually ends, regardless of text-wrap: balance.
-    var range = document.createRange();
-    range.setStart(textNode, 0);
-    range.setEnd(textNode, textNode.textContent.length);
-    var rects = range.getClientRects();
-    if (!rects.length) return;
-
-    var firstLineRight = rects[0].right;
-    var wrapLeft = wrap.getBoundingClientRect().left;
-
-    // 6px breathing gap between text edge and figure
-    figure.style.left = (firstLineRight - wrapLeft + 6) + 'px';
+    // Staggered fade-in: 2.0s base + 200ms per figure
+    setTimeout(function() {
+      heroFigures.forEach(function(el, i) {
+        setTimeout(function() {
+          el.classList.add('is-visible');
+        }, i * 200);
+      });
+    }, 2000);
   }
 
   // ---------- Init ----------
@@ -1335,20 +1278,16 @@
     currentLang = detectLanguage();
     switchLanguage(currentLang);
 
-    // Position hero right figure after language is set (text determines position)
-    positionHeroRightFigure();
-    window.addEventListener('resize', positionHeroRightFigure, { passive: true });
-
     // Initialize all modules
     initNavbar();
     initScrollAnimations();
     initPromiseCarousel();
     initScrollDepthTracking();
     initForms();
-    restoreSubmittedState();
     initLanguageToggle();
     initSmoothScroll();
     initStickyCTA();
+    initHeroFigures();
     updateWaitlistCounter();
 
     // Track page view
