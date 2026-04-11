@@ -268,10 +268,10 @@
       hiwFigureObserver.observe(hiwFigure);
     }
 
-    // Footer figure (la-caminante) — CSS starts animation-play-state: paused;
-    // this observer switches to running when visible, paused when offscreen.
-    var footerFigure = document.querySelector('.footer__figure');
-    if (footerFigure) {
+    // Footer figures (la-caminante left + la-que-mira right) — CSS starts
+    // animation-play-state: paused; observer switches to running when visible.
+    var footerFigures = document.querySelectorAll('.footer__figure');
+    if (footerFigures.length) {
       var footerFigureObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
@@ -281,7 +281,7 @@
           }
         });
       }, { threshold: 0 });
-      footerFigureObserver.observe(footerFigure);
+      footerFigures.forEach(function (fig) { footerFigureObserver.observe(fig); });
     }
   }
 

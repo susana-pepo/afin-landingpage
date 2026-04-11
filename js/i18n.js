@@ -24,11 +24,11 @@ const I18N = {
     nav_logo: 'Afín',
 
     // Hero
-    hero_headline: 'Motherhood was never meant to be this lonely.',
-    hero_subhead: "Let\u2019s fix that \u2014 one coffee at a time.",
-    hero_cta: 'Find your people',
+    hero_headline: 'Motherhood doesn\u2019t have to be this lonely.',
+    hero_subhead: "Let\u2019s change that. One coffee at a time.",
+    hero_cta: 'Save my spot',
     hero_input_placeholder: 'Your email',
-    hero_disclaimer: 'Free. No spam. Unsubscribe anytime.',
+    hero_disclaimer: 'We\u2019ll write once, when Af\u00EDn launches near you.',
 
     // Hero — dictionary entry. Clarifies "Afín" (Spanish for kindred / like-
     // minded) from the first frame. Headword + IPA are identical across all
@@ -37,7 +37,7 @@ const I18N = {
     // bolded lead word, `_gloss` is the rest (starts with punctuation).
     hero_definition_pos: 'adj.',
     hero_definition_emph: 'Kindred',
-    hero_definition_gloss: '; of like mind. Connected by affinity, not proximity.',
+    hero_definition_gloss: '; of like mind. Connected by something deeper than distance.',
 
     // Recognition
     recognition_title: 'Sound familiar?',
@@ -52,22 +52,22 @@ const I18N = {
 
     // Promise — 3 pillars (the emotional WHY: kindred / plan / village)
     promise_title: 'Not another Facebook group.',
-    promise_pillar_1_title: 'Kindred, not just close.',
+    promise_pillar_1_title: 'Someone who actually gets it.',
     promise_pillar_1_body: "Language, values, your kid\u2019s stage and temperament, your own rhythm. The quiet things that turn \u201Ca mom nearby\u201D into someone af\u00EDn to you.",
-    promise_pillar_2_title: 'A plan, not a maybe.',
-    promise_pillar_2_body: "One-to-one if a group feels like too much. A small pod. A bigger table when you\u2019re ready. Every way in comes with a real first meetup \u2014 a caf\u00E9, a day, a yes. No \u201Cwe should totally hang out someday.\u201D",
-    promise_pillar_3_title: 'A village, not a feed.',
-    promise_pillar_3_body: "A pediatrician rec at 11pm. A \u201Cthat playground is closed\u201D at 8am. A \u201Cme too\u201D on the Tuesdays that break you. The village doesn\u2019t clock out when the coffee ends.",
+    promise_pillar_2_title: 'A caf\u00E9. A day. A yes.',
+    promise_pillar_2_body: "One-to-one if a group feels like too much. A small pod. A bigger table when you\u2019re ready. Every way in comes with a real first meetup. No \u201Cwe should totally hang out someday.\u201D",
+    promise_pillar_3_title: 'Still there at 2am.',
+    promise_pillar_3_body: "A pediatrician rec at 11pm. A \u201Cthat playground is closed\u201D at 8am. A \u201Cme too\u201D on the hard Tuesdays. The village doesn\u2019t clock out when the coffee ends.",
 
     // How It Works — the method (three parallel pillars, not a funnel)
     // Key prefix kept as `features_*` to avoid breaking HTML data-i18n refs.
-    features_title: 'How Af\u00EDn works for you.',
+    features_title: 'How Af\u00EDn works.',
     features_pillar_1_title: 'We match on more than postcode.',
-    features_pillar_1_body: "Two minutes to tell us about your language, values, your kid\u2019s stage, the rhythm of your days. Then we look for moms whose shape of life fits yours \u2014 not just the ones on your street.",
+    features_pillar_1_body: "Two minutes to tell us about your language, values, your kid\u2019s stage, the rhythm of your days. Then we look for moms whose shape of life fits yours, beyond your street.",
     features_pillar_2_title: 'We make the first move.',
-    features_pillar_2_body: "No swiping. No \u201Chi\u201D that leads nowhere. We suggest a small handful of moms on your wavelength and propose a real first meetup \u2014 1:1 or a small group, a caf\u00E9 nearby, a time that works. All you do is say yes.",
+    features_pillar_2_body: "No swiping, no dead-end hellos. We suggest a small handful of moms on your wavelength and propose a real first meetup. One-on-one or a small group, a caf\u00E9 nearby, a time that works. You just say yes.",
     features_pillar_3_title: 'We keep the village warm.',
-    features_pillar_3_body: "A pod space for the people you\u2019ve met. A wider room to ask the mom questions nobody else can answer \u2014 a pediatrician, a Kita, a 2am doubt. Help, company, local know-how. Between meetups and beyond them.",
+    features_pillar_3_body: "Your own space with the mothers you\u2019ve met. A bigger room for the questions only other moms can answer: a pediatrician, a Kita, a doubt at 2am. Help, company, and someone who knows the neighborhood. The village lives between meetups.",
 
     // Social proof
     social_stat_1_number: '70%',
@@ -75,16 +75,16 @@ const I18N = {
     social_stat_2_number: '1 in 5',
     social_stat_2_label: 'feels that loneliness every single day',
     social_stat_3_number: '0',
-    social_stat_3_label: 'apps that actually help you meet \u2014 until now',
-    social_stat_3_label_pre: 'apps that actually help you meet \u2014',
-    social_stat_3_label_em: 'until now',
+    social_stat_3_label: 'apps that actually help you meet. Until now.',
+    social_stat_3_label_pre: 'apps that actually help you meet.',
+    social_stat_3_label_em: 'Until now.',
 
     // Final CTA
     cta_headline: "You weren\u2019t meant to do this alone.",
     cta_subhead: "Join the waitlist. We'll let you know when we're ready in your neighborhood.",
     cta_optional_label: "What's the hardest part of being a new mom in a new city?",
     cta_optional_tag: '(optional)',
-    cta_optional_hint: 'Share this when you sign up — it helps us build what you actually need.',
+    cta_optional_hint: 'Share this when you sign up. It helps us build what you actually need.',
     cta_counter_joining: 'Moms in Berlin are starting to join',
     cta_counter_waiting: '{count} moms in Berlin are already waiting',
     cta_counter_over: 'Over {count} moms in Berlin are waiting',
@@ -96,13 +96,13 @@ const I18N = {
     form_trust: 'Your data stays in the EU. GDPR compliant.',
 
     // Form states
-    form_success: "You\u2019re in! We\u2019ll be in touch.",
-    form_already: "You\u2019re already on the list! We\u2019ll be in touch.",
+    form_success: "You\u2019re in. We\u2019ll write when Af\u00EDn launches near you.",
+    form_already: "You\u2019re already on the list. We\u2019ll write when we launch near you.",
     form_error_empty: 'Please enter your email address',
     form_error_invalid: "That doesn\u2019t look like an email address",
     form_error_network: 'Something went wrong. Please try again.',
     form_error_rate_limit: 'Too many attempts. Please try again later.',
-    form_add_another: 'Add another email',
+    form_add_another: 'Invite a friend',
 
     // Footer
     footer_made_in: 'Made with \u2661 in Berlin',
@@ -112,11 +112,11 @@ const I18N = {
     footer_copyright: '\u00A9 2026 Afín. All rights reserved.',
 
     // Footer
-    footer_tagline: 'The app that helps you meet \u2014 not just match.',
+    footer_tagline: 'Motherhood, accompanied.',
 
     // Stats & CTA extras
     stats_source: 'Source: Motherly State of Motherhood Survey, 2024',
-    cta_trust_signal: 'Launching in Berlin \u2014 Prenzlauer Berg, Friedrichshain, Kreuzberg & more',
+    cta_trust_signal: 'Launching in Berlin: Prenzlauer Berg, Friedrichshain, Kreuzberg and more.',
 
     // Accessibility
     skip_to_content: 'Skip to content',
@@ -183,18 +183,18 @@ const I18N = {
   de: {
     nav_logo: 'Afín',
 
-    hero_headline: 'Muttersein war nie daf\u00FCr gedacht, so einsam zu sein.',
-    hero_subhead: 'Lass uns das \u00E4ndern \u2014 ein Kaffee nach dem anderen.',
-    hero_cta: 'Finde deine Leute',
+    hero_headline: 'Muttersein muss nicht so einsam sein.',
+    hero_subhead: 'Lass uns das \u00E4ndern. Ein Kaffee nach dem anderen.',
+    hero_cta: 'Platz sichern',
     hero_input_placeholder: 'Deine E-Mail',
-    hero_disclaimer: 'Kostenlos. Kein Spam. Jederzeit abmeldbar.',
+    hero_disclaimer: 'Wir schreiben einmal, wenn Af\u00EDn in deiner N\u00E4he startet.',
 
     // Hero — dictionary entry. Uses "Wahlverwandtschaft" (Goethe's "elective
     // affinity") — a literary German term for deep, chosen kinship that
     // matches the brand's Mediterranean-literary voice.
     hero_definition_pos: 'Adj.',
     hero_definition_emph: 'Verwandt',
-    hero_definition_gloss: ', gleichgesinnt. Verbunden durch Wahlverwandtschaft, nicht durch N\u00E4he.',
+    hero_definition_gloss: ', gleichgesinnt. Durch Wahlverwandtschaft verbunden.',
 
     recognition_title: 'Kommt dir das bekannt vor?',
     recognition_card_1_title: 'Das leise Scrollen um zwei Uhr nachts',
@@ -207,35 +207,35 @@ const I18N = {
     recognition_card_4_body: 'Freier Vormittag. Niemand zum Anrufen. Du bleibst wieder zuhause.',
 
     promise_title: 'Keine weitere Facebook-Gruppe.',
-    promise_pillar_1_title: 'Verwandt, nicht nur in der N\u00E4he.',
+    promise_pillar_1_title: 'Eine, die dich wirklich versteht.',
     promise_pillar_1_body: 'Sprache, Werte, das Alter und Temperament deines Kindes, dein eigener Rhythmus. Die leisen Dinge, die aus \u201Eeiner Mutter in der N\u00E4he\u201C jemanden machen, der wirklich af\u00EDn zu dir ist.',
-    promise_pillar_2_title: 'Ein Plan, kein Vielleicht.',
-    promise_pillar_2_body: 'Eins-zu-eins, wenn dir eine Gruppe zu viel ist. Eine kleine Runde, wenn das dein Tempo ist. Ein gr\u00F6\u00DFerer Tisch, wenn du so weit bist. Jeder Weg hinein kommt mit einem echten ersten Treffen \u2014 ein Caf\u00E9, ein Tag, ein Ja. Kein \u201EWir sollten uns echt mal treffen.\u201C',
-    promise_pillar_3_title: 'Ein Dorf, kein Feed.',
-    promise_pillar_3_body: 'Eine Kinderarzt-Empfehlung um 23 Uhr. Ein \u201EDer Spielplatz ist heute zu\u201C um 8 Uhr morgens. Ein \u201EMir geht\u2019s genauso\u201C an den Dienstagen, die dich brechen. Das Dorf hat nicht Feierabend, wenn der Kaffee vorbei ist.',
+    promise_pillar_2_title: 'Ein Caf\u00E9. Ein Tag. Ein Ja.',
+    promise_pillar_2_body: 'Eins-zu-eins, wenn dir eine Gruppe zu viel ist. Eine kleine Runde, wenn das dein Tempo ist. Ein gr\u00F6\u00DFerer Tisch, wenn du so weit bist. Jeder Weg hinein kommt mit einem echten ersten Treffen. Kein \u201EWir sollten uns echt mal treffen.\u201C',
+    promise_pillar_3_title: 'Noch da um zwei Uhr nachts.',
+    promise_pillar_3_body: 'Eine Kinderarzt-Empfehlung um 23 Uhr. Ein \u201EDer Spielplatz ist heute zu\u201C um 8 Uhr morgens. Ein \u201EMir geht\u2019s genauso\u201C an den schweren Dienstagen. Das Dorf hat nicht Feierabend, wenn der Kaffee vorbei ist.',
 
-    features_title: 'Wie Af\u00EDn f\u00FCr dich funktioniert.',
+    features_title: 'So funktioniert Af\u00EDn.',
     features_pillar_1_title: 'Wir matchen auf mehr als Postleitzahl.',
-    features_pillar_1_body: 'Zwei Minuten, um uns von deiner Sprache, deinen Werten, der Phase deines Kindes und dem Rhythmus deiner Tage zu erz\u00E4hlen. Dann suchen wir M\u00FCtter, deren Alltag zu deinem passt \u2014 nicht einfach die, die in deiner Stra\u00DFe wohnen.',
+    features_pillar_1_body: 'Zwei Minuten, um uns von deiner Sprache, deinen Werten, der Phase deines Kindes und dem Rhythmus deiner Tage zu erz\u00E4hlen. Dann suchen wir M\u00FCtter, deren Alltag zu deinem passt, \u00FCber deine Stra\u00DFe hinaus.',
     features_pillar_2_title: 'Wir machen den ersten Schritt.',
-    features_pillar_2_body: 'Kein Swipen. Kein \u201EHi\u201C, das ins Leere l\u00E4uft. Wir schlagen dir eine kleine Auswahl an M\u00FCttern auf deiner Wellenl\u00E4nge vor \u2014 und ein echtes erstes Treffen: 1:1 oder kleine Gruppe, ein Caf\u00E9 in der N\u00E4he, eine Uhrzeit, die passt. Du sagst nur Ja.',
+    features_pillar_2_body: 'Kein Swipen, kein \u201EHi\u201C ins Leere. Wir schlagen dir eine kleine Auswahl an M\u00FCttern auf deiner Wellenl\u00E4nge vor und ein echtes erstes Treffen: 1:1 oder kleine Gruppe, ein Caf\u00E9 in der N\u00E4he, eine Uhrzeit, die passt. Du sagst nur Ja.',
     features_pillar_3_title: 'Wir halten das Dorf warm.',
-    features_pillar_3_body: 'Ein eigener Raum f\u00FCr die Menschen, die du getroffen hast. Ein gr\u00F6\u00DFerer Raum f\u00FCr die Mama-Fragen, die sonst niemand beantworten kann \u2014 eine Kinder\u00E4rztin, eine Kita, ein Zweifel um 2 Uhr morgens. Hilfe, Gesellschaft, lokales Wissen. Zwischen Treffen und dar\u00FCber hinaus.',
+    features_pillar_3_body: 'Dein eigener Raum mit den M\u00FCttern, die du getroffen hast. Ein gr\u00F6\u00DFerer Raum f\u00FCr die Fragen, die nur andere M\u00FCtter beantworten k\u00F6nnen: eine Kinder\u00E4rztin, eine Kita, ein Zweifel um 2 Uhr nachts. Hilfe, Gesellschaft, und jemand, der die Gegend kennt. Das Dorf lebt zwischen den Treffen.',
 
     social_stat_1_number: '70%',
     social_stat_1_label: 'der M\u00FCtter sagen, Mutterschaft ist einsamer als erwartet',
     social_stat_2_number: '1 von 5',
     social_stat_2_label: 'sp\u00FCrt diese Einsamkeit jeden einzelnen Tag',
     social_stat_3_number: '0',
-    social_stat_3_label: 'Apps, die dir wirklich beim Treffen helfen \u2014 bis jetzt',
-    social_stat_3_label_pre: 'Apps, die dir wirklich beim Treffen helfen \u2014',
-    social_stat_3_label_em: 'bis jetzt',
+    social_stat_3_label: 'Apps, die dir wirklich beim Treffen helfen. Bis jetzt.',
+    social_stat_3_label_pre: 'Apps, die dir wirklich beim Treffen helfen.',
+    social_stat_3_label_em: 'Bis jetzt.',
 
     cta_headline: 'Du warst nie daf\u00FCr gedacht, das allein zu machen.',
     cta_subhead: 'Trag dich auf die Warteliste. Wir melden uns, sobald wir in deinem Kiez soweit sind.',
     cta_optional_label: 'Was ist das Schwierigste daran, eine neue Mama in einer neuen Stadt zu sein?',
     cta_optional_tag: '(optional)',
-    cta_optional_hint: 'Teile uns das mit, wenn du dich anmeldest \u2014 so k\u00F6nnen wir bauen, was du wirklich brauchst.',
+    cta_optional_hint: 'Teile uns das mit, wenn du dich anmeldest. So k\u00F6nnen wir bauen, was du wirklich brauchst.',
     cta_counter_joining: 'M\u00FCtter in Berlin melden sich an',
     cta_counter_waiting: '{count} M\u00FCtter in Berlin warten bereits',
     cta_counter_over: '\u00DCber {count} M\u00FCtter in Berlin warten',
@@ -243,13 +243,13 @@ const I18N = {
     cta_disclaimer: 'Dauert 5 Sekunden. Wir mailen nur, wenn es z\u00E4hlt.',
     form_trust: 'Deine Daten bleiben in der EU. DSGVO-konform.',
 
-    form_success: 'Du bist dabei! Wir melden uns.',
-    form_already: 'Du stehst schon auf der Liste! Wir melden uns.',
+    form_success: 'Du bist dabei. Wir schreiben, wenn Af\u00EDn bei dir startet.',
+    form_already: 'Du stehst schon auf der Liste. Wir schreiben, wenn wir bei dir starten.',
     form_error_empty: 'Bitte gib deine E-Mail-Adresse ein',
     form_error_invalid: 'Das sieht nicht wie eine E-Mail-Adresse aus',
     form_error_network: 'Etwas ist schiefgelaufen. Bitte versuch es nochmal.',
     form_error_rate_limit: 'Zu viele Versuche. Bitte versuche es sp\u00e4ter nochmal.',
-    form_add_another: 'Weitere E-Mail hinzuf\u00fcgen',
+    form_add_another: 'Eine Freundin einladen',
 
     footer_made_in: 'Made with \u2661 in Berlin',
     footer_privacy: 'Datenschutz',
@@ -258,11 +258,11 @@ const I18N = {
     footer_copyright: '\u00A9 2026 Afín. Alle Rechte vorbehalten.',
 
     // Footer
-    footer_tagline: 'Die App, die euch zusammenbringt \u2014 nicht nur matcht.',
+    footer_tagline: 'Mutterschaft, begleitet.',
 
     // Stats & CTA extras
     stats_source: 'Quelle: Motherly State of Motherhood Survey, 2024',
-    cta_trust_signal: 'Start in Berlin \u2014 Prenzlauer Berg, Friedrichshain, Kreuzberg & mehr',
+    cta_trust_signal: 'Start in Berlin: Prenzlauer Berg, Friedrichshain, Kreuzberg und mehr.',
 
     skip_to_content: 'Zum Inhalt springen',
     lang_toggle_label: 'Sprache wechseln zu {lang}',
@@ -328,18 +328,18 @@ const I18N = {
   es: {
     nav_logo: 'Afín',
 
-    hero_headline: 'La maternidad nunca deber\u00EDa ser tan solitaria.',
-    hero_subhead: 'Arreglemos eso \u2014 un caf\u00E9 a la vez.',
-    hero_cta: 'Encuentra a tu gente',
+    hero_headline: 'La maternidad no tiene que ser tan solitaria.',
+    hero_subhead: 'Vamos a cambiarlo. Un caf\u00E9 a la vez.',
+    hero_cta: 'Ap\u00FAntame',
     hero_input_placeholder: 'Tu email',
-    hero_disclaimer: 'Gratis. Sin spam. Cancela cuando quieras.',
+    hero_disclaimer: 'Te escribimos una vez, cuando Af\u00EDn llegue a tu barrio.',
 
     // Hero — dictionary entry. "Afines" echoes the Promise P1 title
     // ("Afines, no solo cercanas") — small recursive reference into the
     // body of the page.
     hero_definition_pos: 'adj.',
     hero_definition_emph: 'Afines',
-    hero_definition_gloss: ', no solo cercanas. Conectadas por afinidad, no por proximidad.',
+    hero_definition_gloss: ', no solo cercanas. Conectadas por afinidad, m\u00E1s all\u00E1 de la distancia.',
 
     recognition_title: '\u00BFTe suena?',
     recognition_card_1_title: 'El scroll silencioso a las 2 de la madrugada',
@@ -352,35 +352,35 @@ const I18N = {
     recognition_card_4_body: 'Ma\u00F1ana libre. Nadie a quien llamar. Te quedas en casa otra vez.',
 
     promise_title: 'No es otro grupo de Facebook.',
-    promise_pillar_1_title: 'Afines, no solo cercanas.',
+    promise_pillar_1_title: 'Alguien que de verdad te entiende.',
     promise_pillar_1_body: 'Idioma, valores, la etapa y el car\u00E1cter de tu hijo, tu propio ritmo. Las cosas sutiles que convierten \u201Cuna mam\u00E1 cerca\u201D en alguien af\u00EDn a ti.',
-    promise_pillar_2_title: 'Un plan, no un quiz\u00E1s.',
-    promise_pillar_2_body: 'Un t\u00FA a t\u00FA si un grupo se siente demasiado. Un grupito. Una mesa m\u00E1s grande cuando est\u00E9s lista. Cada forma de entrar trae una primera quedada real \u2014 un caf\u00E9, un d\u00EDa, un s\u00ED. Nada de \u201Ctendr\u00EDamos que quedar alg\u00FAn d\u00EDa\u201D.',
-    promise_pillar_3_title: 'Una tribu, no un feed.',
-    promise_pillar_3_body: 'Una recomendaci\u00F3n de pediatra a las 11 de la noche. Un \u201Cese parque est\u00E1 cerrado\u201D a las 8 de la ma\u00F1ana. Un \u201Cyo tambi\u00E9n\u201D en los martes que te rompen. La tribu no se va cuando se acaba el caf\u00E9.',
+    promise_pillar_2_title: 'Un caf\u00E9. Un d\u00EDa. Un s\u00ED.',
+    promise_pillar_2_body: 'Un t\u00FA a t\u00FA si un grupo se siente demasiado. Un grupito. Una mesa m\u00E1s grande cuando est\u00E9s lista. Cada forma de entrar trae una primera quedada real. Nada de \u201Ctendr\u00EDamos que quedar alg\u00FAn d\u00EDa\u201D.',
+    promise_pillar_3_title: 'Todav\u00EDa ah\u00ED a las 2 de la madrugada.',
+    promise_pillar_3_body: 'Una recomendaci\u00F3n de pediatra a las 11 de la noche. Un \u201Cese parque est\u00E1 cerrado\u201D a las 8 de la ma\u00F1ana. Un \u201Cyo tambi\u00E9n\u201D en los martes dif\u00EDciles. La tribu no se va cuando se acaba el caf\u00E9.',
 
-    features_title: 'C\u00F3mo funciona Af\u00EDn para ti.',
+    features_title: 'As\u00ED funciona Af\u00EDn.',
     features_pillar_1_title: 'Hacemos match con m\u00E1s que tu c\u00F3digo postal.',
-    features_pillar_1_body: 'Dos minutos para contarnos sobre tu idioma, tus valores, la etapa de tu hijo, el ritmo de tus d\u00EDas. Luego buscamos madres cuya vida tenga una forma parecida a la tuya \u2014 no solo las que viven en tu calle.',
+    features_pillar_1_body: 'Dos minutos para contarnos sobre tu idioma, tus valores, la etapa de tu hijo, el ritmo de tus d\u00EDas. Luego buscamos madres cuya vida tenga una forma parecida a la tuya, m\u00E1s all\u00E1 de tu calle.',
     features_pillar_2_title: 'Damos el primer paso.',
-    features_pillar_2_body: 'Nada de swiping. Nada de \u201Chola\u201D que no lleva a ning\u00FAn sitio. Te proponemos un pu\u00F1ado peque\u00F1o de madres en tu misma onda y una primera quedada real \u2014 1:1 o un grupito, un caf\u00E9 cerca, una hora que funciona. T\u00FA solo dices que s\u00ED.',
+    features_pillar_2_body: 'Nada de swiping, nada de \u00ABhola\u00BB sin respuesta. Te proponemos un pu\u00F1ado peque\u00F1o de madres en tu misma onda y una primera quedada real. Cara a cara o un grupito, un caf\u00E9 cerca, una hora que funciona. T\u00FA solo dices que s\u00ED.',
     features_pillar_3_title: 'Mantenemos la tribu cerca.',
-    features_pillar_3_body: 'Un espacio de grupo para las personas que ya has conocido. Una sala m\u00E1s grande para hacer esas preguntas de madre que nadie m\u00E1s puede contestar \u2014 un pediatra, una guarder\u00EDa, una duda a las 2 de la madrugada. Ayuda, compa\u00F1\u00EDa, saber local. Entre quedadas y m\u00E1s all\u00E1 de ellas.',
+    features_pillar_3_body: 'Tu propio espacio con las madres que ya conoces. Una sala m\u00E1s grande para las preguntas que solo otras madres pueden contestar: un pediatra, una guarder\u00EDa, una duda a las 2 de la madrugada. Ayuda, compa\u00F1\u00EDa, y alguien que conoce el barrio. La tribu vive entre quedadas.',
 
     social_stat_1_number: '70%',
     social_stat_1_label: 'de las madres dicen que la maternidad es m\u00E1s solitaria de lo esperado',
     social_stat_2_number: '1 de 5',
     social_stat_2_label: 'siente esa soledad cada d\u00EDa',
     social_stat_3_number: '0',
-    social_stat_3_label: 'apps que realmente te ayudan a quedar \u2014 hasta ahora',
-    social_stat_3_label_pre: 'apps que realmente te ayudan a quedar \u2014',
-    social_stat_3_label_em: 'hasta ahora',
+    social_stat_3_label: 'apps que realmente te ayudan a quedar. Hasta ahora.',
+    social_stat_3_label_pre: 'apps que realmente te ayudan a quedar.',
+    social_stat_3_label_em: 'Hasta ahora.',
 
     cta_headline: 'No estabas hecha para hacer esto sola.',
     cta_subhead: 'Ap\u00FAntate a la lista de espera. Te avisaremos cuando estemos listos en tu barrio.',
     cta_optional_label: '\u00BFQu\u00E9 es lo m\u00E1s dif\u00EDcil de ser mam\u00E1 nueva en una ciudad nueva?',
     cta_optional_tag: '(opcional)',
-    cta_optional_hint: 'Comp\u00E1rtelo al apuntarte \u2014 nos ayuda a crear lo que de verdad necesitas.',
+    cta_optional_hint: 'Comp\u00E1rtelo al apuntarte. Nos ayuda a crear lo que de verdad necesitas.',
     cta_counter_joining: 'Madres en Berl\u00EDn se est\u00E1n uniendo',
     cta_counter_waiting: '{count} madres en Berl\u00EDn ya est\u00E1n esperando',
     cta_counter_over: 'M\u00E1s de {count} madres en Berl\u00EDn esperan',
@@ -388,13 +388,13 @@ const I18N = {
     cta_disclaimer: '5 segundos. Solo te escribimos cuando importa.',
     form_trust: 'Tus datos se quedan en la UE. Cumplimos con el RGPD.',
 
-    form_success: '\u00A1Listo! Estar\u00E1s en contacto pronto.',
-    form_already: '\u00A1Ya est\u00E1s en la lista! Te escribiremos pronto.',
+    form_success: 'Listo. Te escribimos cuando Af\u00EDn llegue a tu barrio.',
+    form_already: 'Ya est\u00E1s en la lista. Te escribimos cuando lleguemos a tu barrio.',
     form_error_empty: 'Por favor, ingresa tu email',
     form_error_invalid: 'Eso no parece un email',
     form_error_network: 'Algo sali\u00F3 mal. Int\u00E9ntalo de nuevo.',
     form_error_rate_limit: 'Demasiados intentos. Int\u00E9ntalo de nuevo m\u00E1s tarde.',
-    form_add_another: 'A\u00f1adir otro email',
+    form_add_another: 'Invita a una amiga',
 
     footer_made_in: 'Hecho en Berl\u00EDn',
     footer_privacy: 'Pol\u00EDtica de privacidad',
@@ -403,11 +403,11 @@ const I18N = {
     footer_copyright: '\u00A9 2026 Afín. Todos los derechos reservados.',
 
     // Footer
-    footer_tagline: 'La app que te ayuda a encontrarte \u2014 no solo a hacer match.',
+    footer_tagline: 'Maternidad, acompa\u00F1ada.',
 
     // Stats & CTA extras
     stats_source: 'Fuente: Motherly State of Motherhood Survey, 2024',
-    cta_trust_signal: 'Lanzamiento en Berl\u00EDn \u2014 Prenzlauer Berg, Friedrichshain, Kreuzberg y m\u00E1s',
+    cta_trust_signal: 'Lanzamiento en Berl\u00EDn: Prenzlauer Berg, Friedrichshain, Kreuzberg y m\u00E1s.',
 
     skip_to_content: 'Ir al contenido',
     lang_toggle_label: 'Cambiar idioma a {lang}',

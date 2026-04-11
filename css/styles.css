@@ -1982,11 +1982,10 @@ section.promise {
    signature element. The --compact variant is hidden via inline style
    on the HTML element. CSS kept minimal for cleanup. */
 
-/* Matisse decorative figure — la-que-mira ("the one who watches").
-   Right margin, desktop >=1280px only. Same absolute-positioning pattern
-   as social-proof__figure and hero__figure. Lighter opacity (0.06) since
-   this section is on --paper (light ground). 17s matisseSway (prime,
-   unique period for this section). */
+/* Matisse decorative figure — las-caminantes ("the walkers", two women).
+   Centered background watermark, desktop >=1280px only. Full section
+   height, centered on both axes for an ambient background vibe.
+   17s matisseSway (prime, unique period for this section). */
 .how-it-works__figure {
   position: absolute;
   pointer-events: none;
@@ -2000,19 +1999,20 @@ section.promise {
 @media (min-width: 1280px) {
   .how-it-works__figure {
     display: block;
-    width: clamp(120px, 10vw, 180px);
-    height: auto;
-    right: max(var(--space-lg), calc((100% - 1120px) / 2 - 80px));
+    width: auto;
+    height: 100%;
+    left: 50%;
     top: 50%;
-    transform: translateY(-50%);
+    transform: translate(-50%, -50%);
   }
 
   /* 4-class specificity (0,4,0) beats .js-loaded .js-animate.is-visible (0,3,0).
-     Higher opacity than dark-ground figures (0.06 was invisible on --paper).
-     0.10 reads as a watermark on cream — visible but subordinate. */
+     0.10 reads as a watermark on cream — visible but subordinate.
+     Centered on section — la-caminante is slender/vertical so she
+     doesn't obscure the pillar photos. */
   .js-loaded .how-it-works__figure.how-it-works__figure.is-visible {
     opacity: 0.10;
-    transform: translateY(-50%);
+    transform: translate(-50%, -50%);
     animation: matisseSwayHIW 17s ease-in-out infinite;
   }
 
@@ -2021,13 +2021,13 @@ section.promise {
   }
 }
 
-/* Composed sway preserving translateY(-50%) centering — same pattern
-   as matisseSwayFooter. 17s prime period, unique to this section. */
+/* Composed sway preserving translate(-50%, -50%) centering.
+   17s prime period, unique to this section. */
 @keyframes matisseSwayHIW {
-  0%, 100% { transform: translateY(-50%) rotate(0deg); }
-  25%      { transform: translateY(calc(-50% - 2px)) rotate(0.35deg); }
-  50%      { transform: translateY(calc(-50% + 1px)) rotate(-0.25deg); }
-  75%      { transform: translateY(calc(-50% - 1px)) rotate(0.1deg); }
+  0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+  25%      { transform: translate(-50%, calc(-50% - 2px)) rotate(0.35deg); }
+  50%      { transform: translate(-50%, calc(-50% + 1px)) rotate(-0.25deg); }
+  75%      { transform: translate(-50%, calc(-50% - 1px)) rotate(0.1deg); }
 }
 
 .how-it-works__title {
@@ -2706,13 +2706,10 @@ section.promise {
   overflow: hidden;
 }
 
-/* ---------- Footer — La Caminante Watermark ----------
-   Walking figure as a closing editorial motif on the dark footer-ink
-   ground. Same SVG + same invert technique as .social-proof__figure —
-   dark fills (#373029) flip to warm cream via invert(1) + sepia warmth.
-   No mix-blend-mode needed — la-caminante has only dark fills (no light
-   background fills that would invert to dark blotches). Matches social
-   proof figures exactly because it IS the same SVG. */
+/* ---------- Footer — La Que Carga Watermark ----------
+   "The one who carries" as a closing editorial motif on the dark footer-ink
+   ground. Swapped from la-caminante (which was duplicated with social proof).
+   Dark fills flip to warm cream via invert(1) + sepia warmth. */
 
 .footer__figure {
   position: absolute;
@@ -2754,6 +2751,31 @@ section.promise {
   25%      { transform: translateY(calc(-50% - 3px)) rotate(0.4deg); }
   50%      { transform: translateY(calc(-50% + 1px)) rotate(-0.3deg); }
   75%      { transform: translateY(calc(-50% - 1px)) rotate(0.15deg); }
+}
+
+/* ---------- Footer — La Que Mira (right sentinel) ----------
+   Mirrors la-caminante on the right edge. Same filter/opacity/z-index
+   inherited from .footer__figure base. Mirrored sway (opposite rotation
+   direction, 22s vs 20s to prevent lockstep sync). */
+
+@media (min-width: 1024px) {
+  .footer__figure--right {
+    left: auto;
+    right: max(var(--space-lg), calc((100% - 1120px) / 2));
+    /* la-que-mira (1211×2519) is narrower than la-caminante (1505×2570),
+       so at the same width it renders ~22% taller. Scale width down by
+       the aspect-ratio ratio (0.4808/0.5856 ≈ 0.82) to match heights. */
+    width: clamp(90px, 8.2vw, 131px);
+    animation-name: matisseSwayFooterRight;
+    animation-duration: 22s;
+  }
+}
+
+@keyframes matisseSwayFooterRight {
+  0%, 100% { transform: translateY(-50%) rotate(0deg); }
+  25%      { transform: translateY(calc(-50% + 2px)) rotate(-0.4deg); }
+  50%      { transform: translateY(calc(-50% - 1px)) rotate(0.3deg); }
+  75%      { transform: translateY(calc(-50% + 1px)) rotate(-0.15deg); }
 }
 
 .footer__content {
