@@ -719,14 +719,14 @@ a:hover {
      designed at 300px wide, so the iframe must be at least 300px to avoid
      horizontal clipping. min(82vw, 320px) gives 320px at 390px viewport
      (iPhone 12) — enough for the 300px content + 10px padding each side.
-     aspect-ratio 3/5 (taller than 3/4) accommodates the full card stack
-     height without a blank gap below the last card.
+     Scene content is top-aligned inside the iframe (flex-start), so 3/4
+     aspect ratio keeps things tight without large centered gaps.
      Desktop (1024px+) switches to height-driven + scale(1.6) for the
      side-by-side layout — see the 1024px+ media query override. */
   width: min(82vw, 320px);
   height: auto;
   max-width: 100%;
-  aspect-ratio: 3 / 5;
+  aspect-ratio: 3 / 4;
   border: none;
   border-radius: 0;
   background: transparent;
@@ -1089,6 +1089,12 @@ a:hover {
 .waitlist-form__textarea:focus {
   border-color: var(--ink);
   box-shadow: 0 0 0 3px oklch(18% 0.018 55 / 0.08);
+}
+
+.waitlist-form__optional-hint {
+  font-size: 13px;
+  color: var(--ink-mute);
+  margin-top: var(--space-xs);
 }
 
 
@@ -2696,7 +2702,12 @@ section.promise {
   padding: 0;
   max-width: 640px;
   width: calc(100% - var(--space-xl));
+  height: fit-content;
+  min-height: 420px;
   max-height: 85vh;
+  position: fixed;
+  inset: 0;
+  margin: auto;
   box-shadow: var(--shadow-lg);
   overflow: hidden;
 }
@@ -2748,6 +2759,7 @@ section.promise {
 .legal-dialog__inner {
   display: flex;
   flex-direction: column;
+  min-height: inherit;
   max-height: 85vh;
 }
 
@@ -2806,6 +2818,7 @@ section.promise {
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
+  flex: 1;
 }
 
 .legal-dialog__body h3 {
@@ -3571,7 +3584,7 @@ body::after {
      Scale reduced from 1.8 → 1.6 for more consistent visual cropping
      across viewport heights (~65% visible at 1024vp vs the old ~55%)
      and sharper text rendering at the lower magnification.
-     aspect-ratio restored to 3/4 (mobile uses 3/5 for taller scenes). */
+     aspect-ratio 3/4 matches mobile base — consistent across breakpoints. */
   .hero__animation iframe {
     width: auto;
     height: min(75svh, 900px);
