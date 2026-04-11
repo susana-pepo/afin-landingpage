@@ -42,10 +42,17 @@
   }
 
   /* === SCENE WRAPPER === */
+  /* Mobile (iframe ≤320px wide): top-align so cards sit tight against
+     the definition text above, no large centered gaps.
+     Desktop (iframe ~450px wide via height-driven sizing): center so
+     the scale(1.6) crop shows the middle of the content. */
   .scene {
     position: absolute; inset: 0;
     display: flex; align-items: flex-start; justify-content: center;
     padding: clamp(16px, 6%, 40px) clamp(12px, 5%, 40px);
+  }
+  @media (min-width: 400px) {
+    .scene { align-items: center; }
   }
 
   /* Scene starts hidden, JS controls visibility */

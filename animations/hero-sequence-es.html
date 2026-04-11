@@ -47,6 +47,9 @@
     display: flex; align-items: flex-start; justify-content: center;
     padding: clamp(16px, 6%, 40px) clamp(12px, 5%, 40px);
   }
+  @media (min-width: 400px) {
+    .scene { align-items: center; }
+  }
 
   /* Scene starts hidden, JS controls visibility */
   .scene.hidden { opacity: 0; pointer-events: none; }
