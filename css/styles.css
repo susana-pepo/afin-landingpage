@@ -567,6 +567,14 @@ a:hover {
   width: 48px;
   height: 48px;
   flex-shrink: 0;
+  /* Micro-interaction: slow rotation driven by scroll progress.
+     --scroll-progress (0→1) is set by JS on scroll. Full page scroll
+     = one 120° rotation (one figure position), so the three figures
+     cycle through all three positions across 3 full page scrolls.
+     will-change promotes to compositor layer for jank-free scrolling. */
+  transform: rotate(calc(var(--scroll-progress, 0) * 120deg));
+  will-change: transform;
+  transition: transform 150ms linear;
 }
 
 .hero__app-name .char {
@@ -794,7 +802,7 @@ a:hover {
   opacity: 0.4;
   color: inherit;
   text-decoration: none;
-  animation: scrollBounce 2s ease-in-out 6;
+  animation: scrollBounce 2s ease-in-out infinite;
   transition: opacity var(--transition-fast) ease;
 }
 
@@ -886,10 +894,41 @@ a:hover {
   75%      { transform: rotate(0.3deg) translate(0.5px, -0.5px); }
 }
 
+/* Mid figure — 9s prime period, different axis emphasis than left.
+   Asymmetric keyframe stops (30/60/85) for organic non-mechanical feel.
+   Amplitude slightly lower than left (decreasing L→R). */
+.hero-svg__figure--mid {
+  transform-origin: 1039px 880px;
+  animation: heroSway2 9s ease-in-out 2.8s infinite;
+}
+
+@keyframes heroSway2 {
+  0%, 100% { transform: rotate(0deg) translate(0, 0); }
+  30%      { transform: rotate(-0.6deg) translate(-1px, 1px); }
+  60%      { transform: rotate(0.4deg) translate(1px, -0.5px); }
+  85%      { transform: rotate(-0.2deg) translate(-0.5px, 0.5px); }
+}
+
+/* Right figure — 11s prime period, subtlest of the three.
+   Longest period = most contemplative presence. */
+.hero-svg__figure--right {
+  transform-origin: 1620px 880px;
+  animation: heroSway3 11s ease-in-out 3.2s infinite;
+}
+
+@keyframes heroSway3 {
+  0%, 100% { transform: rotate(0deg) translate(0, 0); }
+  25%      { transform: rotate(0.5deg) translate(0.8px, -1.2px); }
+  50%      { transform: rotate(-0.3deg) translate(-0.5px, 0.8px); }
+  75%      { transform: rotate(0.2deg) translate(0.3px, -0.3px); }
+}
+
 /* Pause the infinite hero breathe + figure sway when the SVG scrolls off.
    Class toggled by an IntersectionObserver in main.js. */
 .hero-svg.is-offscreen,
-.hero-svg.is-offscreen .hero-svg__figure--left {
+.hero-svg.is-offscreen .hero-svg__figure--left,
+.hero-svg.is-offscreen .hero-svg__figure--mid,
+.hero-svg.is-offscreen .hero-svg__figure--right {
   animation-play-state: paused;
 }
 
@@ -1188,7 +1227,11 @@ a:hover {
 
 .recognition {
   position: relative;
-  background: var(--moss);
+  /* Subtle vertical tint gradient — lighter moss crown fading to base.
+     Adds editorial depth without competing with the confessional copy. */
+  background:
+    linear-gradient(to bottom, oklch(32% 0.050 148 / 0.15) 0%, transparent 40%),
+    var(--moss);
   padding-top: clamp(32px, 5vw, 60px);
   padding-bottom: clamp(32px, 5vw, 60px);
 }
@@ -1343,9 +1386,11 @@ a:hover {
   }
 }
 
-/* Ambient drift — shared keyframes with social proof (spFigureDrift) */
+/* Matisse weight-shift — barely perceptible seated motion for la-sentada.
+   25s period = the quietest animated element on the page (this section is
+   the page's contemplative essay moment). Rotation-based, not vertical-bob. */
 .recognition__figure.is-visible img {
-  animation: spFigureDrift 20s ease-in-out infinite;
+  animation: matisseWeightShift 25s ease-in-out infinite;
 }
 
 .recognition__figure.is-offscreen img {
@@ -1605,6 +1650,17 @@ section.promise {
     0 0 0 1px var(--paper-on-dark-hair),
     0 36px 64px -32px oklch(8% 0.015 50 / 0.6),
     0 12px 24px -12px oklch(8% 0.015 50 / 0.35);
+}
+
+/* Mobile: bump hairline from 1px to 1.5px to avoid sub-pixel rendering
+   on high-DPR screens where 1px can vanish against the dark moss ground. */
+@media (max-width: 600px) {
+  .promise__carousel-viewport {
+    box-shadow:
+      0 0 0 1.5px var(--paper-on-dark-hair),
+      0 36px 64px -32px oklch(8% 0.015 50 / 0.6),
+      0 12px 24px -12px oklch(8% 0.015 50 / 0.35);
+  }
 }
 
 /* The strip is a transform-only translating element that holds all slides.
@@ -1925,6 +1981,54 @@ section.promise {
 /* Matisse illustration removed from this section — it's the hero's
    signature element. The --compact variant is hidden via inline style
    on the HTML element. CSS kept minimal for cleanup. */
+
+/* Matisse decorative figure — la-que-mira ("the one who watches").
+   Right margin, desktop >=1280px only. Same absolute-positioning pattern
+   as social-proof__figure and hero__figure. Lighter opacity (0.06) since
+   this section is on --paper (light ground). 17s matisseSway (prime,
+   unique period for this section). */
+.how-it-works__figure {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  display: none;
+  z-index: 0;
+  transition: opacity 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 1280px) {
+  .how-it-works__figure {
+    display: block;
+    width: clamp(120px, 10vw, 180px);
+    height: auto;
+    right: max(var(--space-lg), calc((100% - 1120px) / 2 - 80px));
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  /* 4-class specificity (0,4,0) beats .js-loaded .js-animate.is-visible (0,3,0).
+     Higher opacity than dark-ground figures (0.06 was invisible on --paper).
+     0.10 reads as a watermark on cream — visible but subordinate. */
+  .js-loaded .how-it-works__figure.how-it-works__figure.is-visible {
+    opacity: 0.10;
+    transform: translateY(-50%);
+    animation: matisseSwayHIW 17s ease-in-out infinite;
+  }
+
+  .how-it-works__figure.is-offscreen {
+    animation-play-state: paused;
+  }
+}
+
+/* Composed sway preserving translateY(-50%) centering — same pattern
+   as matisseSwayFooter. 17s prime period, unique to this section. */
+@keyframes matisseSwayHIW {
+  0%, 100% { transform: translateY(-50%) rotate(0deg); }
+  25%      { transform: translateY(calc(-50% - 2px)) rotate(0.35deg); }
+  50%      { transform: translateY(calc(-50% + 1px)) rotate(-0.25deg); }
+  75%      { transform: translateY(calc(-50% - 1px)) rotate(0.1deg); }
+}
 
 .how-it-works__title {
   text-align: left;
@@ -2321,17 +2425,17 @@ section.promise {
   }
 }
 
-/* Ambient drift — slow vertical float. 20s period = contemplative, not
-   distracting. Not a state transition — intentionally outside the shared
-   motion timing tokens (150/320/80/240ms). Don't token-ify. */
+/* Matisse sway — rotation-based motion replaces generic vertical-bob.
+   Left figure (la-nostalgica, contemplative) gets general sway at 22s.
+   Right figure (la-caminante, walking) gets lateral walk-sway at 16s.
+   Prime periods prevent sync. Anti-phase offset for organic asynchrony. */
 .social-proof__figure.is-visible img {
-  animation: spFigureDrift 20s ease-in-out infinite;
+  animation: matisseSway 22s ease-in-out infinite;
 }
 
-/* Right figure anti-phase: offset by half-cycle so the two figures
-   breathe asynchronously, like two people in quiet conversation. */
 .social-proof__figure--right.is-visible img {
-  animation-delay: -10s;
+  animation: matisseWalkSway 16s ease-in-out infinite;
+  animation-delay: -8s;
 }
 
 /* IO-paused off-viewport — observer in main.js toggles .is-offscreen */
@@ -2342,6 +2446,40 @@ section.promise {
 @keyframes spFigureDrift {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-10px); }
+}
+
+/* ─── Matisse Motion Vocabulary ─────────────────────────────────────────
+   Rotation-based sway replaces generic vertical-bob (spFigureDrift) on
+   all decorative Matisse figures. Each variant has a distinct gesture:
+   - matisseSway: general figure, rotation + vertical
+   - matisseBreathe: round/circular compositions, pure scale
+   - matisseWalkSway: walking figures, lateral emphasis
+   - matisseWeightShift: seated/resting figures, barely perceptible
+   All use prime-number periods to prevent sync. All IO-paused. */
+
+@keyframes matisseSway {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25%      { transform: rotate(0.4deg) translateY(-3px); }
+  50%      { transform: rotate(-0.3deg) translateY(1px); }
+  75%      { transform: rotate(0.15deg) translateY(-1px); }
+}
+
+@keyframes matisseBreathe {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.005); }
+}
+
+@keyframes matisseWalkSway {
+  0%, 100% { transform: rotate(0deg) translateX(0); }
+  30%      { transform: rotate(-0.5deg) translateX(1.5px); }
+  60%      { transform: rotate(0.7deg) translateX(-1px); }
+  85%      { transform: rotate(-0.2deg) translateX(0.5px); }
+}
+
+@keyframes matisseWeightShift {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  40%      { transform: rotate(0.3deg) translateY(-1.5px); }
+  70%      { transform: rotate(-0.2deg) translateY(0.5px); }
 }
 
 /* ---------- Final CTA Section ---------- */
@@ -2417,16 +2555,18 @@ section.promise {
   background: var(--paper-soft);
   border-radius: var(--radius-xl);
   padding: var(--space-xl);
-  box-shadow: var(--shadow-card);
+  /* Deeper shadow than hero form — signals final conversion moment */
+  box-shadow: 0 4px 20px oklch(18% 0.018 55 / 0.07), 0 1px 3px oklch(18% 0.018 55 / 0.04);
   max-width: 520px;
   margin: 0 auto;
   transition: box-shadow var(--transition-med) var(--ease-out-expo);
-  border: 1px solid var(--ink-hair);
+  /* Warm clay-tinted border — differentiates from hero form's neutral hairline */
+  border: 1px solid oklch(60% 0.138 40 / 0.18);
 }
 
 .cta-card:hover,
 .cta-card:focus-within {
-  box-shadow: 0 6px 28px oklch(18% 0.018 55 / 0.08), 0 0 0 1px oklch(60% 0.138 40 / 0.14);
+  box-shadow: 0 8px 36px oklch(18% 0.018 55 / 0.10), 0 0 0 1px oklch(60% 0.138 40 / 0.18);
 }
 
 .cta-card .waitlist-form {
@@ -2566,27 +2706,21 @@ section.promise {
   overflow: hidden;
 }
 
-/* ---------- Footer — Las Caminantes Watermark ----------
-   Walking figures as a closing editorial motif on the dark footer-ink
-   ground. Same invert technique as .social-proof__figure — dark SVG fills
-   (#22211B, #2D241F etc) flip to warm cream via invert(1) + sepia warmth.
-
-   Left-aligned with the container edge, vertically centered.
-   Direct opacity (no js-animate) — the footer is always last on the
-   page, no entrance animation needed. */
+/* ---------- Footer — La Caminante Watermark ----------
+   Walking figure as a closing editorial motif on the dark footer-ink
+   ground. Same SVG + same invert technique as .social-proof__figure —
+   dark fills (#373029) flip to warm cream via invert(1) + sepia warmth.
+   No mix-blend-mode needed — la-caminante has only dark fills (no light
+   background fills that would invert to dark blotches). Matches social
+   proof figures exactly because it IS the same SVG. */
 
 .footer__figure {
   position: absolute;
   pointer-events: none;
   user-select: none;
-  /* Identical filter to .social-proof__figure — invert dark fills to cream.
-     mix-blend-mode: screen makes the inverted background (near-black)
-     transparent against --footer-ink, only showing the cream silhouettes.
-     Needed because this SVG has light background fills that invert to dark,
-     unlike the cleaner social-proof SVGs (la-caminante, la-nostalgica). */
+  /* Identical filter to .social-proof__figure — invert dark fills to cream */
   filter: invert(1) sepia(0.1) brightness(0.95);
-  mix-blend-mode: screen;
-  opacity: 0.35;
+  opacity: 0.14;
   display: none;
   z-index: 0;
 }
@@ -2599,13 +2733,27 @@ section.promise {
 @media (min-width: 1024px) {
   .footer__figure {
     display: block;
-    width: clamp(200px, 18vw, 280px);
+    width: clamp(110px, 10vw, 160px);
     height: auto;
     top: 50%;
     transform: translateY(-50%);
     /* Align with the container's left edge (max-width 1120px, centered) */
     left: max(var(--space-lg), calc((100% - 1120px) / 2));
+    /* Matisse sway — page's gentlest exhale. Composes with translateY(-50%)
+       centering because this is a direct <img> (no wrapper to separate
+       positioning from animation). IO-paused by observer in main.js. */
+    animation: matisseSwayFooter 20s ease-in-out infinite;
+    animation-play-state: paused;
   }
+}
+
+/* Footer-specific sway that preserves the translateY(-50%) centering.
+   Separate keyframes needed because the transform is composed. */
+@keyframes matisseSwayFooter {
+  0%, 100% { transform: translateY(-50%) rotate(0deg); }
+  25%      { transform: translateY(calc(-50% - 3px)) rotate(0.4deg); }
+  50%      { transform: translateY(calc(-50% + 1px)) rotate(-0.3deg); }
+  75%      { transform: translateY(calc(-50% - 1px)) rotate(0.15deg); }
 }
 
 .footer__content {
@@ -2716,7 +2864,7 @@ section.promise {
   background: oklch(18% 0.018 55 / 0.55);
 }
 
-/* Entry — scale from 0.97, asymmetric (320ms enter) */
+/* Entry — scale from 0.92, asymmetric (320ms enter) */
 .legal-dialog[open] {
   animation: dialogEnter var(--transition-med) var(--ease-out-expo) both;
 }
@@ -2728,7 +2876,7 @@ section.promise {
 @keyframes dialogEnter {
   from {
     opacity: 0;
-    transform: scale(0.97) translateY(8px);
+    transform: scale(0.92) translateY(12px);
   }
 }
 
@@ -3153,6 +3301,20 @@ body::after {
   .hero__figure--ronda.is-visible {
     opacity: 0.08;
   }
+
+  /* Matisse animation — only after entrance fade completes (.is-visible).
+     abraza (embracing) gets general sway at 14s (subordinate to hero SVG).
+     ronda (circle dance) gets breathe at 18s (subtlest — 8% opacity).
+     IO-paused via .is-offscreen toggled in main.js. */
+  .hero__figure--abraza.is-visible {
+    animation: matisseSway 14s ease-in-out infinite;
+  }
+  .hero__figure--ronda.is-visible {
+    animation: matisseBreathe 18s ease-in-out infinite;
+  }
+  .hero__figure.is-offscreen {
+    animation-play-state: paused;
+  }
 }
 
 /* Entry transitions — slower and more atmospheric than standard
@@ -3165,6 +3327,7 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   .hero__figure {
     transition: none !important;
+    animation: none !important;
   }
 }
 
@@ -3276,6 +3439,14 @@ body::after {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  /* How It Works + Footer figures use translateY(-50%) for centering inside
+     their keyframes. Kill animations but preserve the centering transform. */
+  .how-it-works__figure,
+  .footer__figure {
+    animation: none !important;
+    transform: translateY(-50%) !important;
   }
 
   /* Promise carousel — kill the filmstrip transform and use instant

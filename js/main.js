@@ -233,6 +233,81 @@
         recFigureObserver.observe(el);
       });
     }
+
+    // Hero flanking figures (la-que-abraza, la-ronda) — visible only >=1280px.
+    // CSS starts them with animation; this observer toggles .is-offscreen to
+    // pause the matisseSway/matisseBreathe when scrolled away.
+    var heroFlanking = document.querySelectorAll('.hero__figure');
+    if (heroFlanking.length) {
+      var heroFigureObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('is-offscreen');
+          } else {
+            entry.target.classList.add('is-offscreen');
+          }
+        });
+      }, { threshold: 0 });
+      heroFlanking.forEach(function (el) {
+        heroFigureObserver.observe(el);
+      });
+    }
+
+    // How It Works figure (la-que-mira) — same .is-offscreen toggle pattern.
+    var hiwFigure = document.querySelector('.how-it-works__figure');
+    if (hiwFigure) {
+      var hiwFigureObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('is-offscreen');
+          } else {
+            entry.target.classList.add('is-offscreen');
+          }
+        });
+      }, { threshold: 0 });
+      hiwFigureObserver.observe(hiwFigure);
+    }
+
+    // Footer figure (la-caminante) — CSS starts animation-play-state: paused;
+    // this observer switches to running when visible, paused when offscreen.
+    var footerFigure = document.querySelector('.footer__figure');
+    if (footerFigure) {
+      var footerFigureObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.style.animationPlayState = 'running';
+          } else {
+            entry.target.style.animationPlayState = 'paused';
+          }
+        });
+      }, { threshold: 0 });
+      footerFigureObserver.observe(footerFigure);
+    }
+  }
+
+  // ---------- Navbar Mark Scroll Rotation ----------
+  // Micro-interaction: the Afín mark in the navbar rotates slowly as the
+  // user scrolls. One full page scroll = 120° rotation (one figure position).
+  // Uses requestAnimationFrame-gated passive scroll listener for zero jank.
+  // Reduced-motion: skipped entirely.
+
+  function initNavbarMarkScroll() {
+    var mark = document.querySelector('.navbar__mark');
+    if (!mark) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        requestAnimationFrame(function () {
+          var scrollMax = document.documentElement.scrollHeight - window.innerHeight;
+          var progress = scrollMax > 0 ? window.scrollY / scrollMax : 0;
+          mark.style.setProperty('--scroll-progress', progress);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
   }
 
   // ---------- Promise Carousel ----------
@@ -1378,6 +1453,7 @@
     initSmoothScroll();
     initStickyCTA();
     initHeroFigures();
+    initNavbarMarkScroll();
     initLegalDialogs();
     updateWaitlistCounter();
 
