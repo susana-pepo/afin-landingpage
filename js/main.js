@@ -1322,7 +1322,7 @@
     var copyBtn = document.querySelector('.contact-email-block__copy');
     if (copyBtn) {
       copyBtn.addEventListener('click', function () {
-        navigator.clipboard.writeText('hello@mamahood.app').then(function () {
+        navigator.clipboard.writeText('info@afin-app.com').then(function () {
           copyBtn.classList.add('is-copied');
           copyBtn.textContent = I18N[currentLang]['contact_copied'] || 'Copied!';
           var feedback = document.getElementById('copy-feedback');
@@ -1335,7 +1335,7 @@
           }, 2000);
         }).catch(function () {
           // Fallback: open mail client
-          window.location.href = 'mailto:hello@mamahood.app';
+          window.location.href = 'mailto:info@afin-app.com';
         });
       });
     }
