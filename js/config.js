@@ -4,9 +4,8 @@
  */
 
 const CONFIG = {
-  // Form backend endpoint. Set to a URL (Formspree, Netlify, etc.) to enable real submissions.
-  // When null, form submissions are logged to the console only.
-  FORM_ENDPOINT: null,
+  // Supabase Edge Function endpoint for waitlist signups (Frankfurt region).
+  FORM_ENDPOINT: 'https://jjemczqjstbwxssgarqe.supabase.co/functions/v1/waitlist',
 
   // Current waitlist signup count. Replace with an API call later if needed.
   WAITLIST_COUNT: 0,
@@ -16,9 +15,6 @@ const CONFIG = {
 
   // Supported languages
   SUPPORTED_LANGUAGES: ['en', 'de', 'es'],
-
-  // Page URL for share buttons (update when domain is live)
-  SHARE_URL: 'https://mamahood.app',
 
   // Analytics endpoint. When null, events are logged to console only.
   ANALYTICS_ENDPOINT: null,

@@ -965,9 +965,17 @@
     var section = form.closest('.hero') ? 'hero' : 'cta';
     var email = emailInput.value.trim();
 
+    // Honeypot check — bots fill the hidden "website" field, real users don't.
+    // Silently show success so the bot thinks it worked.
+    var honeypot = form.querySelector('input[name="website"]');
+    if (honeypot && honeypot.value) {
+      showFormSuccess(form, section, 'new');
+      return;
+    }
+
     // Clear previous errors
     emailInput.classList.remove('has-error', 'shake');
-    errorEl.textContent = '';
+    if (errorEl) errorEl.textContent = '';
 
     // Validate
     if (!email) {
@@ -986,7 +994,7 @@
     var optionalAnswer = '';
     var textarea = form.querySelector('.waitlist-form__textarea');
     if (textarea) {
-      optionalAnswer = textarea.value.trim();
+      optionalAnswer = textarea.value.trim().slice(0, 1000);
     }
 
     // Submit
@@ -998,7 +1006,6 @@
       language: currentLang,
       optional_answer: optionalAnswer,
       section: section,
-      timestamp: new Date().toISOString(),
     };
 
     if (CONFIG.FORM_ENDPOINT) {
@@ -1008,8 +1015,25 @@
         body: JSON.stringify(submissionData),
       })
         .then(function (res) {
+          if (res.status === 429) {
+            submitBtn.classList.remove('is-loading');
+            submitBtn.disabled = false;
+            showFormError(emailInput, errorEl, I18N[currentLang].form_error_rate_limit);
+            track('form_error', { section: section, error: 'rate_limit' });
+            return;
+          }
           if (!res.ok) throw new Error('Network response was not ok');
-          showFormSuccess(form, section);
+          return res.json();
+        })
+        .then(function (data) {
+          if (!data) return; // 429 already handled above
+          var status = data.status || 'new';
+          showFormSuccess(form, section, status);
+          track('form_submit', {
+            section: section,
+            status: status,
+            has_optional_answer: optionalAnswer.length > 0,
+          });
         })
         .catch(function () {
           submitBtn.classList.remove('is-loading');
@@ -1017,18 +1041,17 @@
           showFormError(emailInput, errorEl, I18N[currentLang].form_error_network);
         });
     } else {
-      // Console-only mode
+      // Console-only mode (no backend configured)
       console.log('[Waitlist Signup]', submissionData);
-      // Simulate brief delay for realistic feel
       setTimeout(function () {
-        showFormSuccess(form, section);
+        showFormSuccess(form, section, 'new');
       }, 400);
+      track('form_submit', {
+        section: section,
+        status: 'new',
+        has_optional_answer: optionalAnswer.length > 0,
+      });
     }
-
-    track('form_submit', {
-      section: section,
-      has_optional_answer: optionalAnswer.length > 0,
-    });
   }
 
   function showFormError(input, errorEl, message) {
@@ -1043,8 +1066,30 @@
     }, { once: true });
   }
 
-  function showFormSuccess(form, section) {
+  function showFormSuccess(form, section, status) {
     var successEl = document.getElementById(section === 'hero' ? 'hero-form-success' : 'cta-form-success');
+
+    // Set the correct message: new signup vs. already on the list
+    if (successEl) {
+      var messageEl = successEl.querySelector('.form-success__message');
+      if (messageEl) {
+        var messageKey = status === 'existing' ? 'form_already' : 'form_success';
+        messageEl.textContent = I18N[currentLang][messageKey];
+      }
+    }
+
+    // Remember submission so returning visitors see the success state
+    try { localStorage.setItem('afin-submitted', Date.now().toString()); } catch (_) { /* private browsing */ }
+
+    // Hide the sticky CTA bar on success
+    var stickyCta = document.getElementById('sticky-cta');
+    if (stickyCta) {
+      stickyCta.style.transition = 'opacity 240ms cubic-bezier(0.16, 1, 0.3, 1), transform 240ms cubic-bezier(0.16, 1, 0.3, 1)';
+      stickyCta.style.opacity = '0';
+      stickyCta.style.transform = 'translateY(8px)';
+      stickyCta.style.pointerEvents = 'none';
+      setTimeout(function () { stickyCta.style.display = 'none'; }, 240);
+    }
 
     // Exit the form fast (240ms) so the celebratory success state lands sooner.
     // Per Emil: "exit should be snappier than entry" — entry is 320ms + 160ms stagger.
@@ -1065,48 +1110,35 @@
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254;
   }
 
-  // ---------- Share Buttons ----------
+  /**
+   * If the user already submitted, skip the forms and show the success state.
+   * This is a UX convenience — returning visitors don't see the form again.
+   */
+  function restoreSubmittedState() {
+    try {
+      var submitted = localStorage.getItem('afin-submitted');
+      if (!submitted) return;
 
-  function initShareButtons() {
-    document.addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-share]');
-      if (!btn) return;
+      // Show success state on both forms (hero + CTA) without animation
+      ['hero', 'cta'].forEach(function (section) {
+        var formId = section === 'hero' ? 'hero-form' : 'cta-form';
+        var successId = section === 'hero' ? 'hero-form-success' : 'cta-form-success';
+        var form = document.getElementById(formId);
+        var successEl = document.getElementById(successId);
+        if (form) {
+          form.style.display = 'none';
+        }
+        if (successEl) {
+          var messageEl = successEl.querySelector('.form-success__message');
+          if (messageEl) messageEl.textContent = I18N[currentLang].form_already;
+          successEl.classList.add('is-visible');
+        }
+      });
 
-      var platform = btn.dataset.share;
-      var shareMessage = I18N[currentLang].share_message + ' ' + CONFIG.SHARE_URL;
-
-      switch (platform) {
-        case 'whatsapp':
-          window.open('https://wa.me/?text=' + encodeURIComponent(shareMessage), '_blank', 'noopener');
-          break;
-
-        case 'copy':
-          navigator.clipboard.writeText(CONFIG.SHARE_URL).then(function () {
-            btn.classList.add('show-tooltip');
-            setTimeout(function () {
-              btn.classList.remove('show-tooltip');
-            }, 1200);
-          });
-          break;
-
-        case 'instagram':
-          navigator.clipboard.writeText(shareMessage).then(function () {
-            btn.classList.add('show-tooltip');
-            var tooltip = btn.querySelector('.share-btn__tooltip');
-            if (tooltip) {
-              var originalText = tooltip.textContent;
-              tooltip.textContent = I18N[currentLang].share_copied;
-              setTimeout(function () {
-                btn.classList.remove('show-tooltip');
-                tooltip.textContent = originalText;
-              }, 1200);
-            }
-          });
-          break;
-      }
-
-      track('share_click', { platform: platform });
-    });
+      // Hide sticky CTA
+      var stickyCta = document.getElementById('sticky-cta');
+      if (stickyCta) stickyCta.style.display = 'none';
+    } catch (_) { /* localStorage unavailable — show form normally */ }
   }
 
   // ---------- Language Toggle ----------
@@ -1287,7 +1319,7 @@
     initPromiseCarousel();
     initScrollDepthTracking();
     initForms();
-    initShareButtons();
+    restoreSubmittedState();
     initLanguageToggle();
     initSmoothScroll();
     initStickyCTA();

@@ -2490,17 +2490,8 @@ section.promise {
   }
 }
 
-/* Stagger children so the message lands first, then the prompt, then the
-   share buttons. Short delays (60/120ms) — enough to feel intentional,
-   not enough to feel slow. */
 .form-success.is-visible .form-success__message {
   animation: successLine 400ms var(--ease-out-expo) 0ms both;
-}
-.form-success.is-visible .form-success__share-prompt {
-  animation: successLine 400ms var(--ease-out-expo) 80ms both;
-}
-.form-success.is-visible .share-buttons {
-  animation: successLine 400ms var(--ease-out-expo) 160ms both;
 }
 
 @keyframes successLine {
@@ -2515,87 +2506,6 @@ section.promise {
   color: var(--moss);
   font-variation-settings: 'opsz' 36;
   letter-spacing: -0.01em;
-}
-
-.form-success__share-prompt {
-  font-size: 15px;
-  color: var(--ink-dim);
-}
-
-
-/* ---------- Share Buttons ---------- */
-
-.share-buttons {
-  display: flex;
-  gap: var(--space-md);
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.share-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
-  height: 40px;
-  padding: 0 var(--space-md);
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 500;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--ink-hair);
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-  transition:
-    border-color 150ms ease,
-    color 150ms ease,
-    transform 150ms var(--ease-out-expo);
-  text-decoration: none;
-}
-
-.share-btn:hover {
-  border-color: var(--clay);
-  color: var(--clay);
-}
-
-.share-btn:active {
-  transform: scale(0.97);
-  transition-duration: 80ms;
-}
-
-.share-btn:focus-visible {
-  outline: 2px solid var(--clay);
-  outline-offset: 2px;
-}
-
-.share-btn--whatsapp:hover {
-  border-color: #25D366;
-  color: #25D366;
-}
-
-.share-btn__icon {
-  width: 18px;
-  height: 18px;
-}
-
-.share-btn__tooltip {
-  position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 4px 10px;
-  font-size: 12px;
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: var(--radius-sm);
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-
-.share-btn.show-tooltip .share-btn__tooltip {
-  opacity: 1;
 }
 
 

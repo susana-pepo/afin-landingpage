@@ -100,14 +100,7 @@ const I18N = {
     form_error_empty: 'Please enter your email address',
     form_error_invalid: "That doesn\u2019t look like an email address",
     form_error_network: 'Something went wrong. Please try again.',
-
-    // Share
-    share_prompt: 'Know a mom who needs this? Share with her.',
-    share_whatsapp: 'WhatsApp',
-    share_copy: 'Copy link',
-    share_instagram: 'Instagram',
-    share_copied: 'Copied!',
-    share_message: "I just signed up for Afín \u2014 an app that helps new moms in Berlin actually meet. Check it out:",
+    form_error_rate_limit: 'Too many attempts. Please try again later.',
 
     // Footer
     footer_made_in: 'Made with \u2661 in Berlin',
@@ -196,13 +189,7 @@ const I18N = {
     form_error_empty: 'Bitte gib deine E-Mail-Adresse ein',
     form_error_invalid: 'Das sieht nicht wie eine E-Mail-Adresse aus',
     form_error_network: 'Etwas ist schiefgelaufen. Bitte versuch es nochmal.',
-
-    share_prompt: 'Kennst du eine Mama, die das braucht? Teil es mit ihr.',
-    share_whatsapp: 'WhatsApp',
-    share_copy: 'Link kopieren',
-    share_instagram: 'Instagram',
-    share_copied: 'Kopiert!',
-    share_message: 'Ich habe mich gerade bei Afín angemeldet \u2014 eine App, die neuen M\u00FCttern in Berlin hilft, sich wirklich zu treffen. Schau mal:',
+    form_error_rate_limit: 'Zu viele Versuche. Bitte versuche es sp\u00e4ter nochmal.',
 
     footer_made_in: 'Made with \u2661 in Berlin',
     footer_privacy: 'Datenschutz',
@@ -289,13 +276,7 @@ const I18N = {
     form_error_empty: 'Por favor, ingresa tu email',
     form_error_invalid: 'Eso no parece un email',
     form_error_network: 'Algo sali\u00F3 mal. Int\u00E9ntalo de nuevo.',
-
-    share_prompt: '\u00BFConoces a una mam\u00E1 que necesite esto? Comp\u00E1rtelo con ella.',
-    share_whatsapp: 'WhatsApp',
-    share_copy: 'Copiar enlace',
-    share_instagram: 'Instagram',
-    share_copied: '\u00A1Copiado!',
-    share_message: 'Me acabo de apuntar a Afín \u2014 una app que ayuda a madres nuevas en Berl\u00EDn a encontrarse de verdad. M\u00EDrala:',
+    form_error_rate_limit: 'Demasiados intentos. Int\u00E9ntalo de nuevo m\u00E1s tarde.',
 
     footer_made_in: 'Hecho en Berl\u00EDn',
     footer_privacy: 'Pol\u00EDtica de privacidad',

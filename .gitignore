@@ -37,5 +37,8 @@ node_modules/
 # back in during editing.
 *.mov
 
+# Netlify CLI local state
+.netlify/
+
 # ffmpeg scratch
 /tmp/
