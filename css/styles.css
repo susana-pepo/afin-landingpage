@@ -2735,22 +2735,9 @@ body::after {
 }
 
 
-/* === Matisse Figure Notes ===
-   Editorial margin illustrations — desktop-only decorative figures
-   positioned as quiet companions alongside editorial text sections.
-   Matisse gouache découpée vocabulary: confident flat silhouettes.
-
-   Hidden on mobile/tablet to avoid crowding stacked layouts.
-   Only appear at 1280px+ where the container (1120px) leaves
-   enough margin space (≥80px per side) for the figures to sit
-   without overlapping content.
-
-   Each figure fades in via the existing .js-animate IO pattern
-   but to a LOW target opacity (8–14%), not full opacity.
-   The specificity of .js-loaded .figure-note.figure-note--X.is-visible
-   (4 classes = 0,4,0) beats .js-loaded .js-animate.is-visible
-   (3 classes = 0,3,0), so the figure's low target opacity wins
-   over the generic opacity: 1 — including during CSS transitions. */
+/* === Figure Notes (recognition section) ===
+   Editorial margin illustration — desktop-only decorative figure.
+   Hidden on mobile/tablet (1280px+ only). */
 
 .figure-note {
   display: none;
@@ -2758,7 +2745,7 @@ body::after {
   z-index: 0;
   pointer-events: none;
   user-select: none;
-  height: auto; /* ensure SVG intrinsic aspect ratio computes height */
+  height: auto;
 }
 
 @media (min-width: 1280px) {
@@ -2766,38 +2753,6 @@ body::after {
     display: block;
   }
 
-  /* --- Hero: La Sentada (seated) — left of headline, bottom-aligned ---
-     Positioned inside .hero__headline-wrap (a thin wrapper around the
-     h1 + figure). The figure's bottom edge aligns with the headline's
-     bottom edge, sitting to its left as an editorial margin illustration.
-     Wrapper is transparent on mobile (no layout effect). */
-  .hero__headline-wrap {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    /* Absorb the h1's desktop margin-top so the wrapper's height equals
-       the h1's content height. The figure at bottom: 0 then touches
-       the headline's actual bottom edge, not a margin-short proxy. */
-    margin-top: clamp(var(--space-sm), 3vh, var(--space-xl));
-  }
-  .hero__headline-wrap > .hero__headline {
-    margin-top: 0;
-  }
-
-  .figure-note--hero {
-    width: clamp(88px, 8.8vw, 154px);
-    bottom: 0;
-    right: 100%;
-    margin-right: clamp(6px, 0.6vw, 16px);
-  }
-  .js-loaded .figure-note.figure-note--hero.is-visible {
-    opacity: 0.12;
-  }
-
-  /* --- Recognition: La que Mira (standing) — right margin ---
-     Dark figure on dark --moss ground needs inversion to read
-     as a warm cream ghost. filter: invert flips the dark brown
-     fills to near-white; sepia + brightness warm it toward paper. */
   .figure-note--recognition {
     width: clamp(80px, 8vw, 130px);
     top: 50%;
@@ -2807,32 +2762,84 @@ body::after {
   }
   .js-loaded .figure-note.figure-note--recognition.is-visible {
     opacity: 0.08;
-    transform: translateY(-50%); /* preserve vertical centering */
-  }
-
-  /* --- Hero right: La que Mira (standing) — right of headline ---
-     Tall portrait figure (~1:2.1) positioned flush with the first
-     line of the headline ("Motherhood"), to its right. The quiet
-     forward gaze reads as a companion to the seated La Sentada
-     on the left — two Matisse figures bracketing the headline.
-     Width matches La Sentada for balanced visual weight. */
-  .figure-note--hero-right {
-    width: clamp(62px, 6.16vw, 108px);
-    top: 0;
-    /* left is set by JS (positionHeroRightFigure in main.js) via
-       Range.getClientRects() to match the first line's rendered text
-       width. CSS can't do this: left-aligned text has a ragged right
-       edge, so left: 100% positions at the h1 BOX edge, not where
-       "Motherhood" visually ends. Fallback for no-JS: */
-    left: 100%;
-  }
-  .js-loaded .figure-note.figure-note--hero-right.is-visible {
-    opacity: 0.12;
+    transform: translateY(-50%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .figure-note {
+    transition: none !important;
+  }
+}
+
+
+/* === Hero Illustration Figures ===
+   Three monochromatic warm-brown silhouettes in a triangular
+   composition anchoring the hero's whitespace zones:
+   - la-ronda (center watermark, 6%) — bridges text ↔ animation columns
+   - las-caminantes (left sentinel, 14%) — grounds the text column
+   - la-que-abraza (right companion, 10%) — emotional payoff below app demo
+
+   Warm earth tones (#22211B, #2D241F, #F2F2EA) have natural tonal
+   harmony with the --paper background, allowing higher opacity than
+   colorful illustrations while still reading as atmospheric margin art.
+
+   Entry: slow 1.8s fade triggered by JS timeout (2s after page load).
+   No ambient animation — static after entry, like editorial plates. */
+
+.hero__figure {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  height: auto;
+  display: none;
+  opacity: 0;
+}
+
+/* Inverted triangle layout — positions locked via drag tool.
+   All three are direct children of .hero with percentage-based
+   positioning against the full section height/width.
+   - Abraza (top, 9%) + Caminantes (mid-left, 34%) at top tier
+   - Ronda (bottom-center, 66%) as the triangle anchor
+   Appear at 1280px+ only — no margin space on narrower viewports. */
+
+@media (min-width: 1280px) {
+
+  /* --- Abraza (upper left, beside masthead) --- */
+  .hero__figure--abraza {
+    display: block;
+    width: clamp(186px, 18.2vw, 248px);
+    top: 8%;
+    left: 2%;
+  }
+
+  .hero__figure--abraza.is-visible {
+    opacity: 0.10;
+  }
+
+  /* --- Ronda (lower right) --- */
+  .hero__figure--ronda {
+    display: block;
+    width: 306px;
+    top: 68%;
+    left: 80%;
+  }
+
+  .hero__figure--ronda.is-visible {
+    opacity: 0.08;
+  }
+}
+
+/* Entry transitions — slower and more atmospheric than standard
+   .js-animate 0.6s. These are background elements; they materialize. */
+.hero__figure {
+  transition: opacity 1.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__figure {
     transition: none !important;
   }
 }
@@ -3219,9 +3226,12 @@ body::after {
     /* Rebalanced to 55% (from 60%) to match the wider 40% text column.
        Still the dominant column — the iframe scale(1.6) makes the phone
        mock the hero's visual center of gravity. flex-grow:1 means the
-       animation absorbs any leftover space after the text column + gap. */
+       animation absorbs any leftover space after the text column + gap.
+       margin-left: -10% shifts the mockup leftward toward the text column
+       for tighter visual pairing. Overrides base `margin: 0 auto`. */
     flex: 1 1 55%;
     max-width: 100%;
+    margin-left: -10%;
   }
 
   /* Desktop: height-driven + scale(1.6) for the side-by-side layout.

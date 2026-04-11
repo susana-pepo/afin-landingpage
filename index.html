@@ -88,6 +88,11 @@
 
     <!-- ========== HERO ========== -->
     <section class="section hero" id="hero">
+      <!-- Hero illustration figures — direct children of .hero for
+           absolute positioning against the full section. -->
+      <img src="illustrations/la-que-abraza.svg" class="hero__figure hero__figure--abraza" alt="" aria-hidden="true" loading="eager" decoding="async">
+      <img src="illustrations/la-ronda.svg" class="hero__figure hero__figure--ronda" alt="" aria-hidden="true" loading="eager" decoding="async">
+
       <div class="container">
         <div class="hero__content">
           <div class="hero__text">
@@ -112,8 +117,6 @@
 
             <div class="hero__headline-wrap">
               <h1 class="hero__headline" data-i18n="hero_headline">Motherhood was never meant to be this lonely.</h1>
-              <img src="illustrations/la-sentada.svg" class="figure-note figure-note--hero js-animate" alt="" aria-hidden="true" decoding="async">
-              <img src="illustrations/la-que-mira.svg" class="figure-note figure-note--hero-right js-animate" alt="" aria-hidden="true" decoding="async">
             </div>
             <p class="hero__subhead" data-i18n="hero_subhead">Let’s fix that — one coffee at a time.</p>
 
@@ -327,9 +330,9 @@
     <!-- ========== RECOGNITION ========== -->
     <section class="section recognition" id="recognition">
       <div class="container">
-        <!-- Matisse figure — left column (la-que-descansa) -->
+        <!-- Matisse figure — left column (la-sentada) -->
         <div class="recognition__figure recognition__figure--left js-animate" aria-hidden="true">
-          <img src="illustrations/la-que-descansa.svg" alt="" loading="lazy" decoding="async">
+          <img src="illustrations/la-sentada.svg" alt="" loading="lazy" decoding="async">
         </div>
 
         <div class="recognition__content">
@@ -675,6 +678,7 @@
   <script src="js/config.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
+
 
 </body>
 </html>
