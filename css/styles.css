@@ -2548,6 +2548,50 @@ section.promise {
   background: var(--footer-ink);
   color: var(--paper-on-dark-dim);
   padding: clamp(40px, 7vw, 56px) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---------- Footer — Las Caminantes Watermark ----------
+   Walking figures as a closing editorial motif on the dark footer-ink
+   ground. Same invert technique as .social-proof__figure — dark SVG fills
+   (#22211B, #2D241F etc) flip to warm cream via invert(1) + sepia warmth.
+
+   Left-aligned with the container edge, vertically centered.
+   Direct opacity (no js-animate) — the footer is always last on the
+   page, no entrance animation needed. */
+
+.footer__figure {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  /* Identical filter to .social-proof__figure — invert dark fills to cream.
+     mix-blend-mode: screen makes the inverted background (near-black)
+     transparent against --footer-ink, only showing the cream silhouettes.
+     Needed because this SVG has light background fills that invert to dark,
+     unlike the cleaner social-proof SVGs (la-caminante, la-nostalgica). */
+  filter: invert(1) sepia(0.1) brightness(0.95);
+  mix-blend-mode: screen;
+  opacity: 0.35;
+  display: none;
+  z-index: 0;
+}
+
+.footer__figure + .container {
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 1024px) {
+  .footer__figure {
+    display: block;
+    width: clamp(200px, 18vw, 280px);
+    height: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    /* Align with the container's left edge (max-width 1120px, centered) */
+    left: max(var(--space-lg), calc((100% - 1120px) / 2));
+  }
 }
 
 .footer__content {
