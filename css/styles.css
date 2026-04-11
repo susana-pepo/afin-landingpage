@@ -2250,7 +2250,7 @@ section.promise {
 .social-proof__figure img {
   width: 100%;
   height: auto;
-  max-height: 380px;
+  max-height: 440px;
   object-fit: contain;
   display: block;
   will-change: transform; /* compositor hint for ambient drift */
@@ -2265,11 +2265,11 @@ section.promise {
 /* Entry target: low opacity overrides .js-animate.is-visible (opacity: 1).
    Left column slightly more visible (the "column"), right is ethereal accent. */
 .js-loaded .social-proof__figure.social-proof__figure--left.is-visible {
-  opacity: 0.08;
+  opacity: 0.14;
   transform: translateY(0);
 }
 .js-loaded .social-proof__figure.social-proof__figure--right.is-visible {
-  opacity: 0.06;
+  opacity: 0.10;
   transform: translateY(0);
 }
 
@@ -2277,7 +2277,7 @@ section.promise {
 @media (min-width: 1024px) {
   .social-proof .container {
     display: grid;
-    grid-template-columns: minmax(100px, 200px) 1fr minmax(80px, 160px);
+    grid-template-columns: minmax(120px, 260px) 1fr minmax(100px, 220px);
     grid-template-rows: auto auto;
     align-items: center;
     column-gap: var(--space-xl);
@@ -2506,6 +2506,39 @@ section.promise {
   color: var(--moss);
   font-variation-settings: 'opsz' 36;
   letter-spacing: -0.01em;
+}
+
+.form-success__add-another {
+  display: inline-block;
+  margin-top: var(--space-md);
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--clay);
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  transition: border-color 150ms var(--ease-out-expo);
+}
+
+.form-success__add-another:hover {
+  border-bottom-color: var(--clay);
+}
+
+.form-success__add-another:active {
+  transform: scale(0.97);
+  transition: transform 80ms var(--ease-out-expo);
+}
+
+.form-success__add-another:focus-visible {
+  outline: 3px double var(--ink);
+  outline-offset: 4px;
+}
+
+.form-success.is-visible .form-success__add-another {
+  animation: successLine 400ms var(--ease-out-expo) 160ms both;
 }
 
 

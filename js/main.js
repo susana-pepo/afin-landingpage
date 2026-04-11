@@ -1102,6 +1102,22 @@
       form.style.display = 'none';
       if (successEl) {
         successEl.classList.add('is-visible');
+
+        // "Add another email" — reset form so a second signup can happen
+        var addBtn = successEl.querySelector('.form-success__add-another');
+        if (addBtn) {
+          addBtn.addEventListener('click', function () {
+            successEl.classList.remove('is-visible');
+            form.reset();
+            form.style.display = '';
+            form.style.opacity = '';
+            form.style.transform = '';
+            form.style.pointerEvents = '';
+            var submitBtn = form.querySelector('.btn--primary');
+            if (submitBtn) { submitBtn.classList.remove('is-loading'); submitBtn.disabled = false; }
+            form.querySelector('input[type="email"]').focus();
+          }, { once: true });
+        }
       }
     }, 240);
   }
@@ -1132,6 +1148,16 @@
           var messageEl = successEl.querySelector('.form-success__message');
           if (messageEl) messageEl.textContent = I18N[currentLang].form_already;
           successEl.classList.add('is-visible');
+
+          // Wire up "add another" for restored state too
+          var addBtn = successEl.querySelector('.form-success__add-another');
+          if (addBtn && form) {
+            addBtn.addEventListener('click', function () {
+              successEl.classList.remove('is-visible');
+              form.style.display = '';
+              form.querySelector('input[type="email"]').focus();
+            }, { once: true });
+          }
         }
       });
 

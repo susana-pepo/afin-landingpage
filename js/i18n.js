@@ -101,6 +101,7 @@ const I18N = {
     form_error_invalid: "That doesn\u2019t look like an email address",
     form_error_network: 'Something went wrong. Please try again.',
     form_error_rate_limit: 'Too many attempts. Please try again later.',
+    form_add_another: 'Add another email',
 
     // Footer
     footer_made_in: 'Made with \u2661 in Berlin',
@@ -190,6 +191,7 @@ const I18N = {
     form_error_invalid: 'Das sieht nicht wie eine E-Mail-Adresse aus',
     form_error_network: 'Etwas ist schiefgelaufen. Bitte versuch es nochmal.',
     form_error_rate_limit: 'Zu viele Versuche. Bitte versuche es sp\u00e4ter nochmal.',
+    form_add_another: 'Weitere E-Mail hinzuf\u00fcgen',
 
     footer_made_in: 'Made with \u2661 in Berlin',
     footer_privacy: 'Datenschutz',
@@ -277,6 +279,7 @@ const I18N = {
     form_error_invalid: 'Eso no parece un email',
     form_error_network: 'Algo sali\u00F3 mal. Int\u00E9ntalo de nuevo.',
     form_error_rate_limit: 'Demasiados intentos. Int\u00E9ntalo de nuevo m\u00E1s tarde.',
+    form_add_another: 'A\u00f1adir otro email',
 
     footer_made_in: 'Hecho en Berl\u00EDn',
     footer_privacy: 'Pol\u00EDtica de privacidad',
