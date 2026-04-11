@@ -638,14 +638,120 @@
         </div>
         <p class="footer__made-in" data-i18n="footer_made_in">Made with &#9825; in Berlin</p>
         <div class="footer__links">
-          <a href="#" class="footer__link" data-i18n="footer_privacy">Privacy Policy</a>
-          <a href="#" class="footer__link" data-i18n="footer_impressum">Impressum</a>
-          <a href="mailto:hello@mamahood.app" class="footer__link" data-i18n="footer_contact">Contact</a>
+          <a href="#" class="footer__link" id="footer-link-privacy" data-i18n="footer_privacy">Privacy Policy</a>
+          <a href="#" class="footer__link" id="footer-link-impressum" data-i18n="footer_impressum">Impressum</a>
+          <a href="#" class="footer__link" id="footer-link-contact" data-i18n="footer_contact">Contact</a>
         </div>
         <p class="footer__copyright" data-i18n="footer_copyright">&copy; 2026 Afín. All rights reserved.</p>
       </div>
     </div>
   </footer>
+
+  <!-- ==================== LEGAL DIALOGS ==================== -->
+
+  <!-- Impressum -->
+  <dialog class="legal-dialog" id="dialog-impressum" aria-labelledby="dialog-impressum-title">
+    <div class="legal-dialog__inner">
+      <header class="legal-dialog__header">
+        <h2 class="legal-dialog__title" id="dialog-impressum-title" data-i18n="impressum_title">Legal Notice</h2>
+        <button class="legal-dialog__close" aria-label="Close" type="button">
+          <i class="ph ph-x" aria-hidden="true"></i>
+        </button>
+      </header>
+      <div class="legal-dialog__body">
+        <h3 data-i18n="impressum_info_title">Information pursuant to Sect. 5 German Telemedia Act (TMG)</h3>
+        <p><strong data-i18n="impressum_operator_label">Operator:</strong></p>
+        <p data-i18n="impressum_operator_name">[Operator Name]</p>
+        <p data-i18n="impressum_operator_address">[Street Address], 10000 Berlin, Germany</p>
+
+        <h3 data-i18n="impressum_contact_title">Contact</h3>
+        <p><span data-i18n="impressum_email_label">Email: </span><a href="mailto:hello@mamahood.app">hello@mamahood.app</a></p>
+
+        <h3 data-i18n="impressum_responsible_title">Person responsible for content pursuant to Sect. 55, para. 2 RStV</h3>
+        <p data-i18n="impressum_responsible_name">[Responsible Person Name]</p>
+        <p data-i18n="impressum_responsible_address">[Street Address], 10000 Berlin, Germany</p>
+
+        <h3 data-i18n="impressum_liability_content_title">Liability for Content</h3>
+        <p data-i18n="impressum_liability_content_p1">As a service provider, we are responsible for our own content on these pages in accordance with general legislation pursuant to Sect. 7, para. 1 TMG. However, pursuant to Sect. 8 to 10 TMG, we are not obligated to monitor transmitted or stored third-party information or to investigate circumstances that indicate illegal activity.</p>
+        <p data-i18n="impressum_liability_content_p2">Obligations to remove or block the use of information under general law remain unaffected. However, liability in this regard is only possible from the time of knowledge of a specific infringement. Upon becoming aware of such violations, we will remove this content immediately.</p>
+
+        <h3 data-i18n="impressum_liability_links_title">Liability for Links</h3>
+        <p data-i18n="impressum_liability_links_p1">Our website contains links to external third-party websites over whose content we have no influence. Therefore, we cannot accept any liability for this third-party content. The respective provider or operator of the linked pages is always responsible for the content of those pages.</p>
+        <p data-i18n="impressum_liability_links_p2">The linked pages were checked for possible legal violations at the time of linking. Illegal content was not recognizable at the time of linking. Permanent monitoring of the content of linked pages is not reasonable without concrete evidence of a legal violation. Upon becoming aware of infringements, we will remove such links immediately.</p>
+
+        <h3 data-i18n="impressum_copyright_title">Copyright</h3>
+        <p data-i18n="impressum_copyright_p1">The content and works created by the site operators on these pages are subject to German copyright law. Duplication, processing, distribution, or any form of commercialization of such material beyond the scope of copyright law requires the prior written consent of its respective author or creator.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Privacy Policy -->
+  <dialog class="legal-dialog" id="dialog-privacy" aria-labelledby="dialog-privacy-title">
+    <div class="legal-dialog__inner">
+      <header class="legal-dialog__header">
+        <h2 class="legal-dialog__title" id="dialog-privacy-title" data-i18n="privacy_title">Privacy Policy</h2>
+        <button class="legal-dialog__close" aria-label="Close" type="button">
+          <i class="ph ph-x" aria-hidden="true"></i>
+        </button>
+      </header>
+      <div class="legal-dialog__body">
+        <p data-i18n="privacy_intro">We take the protection of your personal data very seriously. Below we explain what data we collect, why we collect it, and how we handle it.</p>
+
+        <h3 data-i18n="privacy_responsible_title">Responsible Party</h3>
+        <p data-i18n="privacy_responsible_name">[Operator Name]</p>
+        <p data-i18n="privacy_responsible_address">[Street Address], 10000 Berlin, Germany</p>
+        <p><span data-i18n="privacy_responsible_email_label">Email: </span><a href="mailto:hello@mamahood.app">hello@mamahood.app</a></p>
+
+        <h3 data-i18n="privacy_data_collection_title">What Data We Collect</h3>
+        <p data-i18n="privacy_data_collection_p1">When you sign up for our waitlist, we collect your email address and, optionally, a short free-text response. No other personal data is collected through this website.</p>
+
+        <h3 data-i18n="privacy_purpose_title">Purpose</h3>
+        <p data-i18n="privacy_purpose_p1">We use your email address solely to notify you when the Afín app launches in your area. Your optional text response helps us understand the needs of future users.</p>
+
+        <h3 data-i18n="privacy_storage_title">Data Storage</h3>
+        <p data-i18n="privacy_storage_p1">Your data is stored in Supabase, hosted in Frankfurt, Germany (EU). Data does not leave the European Union.</p>
+
+        <h3 data-i18n="privacy_cookies_title">Cookies</h3>
+        <p data-i18n="privacy_cookies_p1">This website does not use tracking cookies. We store your language preference in your browser's local storage for convenience. No analytics cookies are set.</p>
+
+        <h3 data-i18n="privacy_third_party_title">Third-Party Sharing</h3>
+        <p data-i18n="privacy_third_party_p1">We do not share your personal data with third parties for marketing or any other purpose.</p>
+
+        <h3 data-i18n="privacy_hosting_title">Hosting</h3>
+        <p data-i18n="privacy_hosting_p1">This website is hosted by Netlify, Inc. When you visit our pages, Netlify may collect standard server log data (IP address, browser type, access time). This processing is based on our legitimate interest in providing a stable, secure website.</p>
+
+        <h3 data-i18n="privacy_fonts_title">Google Fonts</h3>
+        <p data-i18n="privacy_fonts_p1">This website uses fonts from Google Fonts, loaded from Google servers. When your browser loads these fonts, your IP address is transmitted to Google. For more information, see Google's privacy policy.</p>
+
+        <h3 data-i18n="privacy_rights_title">Your Rights Under GDPR</h3>
+        <p data-i18n="privacy_rights_p1">You have the right to access, rectify, erase, restrict processing, and port your personal data. You also have the right to object to processing and to lodge a complaint with a supervisory authority.</p>
+        <p data-i18n="privacy_rights_p2">To exercise any of these rights, please contact us at hello@mamahood.app.</p>
+
+        <h3 data-i18n="privacy_deletion_title">Data Deletion</h3>
+        <p data-i18n="privacy_deletion_p1">You may request the deletion of your data at any time by emailing hello@mamahood.app. We will process your request promptly.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Contact -->
+  <dialog class="legal-dialog" id="dialog-contact" aria-labelledby="dialog-contact-title">
+    <div class="legal-dialog__inner">
+      <header class="legal-dialog__header">
+        <h2 class="legal-dialog__title" id="dialog-contact-title" data-i18n="contact_title">Contact</h2>
+        <button class="legal-dialog__close" aria-label="Close" type="button">
+          <i class="ph ph-x" aria-hidden="true"></i>
+        </button>
+      </header>
+      <div class="legal-dialog__body">
+        <p data-i18n="contact_description">Have a question, suggestion, or just want to say hello?</p>
+        <div class="contact-email-block">
+          <a href="mailto:hello@mamahood.app" class="contact-email-block__address">hello@mamahood.app</a>
+          <button class="contact-email-block__copy" type="button" data-i18n="contact_copy_btn">Copy email</button>
+        </div>
+        <p class="contact-email-block__feedback" id="copy-feedback" role="status"></p>
+      </div>
+    </div>
+  </dialog>
 
   <!-- Screen-reader only class -->
   <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>

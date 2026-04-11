@@ -1251,6 +1251,96 @@
     }, 2000);
   }
 
+  // ---------- Legal Dialogs ----------
+
+  function closeDialog(dialog) {
+    if (!dialog || !dialog.open) return;
+
+    // Reduced-motion: close instantly
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      dialog.close();
+      document.body.classList.remove('dialog-open');
+      return;
+    }
+
+    dialog.classList.add('is-closing');
+    dialog.addEventListener('animationend', function handler() {
+      dialog.classList.remove('is-closing');
+      dialog.close();
+      document.body.classList.remove('dialog-open');
+      dialog.removeEventListener('animationend', handler);
+    }, { once: true });
+  }
+
+  function initLegalDialogs() {
+    var dialogMap = {
+      'footer-link-privacy': 'dialog-privacy',
+      'footer-link-impressum': 'dialog-impressum',
+      'footer-link-contact': 'dialog-contact'
+    };
+
+    // Open: delegate from footer links
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('.footer__link');
+      if (!link) return;
+      var dialogId = dialogMap[link.id];
+      if (!dialogId) return;
+      e.preventDefault();
+      var dialog = document.getElementById(dialogId);
+      if (dialog && !dialog.open) {
+        dialog.showModal();
+        document.body.classList.add('dialog-open');
+      }
+    });
+
+    // Close: X button
+    document.querySelectorAll('.legal-dialog__close').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        closeDialog(btn.closest('.legal-dialog'));
+      });
+    });
+
+    // Close: backdrop click (click on <dialog> itself, not inner content)
+    document.querySelectorAll('.legal-dialog').forEach(function (dialog) {
+      dialog.addEventListener('click', function (e) {
+        if (e.target === dialog) {
+          closeDialog(dialog);
+        }
+      });
+    });
+
+    // Close: Esc key — intercept for animated exit
+    document.querySelectorAll('.legal-dialog').forEach(function (dialog) {
+      dialog.addEventListener('cancel', function (e) {
+        e.preventDefault();
+        closeDialog(dialog);
+      });
+    });
+
+    // Copy email button
+    var copyBtn = document.querySelector('.contact-email-block__copy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        navigator.clipboard.writeText('hello@mamahood.app').then(function () {
+          copyBtn.classList.add('is-copied');
+          copyBtn.textContent = I18N[currentLang]['contact_copied'] || 'Copied!';
+          var feedback = document.getElementById('copy-feedback');
+          if (feedback) feedback.textContent = I18N[currentLang]['contact_copied_feedback'] || '';
+
+          setTimeout(function () {
+            copyBtn.classList.remove('is-copied');
+            copyBtn.textContent = I18N[currentLang]['contact_copy_btn'] || 'Copy email';
+            if (feedback) feedback.textContent = '';
+          }, 2000);
+        }).catch(function () {
+          // Fallback: open mail client
+          window.location.href = 'mailto:hello@mamahood.app';
+        });
+      });
+    }
+  }
+
   // ---------- Init ----------
 
   function init() {
@@ -1288,6 +1378,7 @@
     initSmoothScroll();
     initStickyCTA();
     initHeroFigures();
+    initLegalDialogs();
     updateWaitlistCounter();
 
     // Track page view

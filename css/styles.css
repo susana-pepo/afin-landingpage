@@ -589,16 +589,16 @@ a:hover {
    pos + gloss are per-locale (i18n.js). No hairline rule — the size drop
    from the ~90px app name to ~15px body is separation enough. */
 .hero__definition {
-  /* Pull the definition up against the app name. .hero__text has a 24px
-     flex gap between all its children, which is right for headline/subhead/
-     form spacing but too loose between a huge display word and its small
-     meta line. Negative top margin tightens app-name → definition to ~6px
-     (24px gap − 18px = 6px) so they read as a single dictionary masthead
-     block, not two unrelated elements. */
-  margin-top: calc(var(--space-lg) * -0.75);
+  /* Pull the definition up against the app name. On mobile the parent grid
+     gap is smaller than the old flex gap, so the negative margin is gentler. */
+  margin-top: calc(var(--space-md) * -0.5);
   max-width: 56ch;
   display: flex;
   flex-direction: column;
+  /* Mobile: center the definition block (headword line + gloss).
+     Desktop (1024px+) overrides to flex-start. */
+  align-items: center;
+  text-align: center;
   gap: 0.35em;
   position: relative;
   z-index: 1;
@@ -612,6 +612,8 @@ a:hover {
 .hero__definition-head {
   display: inline-flex;
   flex-wrap: wrap;
+  /* Mobile: center the headword tokens. Desktop resets via parent align-items. */
+  justify-content: center;
   align-items: baseline;
   gap: 0.5em;
   color: var(--ink);
@@ -665,38 +667,35 @@ a:hover {
 }
 
 .hero__content {
-  display: flex;
-  flex-direction: column;
-  /* Center both children (text block + animation) on the stacked layout.
-     In column flex, align-items: center = horizontal centering. Desktop
-     (1024px+) switches to row, where align-items: center = vertical
-     centering — axis meaning changes with flex-direction automatically. */
-  align-items: center;
+  /* Mobile: CSS grid so we can interleave .hero__text children around
+     .hero__animation via display:contents + order. The reading order
+     becomes: masthead → definition → iframe → headline → subhead → form.
+     Desktop (1024px+) restores display:flex row. */
+  display: grid;
+  justify-items: center;
   text-align: center;
-  /* Generous vertical gap between text block and animation on stacked layout.
-     The old 8px (--space-sm) was tighter than the gaps WITHIN .hero__text
-     (24px), making the text→animation transition feel cramped. At 640px the
-     gap reaches ~32px; desktop (1024px+) overrides to its own row-layout gap. */
-  gap: clamp(var(--space-lg), 5vw, var(--space-7));
+  gap: clamp(var(--space-md), 3.5vw, var(--space-xl));
   position: relative;
   z-index: 1;
 }
 
 .hero__text {
-  display: flex;
-  flex-direction: column;
-  /* Center narrower children (form at 420px, subhead at 52ch) within the
-     text block so they sit on the same centerline as the wider headline.
-     Desktop (1024px+) overrides to flex-start for the editorial left-align. */
-  align-items: center;
-  /* Cap text block width so it's proportionate to the phone mock below.
-     Without this, the text fills ~688px on tablet while the phone is 320px
-     (a 2:1 ratio that feels visually heavy on top). 560px narrows the ratio
-     to ~1.75:1, and the shared centerline ties them together. Desktop
-     (1024px+) overrides to max-width: none for the flex-column layout. */
-  max-width: 560px;
-  gap: var(--space-lg);
+  /* Mobile: dissolve the wrapper so its children participate in the
+     parent grid's ordering. Each child gets an explicit `order` below.
+     Desktop (1024px+) restores display:flex to re-wrap them. */
+  display: contents;
 }
+
+/* ---------- Mobile stacking order ---------- */
+/* Masthead → definition → app preview → headline → subhead → form.
+   "Show the product, then tell the story." */
+.hero__app-name      { order: 1; }
+.hero__definition    { order: 2; max-width: 52ch; }
+.hero__animation     { order: 3; }
+.hero__headline-wrap { order: 4; }
+.hero__subhead       { order: 5; max-width: 52ch; }
+.hero .waitlist-form { order: 6; max-width: 420px; width: 100%; }
+.hero .form-success  { order: 7; }
 
 .hero__animation {
   width: 100%;
@@ -721,7 +720,7 @@ a:hover {
      Reduced from min(82vw, 320px) → min(68vw, 280px) for more proportionate
      phone preview on small screens (the old 320px was 87% of a 375px phone,
      dominating the stacked layout). */
-  width: min(68vw, 280px);
+  width: min(62vw, 260px);
   height: auto;
   max-width: 100%;
   aspect-ratio: 3 / 4;
@@ -741,29 +740,20 @@ a:hover {
 .hero__headline {
   font-family: var(--font-heading);
   font-weight: 450;
-  font-size: var(--hero-headline);
-  line-height: 0.98;
-  letter-spacing: -0.028em;
+  /* Mobile-first: subordinate size below the app preview iframe.
+     The headline is the emotional beat, not the visual hero — the product
+     screenshot above carries the weight. Desktop (1024px+) restores the
+     big editorial var(--hero-headline) size. */
+  font-size: clamp(1.75rem, 5.2vw, 2.5rem); /* 28–40px mobile */
+  line-height: 1.08;
+  letter-spacing: -0.022em;
   color: var(--ink);
-  font-variation-settings: 'opsz' 72;
-  /* max-width removed from base — the 14ch cap was too narrow on tablet
-     (640–1023px), capping the headline at ~350px inside a ~560–820px
-     container while every other text element filled the width. Desktop
-     1024px+ overrides to 16ch for the narrower flex-column. */
+  font-variation-settings: 'opsz' 36;
   text-wrap: balance;
 }
 
-/* English-only headline override: a slightly larger clamp (52–88px instead
-   of 48–84px) for stronger visual hierarchy. EN words are shorter than DE/ES
-   compound words ("Motherhood" vs "Muttersein", "lonely" vs "einsam") so EN
-   can carry the bigger size without breaking the line layout in the 40%
-   text column. The :lang() pseudo follows the <html lang> attribute that
-   js/i18n.js updates on language switch — when the user toggles to DE or
-   ES, this override drops away and the safer 84px max from the var kicks
-   back in automatically. */
-.hero__headline:lang(en) {
-  font-size: clamp(3.25rem, 5.7vw, 5.5rem); /* 52–88px (EN only) */
-}
+/* EN-specific size boost is desktop-only now — see 1024px+ media query.
+   On mobile the smaller clamp above applies to all languages equally. */
 
 .hero__subhead {
   font-family: var(--font-body);
@@ -984,8 +974,17 @@ a:hover {
   width: 100%;
 }
 
+/* Mobile: button stays at its natural width, centered in the form.
+   The .btn base is inline-flex but CSS blockifies it to flex inside a
+   flex parent, causing it to stretch. Explicit width + align-self fix. */
+.waitlist-form__row .btn {
+  width: auto;
+  align-self: center;
+}
+
 .waitlist-form__input {
   width: 100%;
+  align-self: stretch; /* fill the row even when parent is align-items:center */
   height: 52px;
   padding: 14px 20px;
   font-family: var(--font-body);
@@ -2448,6 +2447,9 @@ section.promise {
 .form-trust {
   display: flex;
   align-items: center;
+  /* Mobile: center the shield + text line under the centered form.
+     Desktop inherits left-align from .hero__text flex-start. */
+  justify-content: center;
   gap: 6px;
   font-size: 12px;
   color: var(--ink-mute);
@@ -2675,6 +2677,265 @@ section.promise {
 .footer .lang-toggle__btn:hover:not([aria-pressed="true"]) {
   border-color: var(--paper-on-dark-mute);
   color: var(--paper-on-dark);
+}
+
+
+/* ---------- Legal Dialogs ---------- */
+
+.legal-dialog {
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0;
+  max-width: 640px;
+  width: calc(100% - var(--space-xl));
+  max-height: 85vh;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.legal-dialog::backdrop {
+  background: oklch(18% 0.018 55 / 0.55);
+}
+
+/* Entry — scale from 0.97, asymmetric (320ms enter) */
+.legal-dialog[open] {
+  animation: dialogEnter var(--transition-med) var(--ease-out-expo) both;
+}
+
+.legal-dialog[open]::backdrop {
+  animation: dialogBackdropIn var(--transition-med) ease both;
+}
+
+@keyframes dialogEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+}
+
+@keyframes dialogBackdropIn {
+  from { opacity: 0; }
+}
+
+/* Exit — faster than entry (150ms exit) */
+.legal-dialog.is-closing {
+  animation: dialogExit var(--transition-fast) ease both;
+}
+
+.legal-dialog.is-closing::backdrop {
+  animation: dialogBackdropOut var(--transition-fast) ease both;
+}
+
+@keyframes dialogExit {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes dialogBackdropOut {
+  to { opacity: 0; }
+}
+
+.legal-dialog__inner {
+  display: flex;
+  flex-direction: column;
+  max-height: 85vh;
+}
+
+.legal-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-lg) var(--space-lg) var(--space-md);
+  border-bottom: 1px solid var(--ink-hair);
+  flex-shrink: 0;
+}
+
+.legal-dialog__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0;
+  font-variation-settings: 'opsz' 28;
+}
+
+.legal-dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--ink-hair);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-dim);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color var(--transition-fast) ease,
+    color var(--transition-fast) ease,
+    transform var(--transition-fast) var(--ease-out-expo);
+}
+
+.legal-dialog__close:hover {
+  background-color: var(--ink-ghost);
+  color: var(--ink);
+}
+
+.legal-dialog__close:active {
+  transform: scale(0.97);
+  transition-duration: 80ms;
+}
+
+.legal-dialog__close i {
+  font-size: 18px;
+}
+
+.legal-dialog__body {
+  padding: var(--space-lg);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.legal-dialog__body h3 {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-sm);
+  font-variation-settings: 'opsz' 20;
+}
+
+.legal-dialog__body h3:first-child {
+  margin-top: 0;
+}
+
+.legal-dialog__body p {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-dim);
+  margin-bottom: var(--space-sm);
+}
+
+.legal-dialog__body a {
+  color: var(--clay);
+  text-decoration: underline;
+  text-decoration-color: var(--clay);
+  text-underline-offset: 2px;
+  transition: color var(--transition-fast) ease;
+}
+
+.legal-dialog__body a:hover {
+  color: var(--clay-deep);
+}
+
+/* Contact email block */
+
+.contact-email-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-xl) 0;
+  text-align: center;
+}
+
+.contact-email-block__address {
+  font-family: var(--font-heading);
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  color: var(--clay);
+  text-decoration: none;
+  font-variation-settings: 'opsz' 24;
+  transition: color var(--transition-fast) ease;
+}
+
+.contact-email-block__address:hover {
+  color: var(--clay-deep);
+}
+
+.contact-email-block__copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: var(--space-sm) var(--space-lg);
+  font-family: var(--font-body);
+  font-size: 14px;
+  background: transparent;
+  color: var(--ink-dim);
+  border: 1px solid var(--ink-hair);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast) ease,
+    color var(--transition-fast) ease,
+    border-color var(--transition-fast) ease,
+    transform var(--transition-fast) var(--ease-out-expo);
+}
+
+.contact-email-block__copy:hover {
+  background-color: var(--ink-ghost);
+  border-color: var(--ink-soft);
+  color: var(--ink);
+}
+
+.contact-email-block__copy:active {
+  transform: scale(0.97);
+  transition-duration: 80ms;
+}
+
+.contact-email-block__copy.is-copied {
+  border-color: var(--clay);
+  color: var(--clay);
+}
+
+.contact-email-block__feedback {
+  font-size: 13px;
+  color: var(--clay);
+  min-height: 1.3em;
+}
+
+/* Scroll lock when dialog is open */
+body.dialog-open {
+  overflow: hidden;
+}
+
+/* Reduced motion — skip dialog animations */
+@media (prefers-reduced-motion: reduce) {
+  .legal-dialog[open],
+  .legal-dialog[open]::backdrop,
+  .legal-dialog.is-closing,
+  .legal-dialog.is-closing::backdrop {
+    animation: none;
+  }
+}
+
+/* Mobile — tighter dialog */
+@media (max-width: 480px) {
+  .legal-dialog {
+    width: calc(100% - var(--space-md));
+    max-height: 90vh;
+    border-radius: var(--radius-sm);
+  }
+
+  .legal-dialog__inner {
+    max-height: 90vh;
+  }
+
+  .legal-dialog__header {
+    padding: var(--space-md) var(--space-md) var(--space-sm);
+  }
+
+  .legal-dialog__body {
+    padding: var(--space-md);
+  }
 }
 
 
@@ -3101,6 +3362,7 @@ body::after {
 
   .waitlist-form__row {
     flex-direction: row;
+    align-items: stretch; /* reset mobile center — side-by-side needs matching heights */
     gap: var(--space-sm);
   }
 
@@ -3132,22 +3394,16 @@ body::after {
     padding: 48px;
   }
 
-  /* Tablet: moderately sized iframe, no scale. Still stacked vertically
-     (row layout starts at 1024px). Retuned 2026-04-10 from min(44vw, 320px)
-     — at 768px the 320px cap made the mock look undersized beneath 560px
-     of text (1.75:1 ratio). clamp(280, 46vw, 380) grows the mock to ~353px
-     at 768px and caps at 380px on large tablets. Desktop 1024px+ overrides
-     to height-driven + scale(1.6). */
+  /* Tablet: moderately sized iframe, still stacked vertically (row layout
+     starts at 1024px). Grows from the 260px mobile cap. */
   .hero__animation iframe {
-    width: clamp(280px, 46vw, 380px);
+    width: clamp(280px, 42vw, 340px);
   }
 
-  /* Tablet: tighter text column so the hero text-to-mock ratio improves.
-     At 768px: min(520, 614) = 520px (was 560px). Mock-to-text ratio goes
-     from 320/560 = 0.57 → 353/520 = 0.68. Desktop 1024px+ overrides to
-     max-width: none via the flex layout. */
-  .hero__text {
-    max-width: min(520px, 80vw);
+  /* Tablet: headline can be a touch larger than mobile. Still subordinate
+     to the app preview, but benefits from the wider viewport. */
+  .hero__headline {
+    font-size: clamp(2rem, 4vw, 2.75rem); /* 32–44px */
   }
 
   /* Promise carousel grows from the 320px mobile cap to 400px on tablet.
@@ -3234,36 +3490,58 @@ body::after {
   }
 
   .hero__content {
+    /* Desktop: restore flex row from mobile grid. */
+    display: flex;
     flex-direction: row;
     align-items: center;
     text-align: left;
     gap: clamp(var(--space-xl), 5vw, 80px);
   }
 
+  /* Reset all mobile order values — source order applies (text left, animation right). */
+  .hero__app-name,
+  .hero__definition,
+  .hero__animation,
+  .hero__headline-wrap,
+  .hero__subhead,
+  .hero .waitlist-form,
+  .hero .form-success { order: unset; }
+
   .hero__text {
-    /* 40% text / 55% animation split. Widened from the earlier 35% (which
-       gave only ~314px at 1024vp — the inline email+button form had just
-       166px for the input, looking cramped and unprofessional). At 40% the
-       text column is ~358px at 1024vp, giving the form ~208px of input
-       width. The animation still dominates at 55% + scale(1.6). */
+    /* Desktop: restore the wrapper (mobile used display:contents to dissolve it). */
+    display: flex;
+    flex-direction: column;
     flex: 0 1 40%;
     min-width: min(340px, 100%);
-    max-width: none; /* override the 560px mobile/tablet cap */
+    max-width: none;
     align-items: flex-start;
-    /* Vertical breathing room — gap scales with viewport height, so on tall
-       screens the editorial column (app-name → dictionary → headline →
-       subhead → form) spreads out to fill the hero. On shorter screens the
-       clamp keeps it tight. 24px minimum, up to 64px on tall monitors. */
     gap: clamp(var(--space-lg), 4vh, var(--space-2xl));
   }
 
-  /* Extra deliberate air between the dictionary/masthead block and the
-     big Motherhood headline. The dictionary entry closes the "what does
-     Afín mean" beat; the headline opens the emotional beat. They deserve
-     a pause between them, not just the default flex gap. Scales with
-     viewport height so tall screens breathe more. */
+  /* Restore big editorial headline size on desktop. */
   .hero__headline {
+    font-size: var(--hero-headline); /* 48–84px (DE/ES safe) */
+    line-height: 0.98;
+    letter-spacing: -0.028em;
+    font-variation-settings: 'opsz' 72;
     margin-top: clamp(var(--space-sm), 3vh, var(--space-xl));
+    max-width: 16ch;
+  }
+
+  /* EN-specific desktop size boost — bigger than DE/ES because EN words are shorter. */
+  .hero__headline:lang(en) {
+    font-size: clamp(3.25rem, 5.7vw, 5.5rem); /* 52–88px */
+  }
+
+  /* Desktop: left-align definition (mobile centered it). */
+  .hero__definition {
+    align-items: flex-start;
+    text-align: left;
+    margin-top: calc(var(--space-lg) * -0.75);
+  }
+
+  .hero__definition-head {
+    justify-content: flex-start;
   }
 
   .hero__animation {
@@ -3287,10 +3565,6 @@ body::after {
     width: auto;
     height: min(75svh, 900px);
     transform: scale(1.6);
-  }
-
-  .hero__headline {
-    max-width: 16ch;
   }
 
   .hero__subhead {
