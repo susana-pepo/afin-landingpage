@@ -51,7 +51,7 @@ const I18N = {
     recognition_card_4_body: 'Free morning. No one to call. You stay home again.',
 
     // Promise — 3 pillars (the emotional WHY: kindred / plan / village)
-    promise_title: 'Not another Facebook group.',
+    promise_title: 'Not another WhatsApp group.',
     promise_pillar_1_title: 'Someone who actually gets it.',
     promise_pillar_1_body: "Language, values, your kid\u2019s stage and temperament, your own rhythm. The quiet things that turn \u201Ca mom nearby\u201D into someone af\u00EDn to you.",
     promise_pillar_2_title: 'A caf\u00E9. A day. A yes.',
@@ -206,7 +206,7 @@ const I18N = {
     recognition_card_4_title: 'Der Kalender mit nichts drin',
     recognition_card_4_body: 'Freier Vormittag. Niemand zum Anrufen. Du bleibst wieder zuhause.',
 
-    promise_title: 'Keine weitere Facebook-Gruppe.',
+    promise_title: 'Keine weitere WhatsApp-Gruppe.',
     promise_pillar_1_title: 'Eine, die dich wirklich versteht.',
     promise_pillar_1_body: 'Sprache, Werte, das Alter und Temperament deines Kindes, dein eigener Rhythmus. Die leisen Dinge, die aus \u201Eeiner Mutter in der N\u00E4he\u201C jemanden machen, der wirklich af\u00EDn zu dir ist.',
     promise_pillar_2_title: 'Ein Caf\u00E9. Ein Tag. Ein Ja.',
@@ -351,7 +351,7 @@ const I18N = {
     recognition_card_4_title: 'El calendario sin nada',
     recognition_card_4_body: 'Ma\u00F1ana libre. Nadie a quien llamar. Te quedas en casa otra vez.',
 
-    promise_title: 'No es otro grupo de Facebook.',
+    promise_title: 'No es otro grupo de WhatsApp.',
     promise_pillar_1_title: 'Alguien que de verdad te entiende.',
     promise_pillar_1_body: 'Idioma, valores, la etapa y el car\u00E1cter de tu hijo, tu propio ritmo. Las cosas sutiles que convierten \u201Cuna mam\u00E1 cerca\u201D en alguien af\u00EDn a ti.',
     promise_pillar_2_title: 'Un caf\u00E9. Un d\u00EDa. Un s\u00ED.',

@@ -192,11 +192,23 @@
       heroSvgObserver.observe(heroSvgEl);
     }
 
-    // CTA brand mark observer deleted — the Afín mark was removed from the
-    // CTA section and replaced by the Matisse illustration. The hero SVG
-    // observer above (querySelector('.hero-svg')) now targets the Matisse
-    // SVG in its new CTA location, pausing its heroBreathe/heroOscillate/
-    // heroSway1 animations off-viewport.
+    // Hero device mockup — pause deviceFloat animation off-viewport so the
+    // compositor thread doesn't burn cycles translating an invisible device.
+    // Same pattern as heroSvgObserver: toggles .is-offscreen on .hero__animation,
+    // which pauses .device-frame's deviceFloat via CSS descendant selector.
+    var heroAnimationEl = document.querySelector('.hero__animation');
+    if (heroAnimationEl) {
+      var heroAnimObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            heroAnimationEl.classList.remove('is-offscreen');
+          } else {
+            heroAnimationEl.classList.add('is-offscreen');
+          }
+        });
+      }, { threshold: 0 });
+      heroAnimObserver.observe(heroAnimationEl);
+    }
 
     // Social proof Matisse figures — pause ambient spFigureDrift off-viewport
     // so the compositor thread doesn't burn cycles translating things nobody sees.

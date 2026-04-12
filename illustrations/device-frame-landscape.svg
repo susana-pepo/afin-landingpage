@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 350" preserveAspectRatio="none">
+  <defs>
+    <filter id="sh" x="-6%" y="-8%" width="112%" height="124%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#22211B" flood-opacity=".06"/>
+    </filter>
+  </defs>
+  <path filter="url(#sh)" fill-rule="evenodd" fill="#2D241F" d="
+    M24 0h412a24 24 0 0124 24v302a24 24 0 01-24 24H24A24 24 0 010 326V24A24 24 0 0124 0z
+    M26 12h408a16 16 0 0116 16v294a16 16 0 01-16 16H26a16 16 0 01-16-16V28a16 16 0 0116-16z"/>
+</svg>

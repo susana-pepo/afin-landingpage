@@ -714,6 +714,7 @@ a:hover {
   max-width: 100%;
   margin: 0 auto;
   overflow: visible;
+  position: relative; /* Stacking context for ::before atmospheric glow */
   /* Center the iframe inside its column when the iframe is height-capped
      and ends up narrower than the column. */
   display: flex;
@@ -721,58 +722,100 @@ a:hover {
   justify-content: center;
 }
 
-/* ── Device frame — realistic tablet mockup ──────────────────────────
-   Wraps the hero iframe in a gradient-bezel container that reads as a
-   real space gray tablet. The bezel is a CSS gradient simulating
-   brushed aluminium; camera lens via ::before. The iframe inside is
-   borderless — it's the "screen" recessed into the bezel. */
+/* Atmospheric glow behind the device — warm clay/sage radial that visually
+   lifts the mockup off the page background. Same oklch hue family as
+   .hero::after but tighter and centered on the device. This is controlled
+   studio lighting (defined center + radial decay), not an amorphous blob. */
+.hero__animation::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 140%;
+  height: 140%;
+  background: radial-gradient(
+    ellipse 60% 55% at 50% 48%,
+    oklch(72% 0.065 50 / 0.14) 0%,
+    oklch(60% 0.138 40 / 0.07) 30%,
+    oklch(66% 0.050 130 / 0.04) 55%,
+    transparent 80%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(30px);
+}
+
+/* ── Device frame — SVG tablet mockup overlay ────────────────────────
+   Wraps the hero iframe in a positioned container. The visual device
+   bezel comes from an SVG file (gradient aluminium body with a
+   transparent screen cutout) rendered as a ::after overlay. The iframe
+   sits behind it, visible through the screen hole. Portrait SVG swaps
+   to landscape at the 1024px+ desktop breakpoint. Shadow is baked
+   into the SVG via <feDropShadow> so it scales with the device. */
 .device-frame {
   position: relative;
   display: inline-flex;
-  /* Bezel width: 8px sides/bottom, 12px top (extra room for camera).
-     These paddings ARE the bezel — the gradient background shows through. */
-  padding: 12px 8px 8px;
-  border-radius: 26px;
-  /* Space gray aluminium gradient — lighter where ambient light catches
-     the top-left chamfer, darker in the body. Warm hue 50° stays
-     on-brand without reading as consumer-electronics neutral gray. */
-  background: linear-gradient(
-    158deg,
-    oklch(26% 0.007 50) 0%,
-    oklch(15% 0.005 50) 30%,
-    oklch(12% 0.004 50) 70%,
-    oklch(17% 0.006 50) 100%
-  );
-  /* Shadow stack:
-     1. Top-edge chamfer catch-light (inset highlight)
-     2. Outer silhouette edge (dark hairline defining the device body)
-     3. Contact shadow (tight, where device meets surface)
-     4. Ambient shadow (wider environmental depth) */
+  animation: deviceFloat 16s ease-in-out infinite;
+  will-change: transform;
+  /* Deep environmental shadows — complement the SVG's baked-in
+     <feDropShadow> (contact + mid-range) with larger soft layers that
+     create photographic depth-of-field separation from the page.
+     All hues in 45–55 range (warm brown/terracotta family). */
   box-shadow:
-    inset 0 0.5px 0 oklch(38% 0.005 50 / 0.22),
-    0 0 0 0.5px oklch(8% 0.003 50 / 0.55),
-    0 2px 8px rgba(44,36,25,0.07),
-    0 14px 44px rgba(44,36,25,0.11);
+    0 28px 80px oklch(35% 0.025 50 / 0.09),
+    0 48px 120px oklch(40% 0.020 55 / 0.05);
 }
 
-/* Camera lens — centered in the top bezel strip */
+/* Screen glow — warm light emitted from the device's display area.
+   Simulates a real backlit screen: brightest at center, fading at edges.
+   Sits behind the bezel/iframe (z-index: -1) so it reads as light spilling
+   around the device's silhouette edges. oklch(88% 0.040 68) is deliberately
+   lighter than --paper (96%L) with warm chroma — actual light emission,
+   not a flat tint. Hue 68 sits between amber (75) and clay (40).
+   ::before is free; ::after is the SVG bezel overlay. */
 .device-frame::before {
   content: '';
   position: absolute;
-  top: 4px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: oklch(6% 0.003 50);
-  box-shadow:
-    inset 0 0.5px 1px oklch(22% 0.015 230 / 0.30),
-    0 0 0 0.5px oklch(22% 0.004 50);
-  z-index: 1;
+  top: 6%;
+  left: 4%;
+  right: 4%;
+  bottom: 4%;
+  background: radial-gradient(
+    ellipse 80% 70% at 50% 45%,
+    oklch(88% 0.040 68 / 0.18) 0%,
+    oklch(80% 0.050 55 / 0.08) 50%,
+    transparent 100%
+  );
+  border-radius: 18px;
+  filter: blur(18px);
+  z-index: -1;
+  pointer-events: none;
 }
 
-/* Screen — the iframe itself, borderless inside the bezel */
+/* SVG device bezel overlay — flat ink fill (#2D241F from la-ronda /
+   la-que-abraza) at editorial print opacity. The illustrations on this
+   page sit at 0.08–0.10; the frame needs to be functional so it sits
+   higher (0.38) but the same principle: ink pressed into paper, not a
+   physical object. No gradients, no metallic edge, no camera details —
+   pure shape, like the Matisse silhouettes. The glow effects from
+   ::before and .hero__animation::before show through the translucent
+   bezel, making the frame feel lit from within. */
+.device-frame::after {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: -10px;
+  right: -10px;
+  bottom: -12px;
+  background: url('../illustrations/device-frame-portrait.svg') center / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.48;
+}
+
+/* Screen — the iframe itself, borderless behind the SVG bezel */
 .hero__animation iframe {
   display: block;
   /* MOBILE-FIRST: width-driven sizing. The iframe internal content is
@@ -787,16 +830,11 @@ a:hover {
   height: auto;
   max-width: 100%;
   aspect-ratio: 3 / 4;
-  /* No border — the device-frame wrapper IS the bezel. Inner screen
-     radius (18px) is smaller than the outer device radius (26px),
-     matching real tablet proportions (screen inset into body). */
+  /* No border — the SVG overlay handles the visual bezel. Screen
+     radius (16px) matches the SVG's inner cutout rx=16. */
   border: none;
-  border-radius: 18px;
+  border-radius: 16px;
   background: #F6EFE3; /* parchment — matches iframe internal bg */
-  /* Subtle screen-glass inset: the screen sits slightly recessed
-     inside the aluminium bezel, catching a hairline shadow at the
-     top edge where the glass meets the frame. */
-  box-shadow: inset 0 0.5px 1px rgba(0,0,0,0.06);
   transform: scale(1);
   transform-origin: center center;
   /* Force compositor layer so the scaled raster is redrawn at target size,
@@ -988,6 +1026,22 @@ a:hover {
 .hero-svg.is-offscreen .hero-svg__figure--left,
 .hero-svg.is-offscreen .hero-svg__figure--mid,
 .hero-svg.is-offscreen .hero-svg__figure--right {
+  animation-play-state: paused;
+}
+
+/* Device float — gentle vertical hover on the device mockup, as if held
+   up for inspection in a product photo. 16s prime period avoids sync with
+   hero figure motions (14s abraza, 18s ronda). Asymmetric keyframe stops
+   (0/40/70/100) create organic non-mechanical rhythm — same technique as
+   heroSway2. 3px travel matches matisseSway amplitude.
+   Paused off-viewport via .is-offscreen toggled by IO in main.js. */
+@keyframes deviceFloat {
+  0%, 100% { transform: translateY(0); }
+  40%      { transform: translateY(-3px); }
+  70%      { transform: translateY(1.5px); }
+}
+
+.hero__animation.is-offscreen .device-frame {
   animation-play-state: paused;
 }
 
@@ -3837,6 +3891,9 @@ body::after {
     flex: 1 1 55%;
     max-width: 100%;
     margin-left: -13.2%;
+    /* Push tablet up so its bottom edge aligns with the headline baseline.
+       In a center-aligned flex row, margin-bottom shifts content up by ~margin/2. */
+    margin-bottom: clamp(104px, 10.4vw, 168px);
   }
 
   /* Desktop: landscape device mockup — content inside the iframe is
@@ -3849,6 +3906,11 @@ body::after {
     height: auto;
     aspect-ratio: 4 / 3;
     transform: none;
+  }
+
+  /* Swap portrait → landscape SVG device frame at desktop */
+  .device-frame::after {
+    background-image: url('../illustrations/device-frame-landscape.svg');
   }
 
   .hero__subhead {
