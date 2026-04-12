@@ -157,7 +157,8 @@
   }
   .s1 .avatars { display: flex; position: relative; flex-shrink: 0; }
   .s1 .avatars .av {
-    width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--white);
+    width: clamp(52px, 15vw, 80px); height: clamp(52px, 15vw, 80px);
+    border-radius: 50%; border: 2.5px solid var(--white);
     object-fit: cover; object-position: 38% 32%;
     background: var(--cream-dark);
   }
@@ -171,14 +172,14 @@
     opacity: 0;
     animation: springIn 0.4s ease 0.8s both;
   }
-  .s1 .match-text h3 { font-size: 28px; font-weight: 700; color: var(--charcoal); }
+  .s1 .match-text h3 { font-size: clamp(18px, 5.5vw, 28px); font-weight: 700; color: var(--charcoal); }
   .s1 .tags {
     display: flex; gap: 5px; flex-wrap: wrap;
     opacity: 0;
     animation: fadeIn 0.4s ease 0.9s both;
   }
   .s1 .tags span {
-    font-size: 15px; font-weight: 600; padding: 7px 16px;
+    font-size: clamp(11px, 3vw, 15px); font-weight: 600; padding: clamp(4px, 1.2vw, 7px) clamp(10px, 3vw, 16px);
     border-radius: 24px; background: rgba(192, 114, 82, 0.12); color: var(--charcoal);
   }
   .s1 .plan-card {
@@ -192,11 +193,13 @@
   .s1 .plan-inner { padding: 17px 19px 14px; }
   .s1 .plan-row { display: flex; gap: 14px; align-items: flex-start; }
   .s1 .icon-circle {
-    width: 78px; height: 78px; background: var(--parchment); border-radius: 50%;
-    display: flex; align-items: center; justify-content: center; font-size: 40px; flex-shrink: 0;
+    width: clamp(44px, 14vw, 78px); height: clamp(44px, 14vw, 78px);
+    background: var(--parchment); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: clamp(22px, 7.5vw, 40px); flex-shrink: 0;
   }
-  .s1 .plan-details h3 { font-size: 24px; font-weight: 700; color: var(--charcoal); margin-bottom: 2px; }
-  .s1 .plan-details .time { font-size: 20px; font-weight: 600; color: var(--terracotta); }
+  .s1 .plan-details h3 { font-size: clamp(16px, 4.6vw, 24px); font-weight: 700; color: var(--charcoal); margin-bottom: 2px; }
+  .s1 .plan-details .time { font-size: clamp(13px, 3.8vw, 20px); font-weight: 600; color: var(--terracotta); }
   .s1 .plan-cta {
     background: var(--terracotta); color: var(--white);
     font-family: 'Figtree', sans-serif; font-size: 14px; font-weight: 600;
