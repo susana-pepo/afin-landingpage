@@ -705,9 +705,10 @@ a:hover {
 .hero__definition    { order: 2; max-width: 52ch; }
 .hero__animation     { order: 3; }
 .hero__headline-wrap { order: 4; }
-.hero__subhead       { order: 5; max-width: 52ch; }
-.hero .waitlist-form { order: 6; max-width: 420px; width: 100%; }
-.hero .form-success  { order: 7; }
+.hero__body          { order: 5; max-width: 52ch; }
+.hero__subhead       { order: 6; max-width: 52ch; }
+.hero .waitlist-form { order: 7; max-width: 420px; width: 100%; }
+.hero .form-success  { order: 8; }
 
 .hero__animation {
   width: 100%;
@@ -858,6 +859,16 @@ a:hover {
 
 /* EN-specific size boost is desktop-only now — see 1024px+ media query.
    On mobile the smaller clamp above applies to all languages equally. */
+
+.hero__body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--body-lg);
+  line-height: 1.65;
+  color: var(--ink);
+  max-width: 52ch;
+  text-wrap: pretty;
+}
 
 .hero__subhead {
   font-family: var(--font-body);
@@ -1208,7 +1219,9 @@ a:hover {
 
 .waitlist-form__optional-label {
   display: block;
-  font-size: 15px;
+  font-family: var(--font-body);
+  font-size: var(--body-lg);
+  line-height: 1.65;
   color: var(--ink-dim);
   margin-bottom: var(--space-sm);
 }
@@ -3423,9 +3436,9 @@ body::after {
   /* --- Abraza (upper left, beside masthead) --- */
   .hero__figure--abraza {
     display: block;
-    width: 320px;
+    width: 330px;
     top: 32.1%;
-    left: 2.4%;
+    left: -0.6%;
   }
 
   .hero__figure--abraza.is-visible {
@@ -3435,9 +3448,9 @@ body::after {
   /* --- Ronda (lower right) --- */
   .hero__figure--ronda {
     display: block;
-    width: 341px;
-    top: 61.0%;
-    left: 32.8%;
+    width: 351px;
+    top: 65.9%;
+    left: 34.9%;
   }
 
   .hero__figure--ronda.is-visible {
@@ -3500,16 +3513,22 @@ body::after {
   animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards;
 }
 
+.js-loaded .hero__body {
+  opacity: 0;
+  transform: translateY(32px);
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.05s forwards;
+}
+
 .js-loaded .hero__subhead {
   opacity: 0;
   transform: translateY(32px);
-  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.1s forwards;
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.2s forwards;
 }
 
 .js-loaded .hero .waitlist-form {
   opacity: 0;
   transform: translateY(24px);
-  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 1.3s forwards;
+  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 1.4s forwards;
 }
 
 .js-loaded .hero__animation {
@@ -3555,6 +3574,7 @@ body::after {
   .js-loaded .js-animate,
   .js-loaded .hero__definition,
   .js-loaded .hero__headline,
+  .js-loaded .hero__body,
   .js-loaded .hero__subhead,
   .js-loaded .hero .waitlist-form,
   .js-loaded .navbar,
@@ -3838,6 +3858,7 @@ body::after {
   .hero__definition,
   .hero__animation,
   .hero__headline-wrap,
+  .hero__body,
   .hero__subhead,
   .hero .waitlist-form,
   .hero .form-success { order: unset; }
@@ -3850,7 +3871,7 @@ body::after {
     min-width: min(340px, 100%);
     max-width: none;
     align-items: flex-start;
-    gap: clamp(var(--space-lg), 4vh, var(--space-2xl));
+    gap: clamp(var(--space-md), 2.5vh, var(--space-lg));
   }
 
   /* Restore big editorial headline size on desktop. */
@@ -3886,10 +3907,12 @@ body::after {
        display:flex + justify-content:center. */
     flex: 1 1 55%;
     max-width: 100%;
-    margin-left: -13.2%;
-    /* Push tablet up so its bottom edge aligns with the headline baseline.
-       In a center-aligned flex row, margin-bottom shifts content up by ~margin/2. */
-    margin-bottom: clamp(104px, 10.4vw, 168px);
+    margin-left: 4.5%;
+    /* Repositioned via hero-editor drag tool (2026-04-12), then fine-tuned.
+       margin-top pushes the mockup DOWN in the center-aligned flex row
+       (old margin-bottom pushed it UP — removed). */
+    margin-top: clamp(38px, 4.3vw, 61px);
+    margin-bottom: 0;
     /* Desktop breathing room — all sides so the mockup isn't jammed
        against the flex gap or column edges. */
     padding: clamp(24px, 3vw, 48px);
@@ -3901,7 +3924,7 @@ body::after {
      Width clamped 460–600px across 1024–1440+px viewports.
      No transform — content renders at 1:1, border/radius visible. */
   .hero__animation iframe {
-    width: clamp(460px, 40vw, 600px);
+    width: clamp(497px, 43.2vw, 648px);
     height: auto;
     aspect-ratio: 4 / 3;
     transform: none;

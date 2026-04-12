@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440">
+  <title>Hero Mockup Position Editor — Afín</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, system-ui, sans-serif;
+      background: #111;
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* ── Toolbar ── */
+    .toolbar {
+      position: fixed; top: 0; left: 0; right: 0; height: 48px; z-index: 200;
+      background: rgba(20,20,20,0.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; padding: 0 20px; gap: 16px;
+    }
+    .toolbar__title {
+      font-size: 13px; font-weight: 600; color: #fff; margin-right: 8px;
+    }
+    .toolbar__sep {
+      width: 1px; height: 20px; background: rgba(255,255,255,0.12);
+    }
+    .toolbar__group {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .toolbar__label {
+      font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .toolbar__value {
+      font-family: 'SF Mono', Menlo, 'Fira Code', monospace;
+      font-size: 12px; color: #E8B96F; min-width: 56px;
+    }
+    .toolbar__spacer { flex: 1; }
+    .toolbar__hint {
+      font-size: 11px; color: #666;
+    }
+    .toolbar button {
+      padding: 6px 16px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06); color: #ccc; font-size: 12px;
+      font-weight: 500; cursor: pointer; transition: all 0.12s;
+    }
+    .toolbar button:hover { background: rgba(255,255,255,0.12); color: #fff; }
+    .toolbar button.primary { background: #C07252; border-color: #C07252; color: #fff; }
+    .toolbar button.primary:hover { background: #a8603f; }
+
+    /* ── Viewport ── */
+    .viewport {
+      position: relative; width: 100%; height: 100vh; padding-top: 48px;
+    }
+    .viewport iframe {
+      width: 100%; height: 100%; border: none; display: block;
+      pointer-events: none; /* prevent iframe from eating drag events */
+    }
+
+    /* ── Overlay ── */
+    .overlay {
+      position: absolute; top: 48px; left: 0; right: 0; bottom: 0;
+      pointer-events: none; z-index: 10;
+    }
+
+    /* Catch clicks on empty space */
+    .deselect-layer {
+      position: absolute; inset: 0; pointer-events: all; z-index: 1;
+    }
+
+    /* Draggable mockup ghost — solid fill so user sees what's moving */
+    .mockup-outline {
+      position: absolute; pointer-events: all; z-index: 2;
+      background: rgba(232, 185, 111, 0.14);
+      border: 2px solid rgba(232, 185, 111, 0.6);
+      border-radius: 18px;
+      cursor: grab;
+      transition: border-color 0.12s, box-shadow 0.12s, background 0.12s;
+      backdrop-filter: blur(2px);
+    }
+    .mockup-outline:hover {
+      border-color: rgba(232, 185, 111, 0.9);
+      background: rgba(232, 185, 111, 0.18);
+      box-shadow: 0 0 0 3px rgba(232, 185, 111, 0.1);
+    }
+    .mockup-outline.is-dragging {
+      border-color: #E8B96F;
+      background: rgba(232, 185, 111, 0.22);
+      box-shadow: 0 4px 24px rgba(232, 185, 111, 0.15);
+      cursor: grabbing;
+    }
+
+    .mockup-outline__label {
+      position: absolute; top: -28px; left: 50%; transform: translateX(-50%);
+      font-size: 11px; font-weight: 600; color: #E8B96F;
+      background: rgba(0, 0, 0, 0.75); padding: 3px 10px;
+      border-radius: 4px; white-space: nowrap; pointer-events: none;
+    }
+
+    /* Figure outline — separate color from mockup */
+    .figure-outline {
+      position: absolute; pointer-events: all; z-index: 2;
+      border: 2px solid rgba(139, 158, 124, 0.6);
+      background: rgba(139, 158, 124, 0.10);
+      cursor: grab;
+      transition: border-color 0.12s, box-shadow 0.12s, background 0.12s;
+    }
+    .figure-outline:hover {
+      border-color: rgba(139, 158, 124, 0.9);
+      background: rgba(139, 158, 124, 0.16);
+      box-shadow: 0 0 0 3px rgba(139, 158, 124, 0.1);
+    }
+    .figure-outline.is-dragging {
+      border-color: #8B9E7C;
+      background: rgba(139, 158, 124, 0.20);
+      box-shadow: 0 4px 24px rgba(139, 158, 124, 0.15);
+      cursor: grabbing;
+    }
+    .figure-outline__label {
+      position: absolute; top: -28px; left: 50%; transform: translateX(-50%);
+      font-size: 11px; font-weight: 600; color: #8B9E7C;
+      background: rgba(0, 0, 0, 0.75); padding: 3px 10px;
+      border-radius: 4px; white-space: nowrap; pointer-events: none;
+    }
+
+    /* Resize handle for figures */
+    .resize-handle {
+      position: absolute; width: 14px; height: 14px; z-index: 25;
+      background: #8B9E7C; border: 2px solid #fff; border-radius: 2px;
+      pointer-events: all; cursor: se-resize;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+      display: none;
+    }
+    .resize-handle.is-active { display: block; }
+
+    /* Crosshair guides — visible while dragging */
+    .guide-h, .guide-v {
+      position: absolute; pointer-events: none; z-index: 3; display: none;
+    }
+    .guide-h {
+      left: 0; right: 0; height: 0;
+      border-top: 1px dashed rgba(232, 185, 111, 0.3);
+    }
+    .guide-v {
+      top: 0; bottom: 0; width: 0;
+      border-left: 1px dashed rgba(232, 185, 111, 0.3);
+    }
+    .is-dragging-active .guide-h,
+    .is-dragging-active .guide-v { display: block; }
+
+    /* Info badge — follows cursor during drag */
+    .info {
+      position: fixed; z-index: 300; pointer-events: none;
+      background: rgba(0,0,0,0.9); color: #E8B96F; padding: 5px 12px;
+      border-radius: 6px; font-size: 11px;
+      font-family: 'SF Mono', Menlo, monospace;
+      white-space: nowrap; display: none;
+      border: 1px solid rgba(232, 185, 111, 0.15);
+    }
+    .info.is-visible { display: block; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 28px; left: 50%;
+      transform: translateX(-50%) translateY(60px);
+      background: rgba(40,40,40,0.95); color: #fff; padding: 8px 20px;
+      border-radius: 8px; font-size: 13px; z-index: 300;
+      transition: transform 0.25s cubic-bezier(0.16,1,0.3,1);
+      pointer-events: none;
+    }
+    .toast.is-visible { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span class="toolbar__title">Hero Mockup Position</span>
+    <div class="toolbar__sep"></div>
+    <div class="toolbar__group">
+      <span class="toolbar__label">X</span>
+      <span class="toolbar__value" id="val-x">0px</span>
+    </div>
+    <div class="toolbar__group">
+      <span class="toolbar__label">Y</span>
+      <span class="toolbar__value" id="val-y">0px</span>
+    </div>
+    <div class="toolbar__sep"></div>
+    <div class="toolbar__group">
+      <span class="toolbar__label">margin-left</span>
+      <span class="toolbar__value" id="val-ml">4.5%</span>
+    </div>
+    <div class="toolbar__group">
+      <span class="toolbar__label">margin-bottom</span>
+      <span class="toolbar__value" id="val-mb">~136px</span>
+    </div>
+    <div class="toolbar__sep"></div>
+    <div class="toolbar__group">
+      <span class="toolbar__label" style="color:#8B9E7C">Ronda</span>
+      <span class="toolbar__value" id="val-rt" style="color:#8B9E7C">61.0%</span>
+      <span class="toolbar__value" id="val-rl" style="color:#8B9E7C">37.8%</span>
+      <span class="toolbar__value" id="val-rw" style="color:#8B9E7C">341px</span>
+    </div>
+    <div class="toolbar__spacer"></div>
+    <span class="toolbar__hint">Drag to move · Corner to resize</span>
+    <button id="btn-preview">Preview (hide guides)</button>
+    <button id="btn-reset">Reset</button>
+    <button id="btn-export" class="primary">Copy CSS</button>
+  </div>
+
+  <div class="viewport">
+    <iframe src="index.html" id="frame"></iframe>
+    <div class="overlay" id="overlay">
+      <div class="deselect-layer"></div>
+      <div class="guide-h" id="guide-h"></div>
+      <div class="guide-v" id="guide-v"></div>
+    </div>
+  </div>
+
+  <div class="resize-handle" id="ronda-handle"></div>
+  <div class="info" id="info"></div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const iframe = document.getElementById('frame');
+    const overlay = document.getElementById('overlay');
+    const guideH = document.getElementById('guide-h');
+    const guideV = document.getElementById('guide-v');
+    const infoEl = document.getElementById('info');
+    const toastEl = document.getElementById('toast');
+    const valX = document.getElementById('val-x');
+    const valY = document.getElementById('val-y');
+    const valML = document.getElementById('val-ml');
+    const valMB = document.getElementById('val-mb');
+    const valRT = document.getElementById('val-rt');
+    const valRL = document.getElementById('val-rl');
+    const valRW = document.getElementById('val-rw');
+    const rondaHandle = document.getElementById('ronda-handle');
+
+    let doc, animEl, heroEl, rondaEl, outlineDiv, rondaOutline;
+    let totalDX = 0, totalDY = 0;
+    let rondaTop = 61.0, rondaLeft = 37.8, rondaWidth = 341;
+
+    /* ── Wait for iframe to load, then set up ── */
+    iframe.addEventListener('load', () => setTimeout(setup, 1800));
+
+    function setup() {
+      doc = iframe.contentDocument;
+      animEl = doc.querySelector('.hero__animation');
+      heroEl = doc.querySelector('.hero');
+      rondaEl = doc.querySelector('.hero__figure--ronda');
+      if (!animEl) return;
+
+      // Freeze animations + force figures visible
+      const style = doc.createElement('style');
+      style.textContent = `
+        .device-frame { animation: none !important; }
+        .hero__figure { display: block !important; }
+        .hero__figure.is-visible { animation: none !important; }
+        .hero__scroll-indicator { animation: none !important; }
+        .hero-svg.is-offscreen { animation-play-state: paused; }
+        .hero__figure--ronda { width: 341px; top: 61.0%; left: 37.8%; }
+        .hero__figure--ronda.is-visible { opacity: 0.25; }
+        .hero__figure--abraza { width: 320px; top: 32.1%; left: 2.4%; }
+        .hero__figure--abraza.is-visible { opacity: 0.25; }
+      `;
+      style.id = 'editor-overrides';
+      doc.head.appendChild(style);
+
+      // Make figures visible
+      doc.querySelectorAll('.hero__figure').forEach(f => {
+        f.classList.add('is-visible');
+        f.style.animation = 'none';
+      });
+
+      // Block all clicks inside hero
+      doc.querySelectorAll('.hero a, .hero button, .hero input').forEach(el => {
+        el.addEventListener('click', e => e.preventDefault(), true);
+        el.addEventListener('pointerdown', e => e.stopPropagation(), true);
+      });
+
+      drawOutline();
+      drawRondaOutline();
+      window.addEventListener('resize', debounce(() => { drawOutline(); drawRondaOutline(); }, 100));
+    }
+
+    /* ── Draw the draggable outline over .hero__animation ── */
+    let baseLeft = 0, baseTop = 0;
+
+    function drawOutline() {
+      // Remove old outline if exists
+      if (outlineDiv) outlineDiv.remove();
+
+      // Read the device-frame rect (the visible mockup, not the wrapper)
+      const deviceFrame = doc.querySelector('.device-frame');
+      const target = deviceFrame || animEl;
+      const rect = target.getBoundingClientRect();
+
+      // Store base position for reset
+      baseLeft = rect.left;
+      baseTop = rect.top;
+
+      outlineDiv = document.createElement('div');
+      outlineDiv.className = 'mockup-outline';
+      outlineDiv.style.left = rect.left + 'px';
+      outlineDiv.style.top = rect.top + 'px';
+      outlineDiv.style.width = rect.width + 'px';
+      outlineDiv.style.height = rect.height + 'px';
+      // Apply any existing offset
+      outlineDiv.style.transform = `translate(${totalDX}px, ${totalDY}px)`;
+
+      const label = document.createElement('span');
+      label.className = 'mockup-outline__label';
+      label.textContent = 'Drag me to reposition';
+      outlineDiv.appendChild(label);
+
+      outlineDiv.addEventListener('pointerdown', startDrag);
+      overlay.appendChild(outlineDiv);
+
+      updateToolbar();
+    }
+
+    /* ── Drag logic — free X+Y movement ── */
+    /* Moves the outline directly via CSS transform. The outline IS the
+       positioning guide — drag it to where you want the mockup to sit. */
+    function startDrag(e) {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      outlineDiv.classList.add('is-dragging');
+      overlay.classList.add('is-dragging-active');
+
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const startDX = totalDX;
+      const startDY = totalDY;
+
+      function onMove(ev) {
+        ev.preventDefault();
+        const dx = ev.clientX - startX;
+        const dy = ev.clientY - startY;
+        totalDX = startDX + dx;
+        totalDY = startDY + dy;
+
+        // Move the outline directly — this IS the thing the user drags
+        outlineDiv.style.transform = `translate(${totalDX}px, ${totalDY}px)`;
+
+        // Update crosshair guides
+        const r = outlineDiv.getBoundingClientRect();
+        guideH.style.top = (r.top + r.height / 2 - 48) + 'px';
+        guideV.style.left = (r.left + r.width / 2) + 'px';
+
+        showInfo(ev);
+        updateToolbar();
+      }
+
+      function onUp() {
+        outlineDiv.classList.remove('is-dragging');
+        overlay.classList.remove('is-dragging-active');
+        document.removeEventListener('mousemove', onMove, true);
+        document.removeEventListener('mouseup', onUp, true);
+        hideInfo();
+      }
+
+      document.addEventListener('mousemove', onMove, true);
+      document.addEventListener('mouseup', onUp, true);
+    }
+
+    /* ── Toolbar values ── */
+    function updateToolbar() {
+      valX.textContent = (totalDX >= 0 ? '+' : '') + Math.round(totalDX) + 'px';
+      valY.textContent = (totalDY >= 0 ? '+' : '') + Math.round(totalDY) + 'px';
+
+      // Current base: margin-left 4.5%
+      const parentW = animEl.parentElement ? animEl.parentElement.getBoundingClientRect().width : 1200;
+      const basePct = 4.5;
+      const offsetPct = (totalDX / parentW) * 100;
+      valML.textContent = (basePct + offsetPct).toFixed(1) + '%';
+
+      // Current base: margin-top clamp(38, 4.3vw, 61). Dragging down = more margin-top.
+      const vw = iframe.contentWindow.innerWidth || window.innerWidth;
+      const baseMT = Math.max(38, Math.min(0.043 * vw, 61));
+      const effectiveMT = Math.round(baseMT + totalDY);
+      valMB.textContent = effectiveMT + 'px (mt)';
+    }
+
+    /* ── Info badge ── */
+    function showInfo(ev) {
+      const parentW = animEl.parentElement ? animEl.parentElement.getBoundingClientRect().width : 1200;
+      const vw = iframe.contentWindow.innerWidth || window.innerWidth;
+      const baseMT = Math.max(38, Math.min(0.043 * vw, 61));
+      const ml = (4.5 + (totalDX / parentW) * 100).toFixed(1);
+      const mt = Math.round(baseMT + totalDY);
+
+      infoEl.textContent = `margin-left: ${ml}%  ·  margin-top: ${mt}px`;
+      infoEl.classList.add('is-visible');
+      infoEl.style.left = (ev.clientX + 18) + 'px';
+      infoEl.style.top = (ev.clientY - 32) + 'px';
+    }
+    function hideInfo() { infoEl.classList.remove('is-visible'); }
+
+    /* ── Ronda outline ── */
+    function drawRondaOutline() {
+      if (rondaOutline) rondaOutline.remove();
+      if (!rondaEl) return;
+
+      const rect = rondaEl.getBoundingClientRect();
+      rondaOutline = document.createElement('div');
+      rondaOutline.className = 'figure-outline';
+      rondaOutline.style.left = rect.left + 'px';
+      rondaOutline.style.top = rect.top + 'px';
+      rondaOutline.style.width = rect.width + 'px';
+      rondaOutline.style.height = rect.height + 'px';
+
+      const label = document.createElement('span');
+      label.className = 'figure-outline__label';
+      label.textContent = 'La Ronda';
+      rondaOutline.appendChild(label);
+
+      rondaOutline.addEventListener('pointerdown', startRondaDrag);
+      overlay.appendChild(rondaOutline);
+      syncRondaHandle();
+    }
+
+    function syncRondaHandle() {
+      if (!rondaEl) { rondaHandle.classList.remove('is-active'); return; }
+      const r = rondaOutline || { getBoundingClientRect: () => rondaEl.getBoundingClientRect() };
+      const rect = (rondaOutline ? rondaOutline : rondaEl).getBoundingClientRect();
+      rondaHandle.style.left = (rect.right - 7) + 'px';
+      rondaHandle.style.top = (rect.bottom - 7) + 'px';
+      rondaHandle.classList.add('is-active');
+      rondaHandle.onpointerdown = e => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        e.stopPropagation();
+        startRondaResize(e);
+      };
+    }
+
+    function startRondaDrag(e) {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      rondaOutline.classList.add('is-dragging');
+      overlay.classList.add('is-dragging-active');
+
+      const startX = e.clientX, startY = e.clientY;
+      const heroRect = heroEl.getBoundingClientRect();
+      const startTop = rondaTop, startLeft = rondaLeft;
+
+      function onMove(ev) {
+        ev.preventDefault();
+        const dx = ev.clientX - startX;
+        const dy = ev.clientY - startY;
+        rondaTop = +(startTop + (dy / heroRect.height) * 100).toFixed(1);
+        rondaLeft = +(startLeft + (dx / heroRect.width) * 100).toFixed(1);
+
+        // Move the ACTUAL illustration inside the iframe
+        rondaEl.style.top = rondaTop + '%';
+        rondaEl.style.left = rondaLeft + '%';
+
+        // Sync the outline to follow the real element
+        const rect = rondaEl.getBoundingClientRect();
+        rondaOutline.style.left = rect.left + 'px';
+        rondaOutline.style.top = rect.top + 'px';
+        rondaOutline.style.width = rect.width + 'px';
+        rondaOutline.style.height = rect.height + 'px';
+        rondaOutline.style.transform = 'none';
+
+        guideH.style.top = (rect.top + rect.height / 2 - 48) + 'px';
+        guideV.style.left = (rect.left + rect.width / 2) + 'px';
+
+        updateRondaToolbar();
+        syncRondaHandle();
+
+        infoEl.textContent = `Ronda  top: ${rondaTop}%  left: ${rondaLeft}%  width: ${rondaWidth}px`;
+        infoEl.classList.add('is-visible');
+        infoEl.style.left = (ev.clientX + 18) + 'px';
+        infoEl.style.top = (ev.clientY - 32) + 'px';
+      }
+
+      function onUp() {
+        rondaOutline.classList.remove('is-dragging');
+        overlay.classList.remove('is-dragging-active');
+        document.removeEventListener('mousemove', onMove, true);
+        document.removeEventListener('mouseup', onUp, true);
+        hideInfo();
+      }
+
+      document.addEventListener('mousemove', onMove, true);
+      document.addEventListener('mouseup', onUp, true);
+    }
+
+    function startRondaResize(e) {
+      rondaHandle.setPointerCapture(e.pointerId);
+      const startX = e.clientX;
+      const startW = rondaWidth;
+
+      function onMove(ev) {
+        const dx = ev.clientX - startX;
+        rondaWidth = Math.max(100, Math.round(startW + dx));
+        rondaEl.style.width = rondaWidth + 'px';
+
+        const rect = rondaEl.getBoundingClientRect();
+        rondaOutline.style.left = rect.left + 'px';
+        rondaOutline.style.top = rect.top + 'px';
+        rondaOutline.style.width = rect.width + 'px';
+        rondaOutline.style.height = rect.height + 'px';
+
+        updateRondaToolbar();
+        syncRondaHandle();
+
+        infoEl.textContent = `Ronda  width: ${rondaWidth}px`;
+        infoEl.classList.add('is-visible');
+        infoEl.style.left = (ev.clientX + 18) + 'px';
+        infoEl.style.top = (ev.clientY - 32) + 'px';
+      }
+
+      function onUp() {
+        rondaHandle.removeEventListener('pointermove', onMove);
+        rondaHandle.removeEventListener('pointerup', onUp);
+        rondaHandle.removeEventListener('lostpointercapture', onUp);
+        hideInfo();
+      }
+
+      rondaHandle.addEventListener('pointermove', onMove);
+      rondaHandle.addEventListener('pointerup', onUp);
+      rondaHandle.addEventListener('lostpointercapture', onUp);
+    }
+
+    function updateRondaToolbar() {
+      valRT.textContent = rondaTop + '%';
+      valRL.textContent = rondaLeft + '%';
+      valRW.textContent = rondaWidth + 'px';
+    }
+
+    /* ── Reset ── */
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      totalDX = 0;
+      totalDY = 0;
+      rondaTop = 61.0; rondaLeft = 37.8; rondaWidth = 341; rondaDX = 0; rondaDY = 0;
+      if (outlineDiv) outlineDiv.style.transform = 'translate(0px, 0px)';
+      if (rondaEl) {
+        rondaEl.style.top = '61.0%';
+        rondaEl.style.left = '37.8%';
+        rondaEl.style.width = '341px';
+      }
+      updateToolbar();
+      updateRondaToolbar();
+      drawRondaOutline();
+      showToast('Reset to default position');
+    });
+
+    /* ── Preview toggle — hide/show all guides to see clean result ── */
+    let previewing = false;
+    document.getElementById('btn-preview').addEventListener('click', () => {
+      previewing = !previewing;
+      const btn = document.getElementById('btn-preview');
+      if (previewing) {
+        overlay.style.display = 'none';
+        rondaHandle.style.display = 'none';
+        btn.textContent = 'Edit (show guides)';
+        btn.style.background = '#8B9E7C';
+        btn.style.borderColor = '#8B9E7C';
+        btn.style.color = '#fff';
+        showToast('Preview mode — drag to evaluate');
+      } else {
+        overlay.style.display = '';
+        rondaHandle.style.display = '';
+        btn.textContent = 'Preview (hide guides)';
+        btn.style.background = '';
+        btn.style.borderColor = '';
+        btn.style.color = '';
+        drawRondaOutline();
+      }
+    });
+
+    /* ── Copy CSS ── */
+    document.getElementById('btn-export').addEventListener('click', () => {
+      const mockupChanged = totalDX !== 0 || totalDY !== 0;
+      const rondaChanged = rondaTop !== 61.0 || rondaLeft !== 37.8 || rondaWidth !== 341;
+
+      if (!mockupChanged && !rondaChanged) {
+        showToast('No changes — drag something first');
+        return;
+      }
+
+      const vw = iframe.contentWindow.innerWidth || window.innerWidth;
+      const lines = [`/* Hero repositioned (from editor at ${vw}px viewport) */`];
+
+      if (mockupChanged) {
+        const parentW = animEl.parentElement ? animEl.parentElement.getBoundingClientRect().width : 1200;
+        const baseMT = Math.max(38, Math.min(0.043 * vw, 61));
+        const ml = (4.5 + (totalDX / parentW) * 100).toFixed(1);
+        const mt = Math.round(baseMT + totalDY);
+        lines.push(`.hero__animation {`);
+        lines.push(`  margin-left: ${ml}%;`);
+        lines.push(`  margin-top: ${mt}px;`);
+        lines.push(`}`);
+        lines.push('');
+      }
+
+      if (rondaChanged) {
+        lines.push(`.hero__figure--ronda {`);
+        lines.push(`  width: ${rondaWidth}px;`);
+        lines.push(`  top: ${rondaTop}%;`);
+        lines.push(`  left: ${rondaLeft}%;`);
+        lines.push(`}`);
+      }
+
+      const css = lines.join('\n');
+      navigator.clipboard.writeText(css)
+        .then(() => showToast('CSS copied to clipboard — paste it to me'))
+        .catch(() => prompt('Copy this CSS:', css));
+    });
+
+    /* ── Helpers ── */
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('is-visible');
+      setTimeout(() => toastEl.classList.remove('is-visible'), 2200);
+    }
+
+    function debounce(fn, ms) {
+      let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
+    }
+  </script>
+</body>
+</html>

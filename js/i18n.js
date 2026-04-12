@@ -25,6 +25,7 @@ const I18N = {
 
     // Hero
     hero_headline: 'Motherhood doesn\u2019t have to be this lonely.',
+    hero_body: 'Let us come back together, one day at a time.',
     hero_subhead: "Join the waitlist. Be the first to know when Af\u00EDn launches.",
     hero_cta: 'Save my spot',
     hero_input_placeholder: 'Your email',
@@ -184,6 +185,7 @@ const I18N = {
     nav_logo: 'Afín',
 
     hero_headline: 'Muttersein muss nicht so einsam sein.',
+    hero_body: 'Lass uns wieder zueinander finden, einen Tag nach dem anderen.',
     hero_subhead: 'Trag dich auf die Warteliste. Erfahre als Erste, wenn Af\u00EDn startet.',
     hero_cta: 'Platz sichern',
     hero_input_placeholder: 'Deine E-Mail',
@@ -329,6 +331,7 @@ const I18N = {
     nav_logo: 'Afín',
 
     hero_headline: 'La maternidad no tiene que ser tan solitaria.',
+    hero_body: 'Volvamos a encontrarnos, un d\u00EDa a la vez.',
     hero_subhead: 'Ap\u00FAntate a la lista de espera. S\u00E9 la primera en saber cuando Af\u00EDn est\u00E9 lista.',
     hero_cta: 'Ap\u00FAntame',
     hero_input_placeholder: 'Tu email',
