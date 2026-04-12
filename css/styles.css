@@ -472,7 +472,7 @@ a:hover {
   font-family: var(--font-heading);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
   line-height: 1.5;
   letter-spacing: 0.005em;
   color: var(--ink-mute);
@@ -615,7 +615,7 @@ a:hover {
   position: relative;
   z-index: 1;
   font-family: var(--font-body);
-  font-size: clamp(0.875rem, 0.96vw, 0.9375rem);
+  font-size: clamp(1rem, 1.1vw, 1.0625rem);
   line-height: 1.65;
   color: var(--ink-dim);
 }
@@ -721,6 +721,58 @@ a:hover {
   justify-content: center;
 }
 
+/* ── Device frame — realistic tablet mockup ──────────────────────────
+   Wraps the hero iframe in a gradient-bezel container that reads as a
+   real space gray tablet. The bezel is a CSS gradient simulating
+   brushed aluminium; camera lens via ::before. The iframe inside is
+   borderless — it's the "screen" recessed into the bezel. */
+.device-frame {
+  position: relative;
+  display: inline-flex;
+  /* Bezel width: 8px sides/bottom, 12px top (extra room for camera).
+     These paddings ARE the bezel — the gradient background shows through. */
+  padding: 12px 8px 8px;
+  border-radius: 26px;
+  /* Space gray aluminium gradient — lighter where ambient light catches
+     the top-left chamfer, darker in the body. Warm hue 50° stays
+     on-brand without reading as consumer-electronics neutral gray. */
+  background: linear-gradient(
+    158deg,
+    oklch(26% 0.007 50) 0%,
+    oklch(15% 0.005 50) 30%,
+    oklch(12% 0.004 50) 70%,
+    oklch(17% 0.006 50) 100%
+  );
+  /* Shadow stack:
+     1. Top-edge chamfer catch-light (inset highlight)
+     2. Outer silhouette edge (dark hairline defining the device body)
+     3. Contact shadow (tight, where device meets surface)
+     4. Ambient shadow (wider environmental depth) */
+  box-shadow:
+    inset 0 0.5px 0 oklch(38% 0.005 50 / 0.22),
+    0 0 0 0.5px oklch(8% 0.003 50 / 0.55),
+    0 2px 8px rgba(44,36,25,0.07),
+    0 14px 44px rgba(44,36,25,0.11);
+}
+
+/* Camera lens — centered in the top bezel strip */
+.device-frame::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: oklch(6% 0.003 50);
+  box-shadow:
+    inset 0 0.5px 1px oklch(22% 0.015 230 / 0.30),
+    0 0 0 0.5px oklch(22% 0.004 50);
+  z-index: 1;
+}
+
+/* Screen — the iframe itself, borderless inside the bezel */
 .hero__animation iframe {
   display: block;
   /* MOBILE-FIRST: width-driven sizing. The iframe internal content is
@@ -729,23 +781,22 @@ a:hover {
      (iPhone 12) — enough for the 300px content + 10px padding each side.
      Scene content is top-aligned inside the iframe (flex-start), so 3/4
      aspect ratio keeps things tight without large centered gaps.
-     Desktop (1024px+) switches to height-driven + scale(1.6) for the
-     side-by-side layout — see the 1024px+ media query override. */
+     Desktop (1024px+) switches to height-driven for the side-by-side
+     layout — see the 1024px+ media query override. */
   width: min(90vw, 420px);
   height: auto;
   max-width: 100%;
   aspect-ratio: 3 / 4;
-  /* Device bezel — warm charcoal (oklch 26%, hue 50° = brand-tinted
-     near-black). 6px border + 38px radius = premium phone frame.
-     Visible at all breakpoints — desktop renders at natural size
-     (no scale transform) inside the flex layout. */
-  border: 6px solid oklch(26% 0.015 50);
-  border-radius: 38px;
+  /* No border — the device-frame wrapper IS the bezel. Inner screen
+     radius (18px) is smaller than the outer device radius (26px),
+     matching real tablet proportions (screen inset into body). */
+  border: none;
+  border-radius: 18px;
   background: #F6EFE3; /* parchment — matches iframe internal bg */
-  box-shadow:
-    0 0 0 1px oklch(35% 0.010 50 / 0.15),
-    0 20px 60px rgba(44,36,25,0.15),
-    0 6px 16px rgba(44,36,25,0.08);
+  /* Subtle screen-glass inset: the screen sits slightly recessed
+     inside the aluminium bezel, catching a hairline shadow at the
+     top edge where the glass meets the frame. */
+  box-shadow: inset 0 0.5px 1px rgba(0,0,0,0.06);
   transform: scale(1);
   transform-origin: center center;
   /* Force compositor layer so the scaled raster is redrawn at target size,
@@ -777,7 +828,7 @@ a:hover {
 .hero__subhead {
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: clamp(1rem, 1.4vw, 1.1875rem);
+  font-size: var(--body-lg);
   line-height: 1.65;
   color: var(--ink-dim);
   max-width: 52ch;
@@ -1076,7 +1127,7 @@ a:hover {
    transform+opacity keyframe that fires whenever the element becomes
    non-empty. GPU-accelerated, no layout thrash. */
 .waitlist-form__error {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--error);
   padding-left: 20px;
 }
@@ -1095,7 +1146,7 @@ a:hover {
 }
 
 .waitlist-form__disclaimer {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink-mute);
   padding-left: 4px;
 }
@@ -1107,7 +1158,7 @@ a:hover {
 
 .waitlist-form__optional-label {
   display: block;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink-dim);
   margin-bottom: var(--space-sm);
 }
@@ -1122,7 +1173,7 @@ a:hover {
   min-height: 80px;
   padding: 14px 20px;
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--ink);
   background: var(--paper-soft);
@@ -1139,7 +1190,7 @@ a:hover {
 }
 
 .waitlist-form__optional-hint {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink-mute);
   margin-top: var(--space-xs);
 }
@@ -2588,7 +2639,7 @@ section.promise {
 }
 
 .waitlist-counter {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink-dim);
   margin-top: var(--space-lg);
 }
@@ -2601,7 +2652,7 @@ section.promise {
 }
 
 .cta-locality {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink-mute);
   margin-top: var(--space-3);
   text-align: center;
@@ -2617,13 +2668,13 @@ section.promise {
      Desktop inherits left-align from .hero__text flex-start. */
   justify-content: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--ink-mute);
   margin-top: var(--space-sm);
 }
 
 .form-trust__icon {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--sage);
   flex-shrink: 0;
   line-height: 1;
@@ -2681,7 +2732,7 @@ section.promise {
   margin-top: var(--space-md);
   padding: 0;
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--clay);
   background: none;
@@ -3322,9 +3373,9 @@ body::after {
   /* --- Abraza (upper left, beside masthead) --- */
   .hero__figure--abraza {
     display: block;
-    width: clamp(186px, 18.2vw, 248px);
-    top: 8%;
-    left: 2%;
+    width: 320px;
+    top: 32.1%;
+    left: 2.4%;
   }
 
   .hero__figure--abraza.is-visible {
@@ -3334,9 +3385,9 @@ body::after {
   /* --- Ronda (lower right) --- */
   .hero__figure--ronda {
     display: block;
-    width: 337px;
-    top: 68%;
-    left: 77%;
+    width: 417px;
+    top: 62.9%;
+    left: 66.3%;
   }
 
   .hero__figure--ronda.is-visible {
@@ -3785,6 +3836,7 @@ body::after {
        display:flex + justify-content:center. */
     flex: 1 1 55%;
     max-width: 100%;
+    margin-left: -13.2%;
   }
 
   /* Desktop: landscape device mockup — content inside the iframe is
