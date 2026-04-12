@@ -720,6 +720,9 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: center;
+  /* Vertical breathing room so the mockup doesn't sit flush against
+     adjacent content in the mobile grid stack. Responsive: 16–32px. */
+  padding: clamp(16px, 3vw, 32px) 0;
 }
 
 /* Atmospheric glow behind the device — warm clay/sage radial that visually
@@ -747,75 +750,68 @@ a:hover {
   filter: blur(30px);
 }
 
-/* ── Device frame — SVG tablet mockup overlay ────────────────────────
-   Wraps the hero iframe in a positioned container. The visual device
-   bezel comes from an SVG file (gradient aluminium body with a
-   transparent screen cutout) rendered as a ::after overlay. The iframe
-   sits behind it, visible through the screen hole. Portrait SVG swaps
-   to landscape at the 1024px+ desktop breakpoint. Shadow is baked
-   into the SVG via <feDropShadow> so it scales with the device. */
+/* ── Device frame — frameless floating screen ─────────────────────────
+   The container IS the visible edge. No SVG bezel overlay — the iframe's
+   own internal app chrome (notch bar + home indicator) provides the
+   device signifier. The screen floats on the page via three-layer
+   editorial shadows + atmospheric glow. Apple Keynote / Linear / Stripe
+   approach: the screen IS the device.
+   border-radius 18px on container + 16px on iframe = 2px nested-radius
+   relationship (concentric curves, not flush). */
 .device-frame {
   position: relative;
   display: inline-flex;
   animation: deviceFloat 16s ease-in-out infinite;
   will-change: transform;
-  /* Deep environmental shadows — complement the SVG's baked-in
-     <feDropShadow> (contact + mid-range) with larger soft layers that
-     create photographic depth-of-field separation from the page.
+  /* The container IS the visible edge — clip iframe corners */
+  border-radius: 18px;
+  overflow: hidden;
+  background: #F6EFE3; /* parchment — prevents sub-pixel bleed at corners */
+  /* Barely-there warm ink hairline — visible on close inspection,
+     invisible at distance. Same ink-hair opacity pattern as cta-card. */
+  border: 1px solid oklch(18% 0.018 55 / 0.07);
+  /* Three-layer editorial shadow stack:
+     Layer 1 (contact): tight, darkest — grounds the screen on the page
+     Layer 2 (mid-range): warm terracotta-tinted ambient
+     Layer 3 (atmospheric): large diffuse cloud for depth-of-field
      All hues in 45–55 range (warm brown/terracotta family). */
   box-shadow:
-    0 28px 80px oklch(35% 0.025 50 / 0.09),
-    0 48px 120px oklch(40% 0.020 55 / 0.05);
+    0 2px 6px oklch(25% 0.020 50 / 0.08),
+    0 16px 48px oklch(35% 0.025 50 / 0.10),
+    0 48px 120px oklch(40% 0.020 55 / 0.06);
 }
 
-/* Screen glow — warm light emitted from the device's display area.
-   Simulates a real backlit screen: brightest at center, fading at edges.
-   Sits behind the bezel/iframe (z-index: -1) so it reads as light spilling
-   around the device's silhouette edges. oklch(88% 0.040 68) is deliberately
-   lighter than --paper (96%L) with warm chroma — actual light emission,
-   not a flat tint. Hue 68 sits between amber (75) and clay (40).
-   ::before is free; ::after is the SVG bezel overlay. */
+/* Screen glow — warm light spilling beyond the frameless screen edges.
+   Expands past the container (negative insets) so the glow reads as
+   light emanating FROM the screen onto the page surface behind it.
+   Subtler than the old bezel-era glow (0.12/0.06 vs 0.18/0.08) because
+   without the SVG overlay eating visual weight, the glow is more exposed.
+   Wider blur (24px vs 18px) for a softer, more atmospheric spill. */
 .device-frame::before {
   content: '';
   position: absolute;
-  top: 6%;
-  left: 4%;
-  right: 4%;
-  bottom: 4%;
+  top: -8%;
+  left: -8%;
+  right: -8%;
+  bottom: -8%;
   background: radial-gradient(
     ellipse 80% 70% at 50% 45%,
-    oklch(88% 0.040 68 / 0.18) 0%,
-    oklch(80% 0.050 55 / 0.08) 50%,
+    oklch(88% 0.040 68 / 0.12) 0%,
+    oklch(80% 0.050 55 / 0.06) 50%,
     transparent 100%
   );
-  border-radius: 18px;
-  filter: blur(18px);
+  border-radius: 50%;
+  filter: blur(24px);
   z-index: -1;
   pointer-events: none;
 }
 
-/* SVG device bezel overlay — flat ink fill (#2D241F from la-ronda /
-   la-que-abraza) at editorial print opacity. The illustrations on this
-   page sit at 0.08–0.10; the frame needs to be functional so it sits
-   higher (0.38) but the same principle: ink pressed into paper, not a
-   physical object. No gradients, no metallic edge, no camera details —
-   pure shape, like the Matisse silhouettes. The glow effects from
-   ::before and .hero__animation::before show through the translucent
-   bezel, making the frame feel lit from within. */
-.device-frame::after {
-  content: '';
-  position: absolute;
-  top: -12px;
-  left: -10px;
-  right: -10px;
-  bottom: -12px;
-  background: url('../illustrations/device-frame-portrait.svg') center / 100% 100% no-repeat;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.48;
-}
+/* SVG device bezel — REMOVED 2026-04-12.
+   The frameless floating screen approach lets the iframe's own internal
+   app chrome (notch + home indicator) serve as the device signifier.
+   No ::after overlay needed. See plan: floofy-painting-moonbeam.md */
 
-/* Screen — the iframe itself, borderless behind the SVG bezel */
+/* Screen — the iframe itself, clipped by .device-frame overflow:hidden */
 .hero__animation iframe {
   display: block;
   /* MOBILE-FIRST: width-driven sizing. The iframe internal content is
@@ -826,7 +822,7 @@ a:hover {
      aspect ratio keeps things tight without large centered gaps.
      Desktop (1024px+) switches to height-driven for the side-by-side
      layout — see the 1024px+ media query override. */
-  width: min(90vw, 420px);
+  width: min(80vw, 380px);
   height: auto;
   max-width: 100%;
   aspect-ratio: 3 / 4;
@@ -3733,7 +3729,7 @@ body::after {
   /* Tablet: moderately sized iframe, still stacked vertically (row layout
      starts at 1024px). Grows from the 260px mobile cap. */
   .hero__animation iframe {
-    width: clamp(280px, 42vw, 340px);
+    width: clamp(300px, 44vw, 360px);
   }
 
   /* Tablet: headline can be a touch larger than mobile. Still subordinate
@@ -3894,6 +3890,9 @@ body::after {
     /* Push tablet up so its bottom edge aligns with the headline baseline.
        In a center-aligned flex row, margin-bottom shifts content up by ~margin/2. */
     margin-bottom: clamp(104px, 10.4vw, 168px);
+    /* Desktop breathing room — all sides so the mockup isn't jammed
+       against the flex gap or column edges. */
+    padding: clamp(24px, 3vw, 48px);
   }
 
   /* Desktop: landscape device mockup — content inside the iframe is
@@ -3906,11 +3905,6 @@ body::after {
     height: auto;
     aspect-ratio: 4 / 3;
     transform: none;
-  }
-
-  /* Swap portrait → landscape SVG device frame at desktop */
-  .device-frame::after {
-    background-image: url('../illustrations/device-frame-landscape.svg');
   }
 
   .hero__subhead {
