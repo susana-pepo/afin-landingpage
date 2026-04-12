@@ -388,6 +388,7 @@ a:hover {
   color: var(--ink);
   margin-bottom: var(--space-xl);
   text-align: center;
+  text-wrap: balance;
   font-variation-settings: 'opsz' 72;
   max-width: 22ch;
   margin-left: auto;
@@ -767,7 +768,7 @@ a:hover {
   /* The container IS the visible edge — clip iframe corners */
   border-radius: 18px;
   overflow: hidden;
-  background: #F6EFE3; /* parchment — prevents sub-pixel bleed at corners */
+  background: var(--paper); /* prevents sub-pixel bleed at corners */
   /* Barely-there warm ink hairline — visible on close inspection,
      invisible at distance. Same ink-hair opacity pattern as cta-card. */
   border: 1px solid oklch(18% 0.018 55 / 0.07);
@@ -831,7 +832,7 @@ a:hover {
      radius (16px) matches the SVG's inner cutout rx=16. */
   border: none;
   border-radius: 16px;
-  background: #F6EFE3; /* parchment — matches iframe internal bg */
+  background: var(--paper); /* matches iframe internal bg */
   transform: scale(1);
   transform-origin: center center;
   /* Force compositor layer so the scaled raster is redrawn at target size,
@@ -1052,72 +1053,6 @@ a:hover {
   animation-play-state: paused;
 }
 
-/* When SVG loads, hide placeholder */
-.hero-illustration:has(.hero-svg) .placeholder-art {
-  display: none;
-}
-
-
-/* ---------- CSS Placeholder Illustrations ---------- */
-
-.placeholder-art {
-  position: relative;
-  width: 100%;
-  max-width: 400px;
-  aspect-ratio: 4 / 3;
-}
-
-.placeholder-art--hero .shape {
-  position: absolute;
-  border-radius: 50%;
-}
-
-.placeholder-art--hero .shape:nth-child(1) {
-  width: 55%;
-  height: 65%;
-  background: var(--clay);
-  opacity: 0.2;
-  top: 10%;
-  left: 5%;
-}
-
-.placeholder-art--hero .shape:nth-child(2) {
-  width: 40%;
-  height: 50%;
-  background: var(--sage);
-  opacity: 0.25;
-  top: 25%;
-  left: 35%;
-}
-
-.placeholder-art--hero .shape:nth-child(3) {
-  width: 35%;
-  height: 45%;
-  background: var(--amber);
-  opacity: 0.2;
-  top: 5%;
-  right: 5%;
-}
-
-.placeholder-art--hero .shape:nth-child(4) {
-  width: 30%;
-  height: 40%;
-  background: var(--clay-pink);
-  opacity: 0.25;
-  bottom: 10%;
-  left: 25%;
-}
-
-.placeholder-art--hero .shape:nth-child(5) {
-  width: 25%;
-  height: 35%;
-  background: var(--moss);
-  opacity: 0.15;
-  bottom: 15%;
-  right: 15%;
-}
-
-
 
 /* ---------- Waitlist Form ---------- */
 
@@ -1172,6 +1107,11 @@ a:hover {
 .waitlist-form__input:focus {
   border-color: var(--ink);
   box-shadow: 0 0 0 3px oklch(18% 0.018 55 / 0.08);
+}
+
+.waitlist-form__input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .waitlist-form__input.has-error {
@@ -1417,10 +1357,6 @@ a:hover {
 .recognition__item.is-visible::before {
   color: var(--paper-on-dark-dim);
   transition: color 0.6s var(--ease-out-expo);
-}
-
-.recognition__item-icon {
-  display: none;
 }
 
 .recognition__item-title {
@@ -2071,39 +2007,6 @@ section.promise {
   background-color: var(--paper);
 }
 
-.how-it-works__illustration {
-  display: flex;
-  justify-content: center;
-  margin-top: var(--space-2xl);
-  opacity: 0;
-  transform: scale(0.85);
-  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.how-it-works__illustration.is-visible {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.how-it-works__illustration.is-visible .hero-illustration {
-  animation: illustRock 10s ease-in-out infinite;
-}
-
-@keyframes illustRock {
-  0%, 100% { transform: rotate(-3deg); }
-  50%      { transform: rotate(3deg); }
-}
-
-.how-it-works__illustration .hero-illustration {
-  max-width: 420px;
-  width: 100%;
-}
-
-/* Matisse illustration removed from this section — it's the hero's
-   signature element. The --compact variant is hidden via inline style
-   on the HTML element. CSS kept minimal for cleanup. */
-
 /* Matisse decorative figure — las-caminantes ("the walkers", two women).
    Centered background watermark, desktop >=1280px only. Full section
    height, centered on both axes for an ambient background vibe.
@@ -2173,21 +2076,6 @@ section.promise {
   padding-left: 0;
 }
 
-.step__ghost-number {
-  display: block;
-  font-family: var(--font-heading);
-  font-weight: 300;
-  font-style: italic;
-  font-size: var(--step-number);
-  line-height: 0.92;
-  letter-spacing: -0.04em;
-  color: var(--clay);
-  margin-bottom: calc(var(--space-sm) * -1);
-  font-variation-settings: 'opsz' 72;
-  font-feature-settings: 'lnum' 1;
-  opacity: 0.88;
-}
-
 .step__title {
   font-family: var(--font-heading);
   font-weight: 500;
@@ -2206,18 +2094,6 @@ section.promise {
   max-width: 52ch;
 }
 
-
-/* ---------- Shared: Section Subhead (Features intro, etc.) ---------- */
-
-.section__subhead {
-  font-family: var(--font-body);
-  font-size: var(--body-lg);
-  line-height: 1.65;
-  color: var(--ink-dim);
-  max-width: 58ch;
-  margin-top: calc(var(--space-lg) * -0.5);
-  margin-bottom: var(--space-2xl);
-}
 
 
 /* ---------- Features — Compact 3-Column Editorial Grid ---------- */
@@ -2240,13 +2116,6 @@ section.promise {
 
 .features .section__kicker {
   justify-content: center;
-}
-
-.features .section__subhead {
-  text-align: center;
-  margin-left: auto;
-  margin-right: auto;
-  margin-bottom: var(--space-2xl);
 }
 
 .steps--features {
@@ -2397,7 +2266,7 @@ section.promise {
 }
 
 .stat + .stat {
-  border-top: 1px solid rgba(246, 239, 227, 0.1);
+  border-top: 1px solid var(--paper-on-dark-hair);
 }
 
 .stat__number {
@@ -2464,8 +2333,7 @@ section.promise {
    left (la-nostalgica, column) + stats center + right (la-caminante, accent).
 
    Dark SVG fills (#302921 etc) on --footer-ink (oklch 22%) need
-   filter: invert to read as warm cream ghosts — same technique as
-   .figure-note--recognition.
+   filter: invert to read as warm cream ghosts.
 
    Each figure fades in via the .js-animate IO pattern but to a LOW
    target opacity (6–8%), not full opacity. Specificity of
@@ -2569,11 +2437,6 @@ section.promise {
 /* IO-paused off-viewport — observer in main.js toggles .is-offscreen */
 .social-proof__figure.is-offscreen img {
   animation-play-state: paused;
-}
-
-@keyframes spFigureDrift {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-10px); }
 }
 
 /* ─── Matisse Motion Vocabulary ─────────────────────────────────────────
@@ -2714,14 +2577,6 @@ section.promise {
   font-variation-settings: 'opsz' 24;
 }
 
-.cta-locality {
-  font-size: 14px;
-  color: var(--ink-mute);
-  margin-top: var(--space-3);
-  text-align: center;
-  letter-spacing: 0.01em;
-}
-
 /* ---------- GDPR Trust Badge ---------- */
 
 .form-trust {
@@ -2792,7 +2647,6 @@ section.promise {
 
 .form-success__add-another {
   display: inline-block;
-  margin-top: var(--space-md);
   padding: 0;
   font-family: var(--font-body);
   font-size: 15px;
@@ -2967,6 +2821,12 @@ section.promise {
   color: var(--paper-on-dark);
 }
 
+.footer__link:focus-visible {
+  outline: 3px double var(--paper-on-dark);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
 .footer__copyright {
   font-size: 12px;
   color: var(--paper-on-dark-mute);
@@ -3106,6 +2966,11 @@ section.promise {
 .legal-dialog__close:active {
   transform: scale(0.97);
   transition-duration: 80ms;
+}
+
+.legal-dialog__close:focus-visible {
+  outline: 3px double var(--ink);
+  outline-offset: 2px;
 }
 
 .legal-dialog__close i {
@@ -3278,7 +3143,7 @@ body::after {
      `translateZ(0)` is the layer-promotion trigger; `will-change` hints
      the browser to keep the layer around. */
   transform: translateZ(0);
-  will-change: opacity;
+  will-change: transform;
 }
 
 
@@ -3313,10 +3178,13 @@ body::after {
   gap: var(--space-sm);
 }
 
+/* Intentionally smaller than hero form (52px/16px) — compact for
+   fixed-bottom mobile bar, stays above thumb-zone minimum (44px). */
 .sticky-cta__input {
   flex: 1 1 0%;
   min-width: 0;
   height: 44px;
+  font-family: var(--font-body);
   font-size: 15px;
   padding: 10px 14px;
 }
@@ -3361,43 +3229,6 @@ body::after {
   transform: translateY(0);
 }
 
-
-/* === Figure Notes (recognition section) ===
-   Editorial margin illustration — desktop-only decorative figure.
-   Hidden on mobile/tablet (1280px+ only). */
-
-.figure-note {
-  display: none;
-  position: absolute;
-  z-index: 0;
-  pointer-events: none;
-  user-select: none;
-  height: auto;
-}
-
-@media (min-width: 1280px) {
-  .figure-note {
-    display: block;
-  }
-
-  .figure-note--recognition {
-    width: clamp(80px, 8vw, 130px);
-    top: 50%;
-    right: clamp(16px, 2.5vw, 48px);
-    transform: translateY(-50%);
-    filter: invert(1) sepia(0.1) brightness(0.95);
-  }
-  .js-loaded .figure-note.figure-note--recognition.is-visible {
-    opacity: 0.08;
-    transform: translateY(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .figure-note {
-    transition: none !important;
-  }
-}
 
 
 /* === Hero Illustration Figures ===
@@ -3534,16 +3365,7 @@ body::after {
 .js-loaded .hero__animation {
   opacity: 0;
   transform: translateY(40px) scale(0.95);
-  animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.6s forwards;
-}
-
-/* Illustration entrance is now handled by .js-animate scroll observer in How It Works */
-
-@keyframes heroIllustIn {
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
+  animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.3s forwards;
 }
 
 @keyframes fadeUp {
@@ -3664,10 +3486,6 @@ body::after {
     display: block;
   }
 
-  .how-it-works__illustration .hero-illustration {
-    max-width: 280px;
-  }
-
   /* Promise row icons shrink further on mobile: 72 → 60px. Keeps them
      as quiet ornament beside the heading at small viewports.
      transform: scale(0.3) shrinks the 200px iframe content to 60px
@@ -3690,13 +3508,6 @@ body::after {
   .btn {
     width: 100%;
     min-width: unset;
-  }
-}
-
-/* Very small screens: smaller illustration */
-@media (max-width: 374px) {
-  .how-it-works__illustration .hero-illustration {
-    max-width: 200px;
   }
 }
 
@@ -3934,10 +3745,6 @@ body::after {
     max-width: 560px;
   }
 
-  .how-it-works__illustration .hero-illustration {
-    max-width: 480px;
-  }
-
   /* Reset tablet promise-row centering — rows fill the grid's right column. */
   .promise__rows {
     max-width: none;
@@ -4016,9 +3823,6 @@ body::after {
     z-index: 1;
   }
 
-  .step__ghost-number {
-    text-align: center;
-  }
 
   .step__body {
     max-width: none;
@@ -4052,10 +3856,6 @@ body::after {
     align-items: flex-start;
   }
 
-  .cta__content .section__kicker--center {
-    justify-content: flex-start;
-  }
-
   .cta__content .section__title {
     margin-left: 0;
     margin-right: 0;
@@ -4077,9 +3877,6 @@ body::after {
     text-align: left;
   }
 
-  .cta__content .cta-locality {
-    text-align: left;
-  }
 
   /* Letter signature on desktop — right-aligned to close under the
      illustration column, completing the letter metaphor (content = letter

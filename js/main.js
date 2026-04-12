@@ -210,7 +210,7 @@
       heroAnimObserver.observe(heroAnimationEl);
     }
 
-    // Social proof Matisse figures — pause ambient spFigureDrift off-viewport
+    // Social proof Matisse figures — pause ambient matisseSway/matisseWeightShift off-viewport
     // so the compositor thread doesn't burn cycles translating things nobody sees.
     // Same pattern as heroSvgObserver: toggles .is-offscreen on each figure.
     var spFigures = document.querySelectorAll('.social-proof__figure');
@@ -521,7 +521,9 @@
       if (index === 0) dot.classList.add('is-active');
 
       dot.addEventListener('click', function (e) {
+        viewport.setAttribute('aria-live', 'polite');
         goTo(index);
+        setTimeout(function () { viewport.setAttribute('aria-live', 'off'); }, 1500);
         // Mouse clicks: the user deliberately navigated — resume
         // auto-advance.  Two things block canAdvance() at this point:
         //   1. Focus is on the dot → blur() releases it.
@@ -546,6 +548,8 @@
         else if (e.key === 'End') goTo(total - 1);
         else handled = false;
         if (handled) {
+          viewport.setAttribute('aria-live', 'polite');
+          setTimeout(function () { viewport.setAttribute('aria-live', 'off'); }, 1500);
           e.preventDefault();
           dotEls[current].focus();
         }
