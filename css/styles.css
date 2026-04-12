@@ -731,13 +731,21 @@ a:hover {
      aspect ratio keeps things tight without large centered gaps.
      Desktop (1024px+) switches to height-driven + scale(1.6) for the
      side-by-side layout — see the 1024px+ media query override. */
-  width: min(82vw, 320px);
+  width: min(90vw, 420px);
   height: auto;
   max-width: 100%;
   aspect-ratio: 3 / 4;
-  border: none;
-  border-radius: 0;
-  background: transparent;
+  /* Device bezel — warm charcoal (oklch 26%, hue 50° = brand-tinted
+     near-black). 6px border + 38px radius = premium phone frame.
+     Visible at all breakpoints — desktop renders at natural size
+     (no scale transform) inside the flex layout. */
+  border: 6px solid oklch(26% 0.015 50);
+  border-radius: 38px;
+  background: #F6EFE3; /* parchment — matches iframe internal bg */
+  box-shadow:
+    0 0 0 1px oklch(35% 0.010 50 / 0.15),
+    0 20px 60px rgba(44,36,25,0.15),
+    0 6px 16px rgba(44,36,25,0.08);
   transform: scale(1);
   transform-origin: center center;
   /* Force compositor layer so the scaled raster is redrawn at target size,
@@ -3707,9 +3715,8 @@ body::after {
        up. ~10svh of bottom padding removes about half the space that
        previously sat above the masthead, pulling "Afín App" closer to the
        navbar without losing the centered feel entirely.
-       overflow:hidden restored on desktop — the iframe scale(1.6) is
-       intentionally cropped at the section boundary. Mobile uses
-       overflow:visible so the unscaled iframe isn't clipped. */
+       overflow:hidden on desktop clips the ::after radial glow
+       at the section boundary. Mobile uses overflow:visible. */
     min-height: 100svh;
     padding-top: var(--navbar-height);
     padding-bottom: clamp(60px, 10svh, 140px);
@@ -3772,28 +3779,24 @@ body::after {
   }
 
   .hero__animation {
-    /* Rebalanced to 55% (from 60%) to match the wider 40% text column.
-       Still the dominant column — the iframe scale(1.6) makes the phone
-       mock the hero's visual center of gravity. flex-grow:1 means the
-       animation absorbs any leftover space after the text column + gap.
-       margin-left: -10% shifts the mockup leftward toward the text column
-       for tighter visual pairing. Overrides base `margin: 0 auto`. */
+    /* Phone mockup column — absorbs remaining space after the 40% text
+       column. The iframe inside renders at natural size with its own
+       border/radius/shadow (base rule), centered by the parent's
+       display:flex + justify-content:center. */
     flex: 1 1 55%;
     max-width: 100%;
-    margin-left: -10%;
   }
 
-  /* Desktop: height-driven + scale(1.6) for the side-by-side layout.
-     Height-capping prevents the iframe from pushing the hero past 100svh.
-     Scale reduced from 1.8 → 1.6 for more consistent visual cropping
-     across viewport heights (~65% visible at 1024vp vs the old ~55%)
-     and sharper text rendering at the lower magnification.
-     aspect-ratio 3/4 matches mobile base — consistent across breakpoints. */
+  /* Desktop: landscape device mockup — content inside the iframe is
+     laid out for wide proportions, so 4:3 landscape eliminates the
+     vertical white-space that a 3:4 portrait frame would create.
+     Width clamped 460–600px across 1024–1440+px viewports.
+     No transform — content renders at 1:1, border/radius visible. */
   .hero__animation iframe {
-    width: auto;
-    height: min(75svh, 900px);
-    aspect-ratio: 3 / 4;
-    transform: scale(1.6);
+    width: clamp(460px, 40vw, 600px);
+    height: auto;
+    aspect-ratio: 4 / 3;
+    transform: none;
   }
 
   .hero__subhead {
