@@ -3435,9 +3435,9 @@ body::after {
   /* --- Ronda (lower right) --- */
   .hero__figure--ronda {
     display: block;
-    width: 417px;
-    top: 62.9%;
-    left: 66.3%;
+    width: 341px;
+    top: 61.0%;
+    left: 32.8%;
   }
 
   .hero__figure--ronda.is-visible {
