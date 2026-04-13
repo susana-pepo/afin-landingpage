@@ -1193,6 +1193,14 @@
       if (successEl) {
         successEl.classList.add('is-visible');
 
+        // Redirect to the post-signup survey after a brief pause
+        // so the user sees the success confirmation before navigating.
+        if (status !== 'existing') {
+          setTimeout(function () {
+            window.location.href = 'https://form.jotform.com/261026207448049';
+          }, 1800);
+        }
+
         // "Add another email" — reset form so a second signup can happen
         var addBtn = successEl.querySelector('.form-success__add-another');
         if (addBtn) {
