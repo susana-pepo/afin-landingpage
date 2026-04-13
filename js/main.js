@@ -19,6 +19,9 @@
     if (CONFIG.ANALYTICS_ENDPOINT) {
       navigator.sendBeacon(CONFIG.ANALYTICS_ENDPOINT, JSON.stringify(payload));
     }
+    if (typeof umami !== 'undefined') {
+      umami.track(event, data);
+    }
     console.log('[Analytics]', event, payload);
   }
 
