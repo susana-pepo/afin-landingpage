@@ -57,7 +57,7 @@
   <script src="https://unpkg.com/@phosphor-icons/web@2.1.1" defer></script>
 
   <!-- Styles -->
-  <link rel="stylesheet" href="css/styles.css?v=22-figure-js-position">
+  <link rel="stylesheet" href="css/styles.css?v=30-unified-pill-form">
 </head>
 <body>
 
@@ -78,10 +78,15 @@
             </svg>
             <span data-i18n="nav_logo">Afín</span>
           </a>
-      <div class="lang-toggle" role="group" aria-label="Language">
-        <button class="lang-toggle__btn" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
-        <button class="lang-toggle__btn" data-lang="de" aria-pressed="false" aria-label="Deutsch">DE</button>
-        <button class="lang-toggle__btn" data-lang="es" aria-pressed="false" aria-label="Español">ES</button>
+      <div class="navbar__right">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button class="lang-toggle__btn" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+          <span class="lang-toggle__sep" aria-hidden="true">·</span>
+          <button class="lang-toggle__btn" data-lang="de" aria-pressed="false" aria-label="Deutsch">DE</button>
+          <span class="lang-toggle__sep" aria-hidden="true">·</span>
+          <button class="lang-toggle__btn" data-lang="es" aria-pressed="false" aria-label="Español">ES</button>
+        </div>
+        <a href="#cta" class="navbar__cta" data-i18n="nav_cta">Join waitlist</a>
       </div>
     </div>
   </nav>
@@ -116,6 +121,7 @@
                 <span class="hero__definition-pos" data-i18n="hero_definition_pos">adj.</span>
               </dt>
               <dd class="hero__definition-gloss"><strong class="hero__definition-emph" data-i18n="hero_definition_emph">Kindred</strong><span data-i18n="hero_definition_gloss">; of like mind. Connected by something deeper than distance.</span></dd>
+              <dd class="hero__definition-tagline" data-i18n="hero_definition_tagline">A friendship app for new mothers.</dd>
             </dl>
 
             <div class="hero__headline-wrap">
@@ -641,7 +647,9 @@
         <p class="footer__tagline" data-i18n="footer_tagline">Motherhood, accompanied.</p>
         <div class="lang-toggle" role="group" aria-label="Language (footer)">
           <button class="lang-toggle__btn" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+          <span class="lang-toggle__sep" aria-hidden="true">·</span>
           <button class="lang-toggle__btn" data-lang="de" aria-pressed="false" aria-label="Deutsch">DE</button>
+          <span class="lang-toggle__sep" aria-hidden="true">·</span>
           <button class="lang-toggle__btn" data-lang="es" aria-pressed="false" aria-label="Español">ES</button>
         </div>
         <p class="footer__made-in" data-i18n="footer_made_in">Made with &#9825; in Berlin</p>
@@ -653,8 +661,6 @@
         <p class="footer__copyright" data-i18n="footer_copyright">&copy; 2026 Afín. All rights reserved.</p>
       </div>
     </div>
-    <!-- Matisse figure — la-que-mira (right sentinel, mirrors la-caminante) -->
-    <img src="illustrations/la-que-mira.svg" class="footer__figure footer__figure--right" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </footer>
 
   <!-- ==================== LEGAL DIALOGS ==================== -->

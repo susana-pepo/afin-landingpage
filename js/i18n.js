@@ -22,6 +22,7 @@ const I18N = {
   en: {
     // Navbar
     nav_logo: 'Afín',
+    nav_cta: 'Join waitlist',
 
     // Hero
     hero_headline: 'Motherhood doesn\u2019t have to be this lonely.',
@@ -39,6 +40,7 @@ const I18N = {
     hero_definition_pos: 'adj.',
     hero_definition_emph: 'Kindred',
     hero_definition_gloss: '; of like mind. Connected by something deeper than distance.',
+    hero_definition_tagline: 'A friendship app for new mothers.',
 
     // Recognition
     recognition_title: 'Sound familiar?',
@@ -183,6 +185,7 @@ const I18N = {
 
   de: {
     nav_logo: 'Afín',
+    nav_cta: 'Warteliste',
 
     hero_headline: 'Muttersein muss nicht so einsam sein.',
     hero_body: 'Lass uns wieder zueinander finden, einen Tag nach dem anderen.',
@@ -197,6 +200,7 @@ const I18N = {
     hero_definition_pos: 'Adj.',
     hero_definition_emph: 'Verwandt',
     hero_definition_gloss: ', gleichgesinnt. Durch Wahlverwandtschaft verbunden.',
+    hero_definition_tagline: 'Eine Freundschafts-App f\u00FCr junge M\u00FCtter.',
 
     recognition_title: 'Kommt dir das bekannt vor?',
     recognition_card_1_title: 'Das leise Scrollen um zwei Uhr nachts',
@@ -329,6 +333,7 @@ const I18N = {
 
   es: {
     nav_logo: 'Afín',
+    nav_cta: 'Unirme',
 
     hero_headline: 'La maternidad no tiene que ser tan solitaria.',
     hero_body: 'Volvamos a encontrarnos, un d\u00EDa a la vez.',
@@ -343,6 +348,7 @@ const I18N = {
     hero_definition_pos: 'adj.',
     hero_definition_emph: 'Afines',
     hero_definition_gloss: ', no solo cercanas. Conectadas por afinidad, m\u00E1s all\u00E1 de la distancia.',
+    hero_definition_tagline: 'Una app de amistad para madres primerizas.',
 
     recognition_title: '\u00BFTe suena?',
     recognition_card_1_title: 'El scroll silencioso a las 2 de la madrugada',

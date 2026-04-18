@@ -321,44 +321,110 @@ a:hover {
 }
 
 
-/* ---------- Language Toggle ---------- */
-
-.lang-toggle {
+/* ---------- Navbar right group (lang toggle + CTA pill) ---------- */
+/* Wraps the language toggle and the "Join waitlist" CTA into a single right-
+   anchored group so the navbar's `justify-content: space-between` balances
+   logo (left) against the group (right). */
+.navbar__right {
   display: flex;
-  gap: var(--space-xs);
+  align-items: center;
+  gap: var(--space-lg);
 }
 
-.lang-toggle__btn {
+/* ---------- Navbar CTA (D2 partial — nav only) ----------
+   Ink-filled pill that warms to clay on hover. Adopts the proposal's
+   .nav__cta treatment, translated to Afín tokens. Press (80ms asymmetric
+   scale 0.97) + focus ring (double-outline) follow the locked motion rules
+   in .impeccable.md. Inherits no underline from the global `a` rule because
+   `text-decoration: none` is declared here (and reasserted on hover). */
+.navbar__cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 38px;
-  min-height: 38px;
-  padding: 0 var(--space-3);
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: 12px;
-  letter-spacing: 0.04em;
+  font-size: 14px;
+  line-height: 1;
+  padding: 10px 18px;
   border-radius: var(--radius-full);
-  border: 1px solid var(--ink-hair);
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast) ease,
+    color var(--transition-fast) ease,
+    transform var(--transition-fast) var(--ease-out-expo);
+}
+
+.navbar__cta:hover {
+  background: var(--clay);
+  color: var(--paper);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.navbar__cta:active {
+  transform: scale(0.97);
+  transition-duration: 80ms;
+}
+
+.navbar__cta:focus-visible {
+  /* Double ink outline sits outside the pill on the paper surround —
+     survives against either ink (default) or clay (hover) fill. */
+  outline: 3px double var(--ink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .navbar__right {
+    gap: var(--space-sm);
+  }
+  .navbar__cta {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+}
+
+
+/* ---------- Language Toggle — D3 (text + dot separators) ---------- */
+/* Editorial inline text instead of pill buttons. Small, muted by default;
+   ink + 600 weight when active (aria-pressed="true"); clay on hover.
+   Dot separators (.lang-toggle__sep) are decorative (aria-hidden) so
+   screen readers announce the three buttons as a group without the dots.
+   Replaces the 38×38 pill buttons we shipped earlier — the pills competed
+   visually with the .navbar__cta pill right next to them; text-only keeps
+   the CTA as the only pill in the navbar's right group. */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 0.04em;
+}
+
+.lang-toggle__btn {
   background: transparent;
-  color: var(--ink-dim);
+  border: none;
+  padding: 4px 6px;
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  color: var(--ink-mute);
   cursor: pointer;
   transition:
-    background-color 150ms ease,
-    color 150ms ease,
-    border-color 150ms ease,
-    transform 150ms var(--ease-out-expo);
+    color var(--transition-fast) ease,
+    transform var(--transition-fast) var(--ease-out-expo);
 }
 
 .lang-toggle__btn[aria-pressed="true"] {
-  background-color: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .lang-toggle__btn:hover:not([aria-pressed="true"]) {
-  border-color: var(--clay);
   color: var(--clay);
 }
 
@@ -369,7 +435,14 @@ a:hover {
 
 .lang-toggle__btn:focus-visible {
   outline: 2px solid var(--clay);
-  outline-offset: 2px;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.lang-toggle__sep {
+  color: var(--ink-mute);
+  user-select: none;
+  pointer-events: none;
 }
 
 
@@ -597,14 +670,19 @@ a:hover {
    as the second child of .hero__text. Clarifies what "Afín" means from the
    first frame — the Spanish word, its pronunciation, its part of speech,
    and the gloss. Typography mirrors real dictionary typesetting: Literata
-   (slightly bold) headword, Literata italic pronunciation + part-of-speech,
+   italic (bold) headword, Literata italic pronunciation + part-of-speech,
    Figtree body for the gloss. Headword and IPA are identical across locales;
-   pos + gloss are per-locale (i18n.js). No hairline rule — the size drop
-   from the ~90px app name to ~15px body is separation enough. */
+   pos + gloss are per-locale (i18n.js).
+   B3-modified (2026-04-18): bottom hairline only (top hairline was tried
+   and felt like too much editorial chrome stacked above "Afín App"; the
+   bottom rule alone closes the bracket cleanly and separates the dictionary
+   from the iframe below). Placement stays under .hero__app-name as
+   originally shipped — proposal's "move below H1" was explicitly skipped. */
 .hero__definition {
-  /* Pull the definition up against the app name. On mobile the parent grid
-     gap is smaller than the old flex gap, so the negative margin is gentler. */
-  margin-top: calc(var(--space-md) * -0.5);
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-xs);
+  padding: 0 0 var(--space-lg);
+  border-bottom: 1px solid var(--ink-hair);
   max-width: 56ch;
   display: flex;
   flex-direction: column;
@@ -612,12 +690,12 @@ a:hover {
      Desktop (1024px+) overrides to flex-start. */
   align-items: center;
   text-align: center;
-  gap: 0.35em;
+  gap: 0.4em;
   position: relative;
   z-index: 1;
   font-family: var(--font-body);
   font-size: clamp(1rem, 1.1vw, 1.0625rem);
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--ink-dim);
 }
 
@@ -633,9 +711,12 @@ a:hover {
 }
 
 .hero__definition-word {
+  /* B3-modified: italic + heavier weight + display-grade opsz for a
+     real dictionary-typeset feel (from the proposal's .hero__dict-word). */
   font-family: var(--font-heading);
-  font-weight: 560;
-  font-variation-settings: 'opsz' 18;
+  font-style: italic;
+  font-weight: 600;
+  font-variation-settings: 'opsz' 24;
   color: var(--ink);
   letter-spacing: 0.002em;
   font-feature-settings: 'ss01' 1;
@@ -677,6 +758,20 @@ a:hover {
   font-weight: 620;
   color: var(--ink);
   letter-spacing: 0.002em;
+}
+
+/* Tagline — "A friendship app for new mothers." sits as a small
+   meta line inside the dictionary bracket, between the gloss and the
+   lower hairline. Small caps + ink-mute so it reads as colophon-style
+   metadata, not part of the gloss sentence itself. */
+.hero__definition-tagline {
+  margin-top: 0.35em;
+  font-family: var(--font-body);
+  font-size: 0.75em;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
 }
 
 .hero__content {
@@ -1064,63 +1159,106 @@ a:hover {
   max-width: 420px;
 }
 
+/* Unified pill form (2026-04-18) — input and submit live inside ONE
+   outer pill container, adopted from the Landing-upgrade proposal's
+   .wl__row treatment. Previous design was two separate pills (bordered
+   input + standalone button below on mobile, beside on desktop). The
+   unified pill reads cleaner and makes the submit button feel like a
+   natural continuation of the input, not a secondary action.
+   Focus-within (not :focus) highlights the whole pill when the inside
+   input gains focus; :has() is used to propagate the .has-error state
+   from the inner input to the outer container without JS changes. */
 .waitlist-form__row {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
   width: 100%;
+  padding: 6px;
+  background: var(--paper-soft);
+  border: 1px solid var(--ink-hair);
+  border-radius: var(--radius-full);
+  box-shadow: inset 0 1px 2px oklch(18% 0.018 55 / 0.04);
+  transition:
+    border-color var(--transition-fast) ease,
+    box-shadow var(--transition-fast) ease;
 }
 
-/* Mobile: button stays at its natural width, centered in the form.
-   The .btn base is inline-flex but CSS blockifies it to flex inside a
-   flex parent, causing it to stretch. Explicit width + align-self fix. */
+.waitlist-form__row:hover {
+  border-color: var(--ink-soft);
+}
+
+.waitlist-form__row:focus-within {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px oklch(18% 0.018 55 / 0.08);
+}
+
+/* Propagate the inner input's .has-error class to the outer pill so the
+   whole container reads as errored, not just the text area. :has() support:
+   Chromium 105+, Safari 15.4+, Firefox 121+ — covers all modern targets. */
+.waitlist-form__row:has(.waitlist-form__input.has-error) {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px oklch(55% 0.180 25 / 0.10);
+}
+
+/* Button sits snug inside the pill on the right. Slightly shorter than the
+   top-level .btn min-height so the 6px pill padding + 44px button leaves
+   ~6px breathing room top/bottom inside the outer 56px pill. */
 .waitlist-form__row .btn {
   width: auto;
-  align-self: center;
+  flex-shrink: 0;
+  align-self: stretch;
+  min-width: auto;
+  min-height: 44px;
+  padding: 10px 22px;
+  font-size: 15px;
 }
 
 .waitlist-form__input {
-  width: 100%;
-  align-self: stretch; /* fill the row even when parent is align-items:center */
-  height: 52px;
-  padding: 14px 20px;
+  flex: 1;
+  min-width: 0;  /* allow shrinking inside flex — default is auto which overflows */
+  height: 44px;
+  padding: 10px 18px;
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1;
   color: var(--ink);
-  background: var(--paper-soft);
-  border: 1px solid var(--ink-hair);
-  border-radius: var(--radius-full);
+  /* Strip pill styling — the outer row carries bg/border/radius now. */
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
   outline: none;
-  box-shadow: inset 0 1px 2px oklch(18% 0.018 55 / 0.04);
-  transition: border-color var(--transition-fast) ease, box-shadow var(--transition-fast) ease;
 }
 
 .waitlist-form__input::placeholder {
   color: var(--ink-mute);
 }
 
-.waitlist-form__input:hover {
-  border-color: var(--ink-soft);
-}
-
-.waitlist-form__input:focus {
-  border-color: var(--ink);
-  box-shadow: 0 0 0 3px oklch(18% 0.018 55 / 0.08);
-}
-
+/* Inner input's own focus visuals are suppressed — the outer row's
+   focus-within state handles all the visual feedback. */
+.waitlist-form__input:focus,
 .waitlist-form__input:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
+  border: none;
+  box-shadow: none;
+  outline: none;
 }
 
 .waitlist-form__input.has-error {
-  border-color: var(--error);
-  box-shadow: 0 0 0 3px oklch(55% 0.180 25 / 0.10);
+  /* Visual state lives on .waitlist-form__row via :has() — input stays plain */
+  border: none;
+  box-shadow: none;
 }
 
-.waitlist-form__input.has-error:focus {
-  border-color: var(--error);
+/* Shake the WHOLE pill on error, not just the input inside it.
+   JS adds .shake to the input; :has() lifts the animation to the row
+   and the rule below suppresses the redundant inner shake. */
+.waitlist-form__row:has(.waitlist-form__input.shake) {
+  animation: shake 0.3s ease;
+}
+
+.waitlist-form__row .waitlist-form__input.shake {
+  animation: none;
 }
 
 /* Error reveal: the old approach was `transition: min-height` which never
@@ -1224,10 +1362,15 @@ a:hover {
   white-space: nowrap;
 }
 
+/* D2 (form CTA): ink-filled pill that warms to clay on hover — matches the
+   nav CTA pattern so the page has one button language, not two. Inverts
+   the previous clay default; the clay→ink change frees clay as a moment
+   (hover, app-name, hero accent) instead of a default state. Shadow stays
+   clay-tinted on hover because the button is clay-colored at that point. */
 .btn--primary {
-  background-color: var(--clay);
+  background-color: var(--ink);
   color: var(--paper);
-  box-shadow: var(--shadow-btn);
+  box-shadow: 0 2px 6px oklch(18% 0.018 55 / 0.18);
   position: relative;
   transition:
     background-color var(--transition-fast) ease,
@@ -1236,13 +1379,13 @@ a:hover {
 }
 
 .btn--primary:hover {
-  background-color: var(--clay-deep);
+  background-color: var(--clay);
   transform: translateY(-1px);
   box-shadow: var(--shadow-btn-hover);
 }
 
 .btn--primary:active {
-  background-color: var(--clay-darker);
+  background-color: var(--clay-deep);
   transform: scale(0.97);
   box-shadow: var(--shadow-sm);
   transition-duration: 80ms;
@@ -2736,30 +2879,12 @@ section.promise {
   75%      { transform: translateY(calc(-50% - 1px)) rotate(0.15deg); }
 }
 
-/* ---------- Footer — La Que Mira (right sentinel) ----------
-   Mirrors la-caminante on the right edge. Same filter/opacity/z-index
-   inherited from .footer__figure base. Mirrored sway (opposite rotation
-   direction, 22s vs 20s to prevent lockstep sync). */
-
-@media (min-width: 1024px) {
-  .footer__figure--right {
-    left: auto;
-    right: max(var(--space-lg), calc((100% - 1120px) / 2));
-    /* la-que-mira (1211×2519) is narrower than la-caminante (1505×2570),
-       so at the same width it renders ~22% taller. Scale width down by
-       the aspect-ratio ratio (0.4808/0.5856 ≈ 0.82) to match heights. */
-    width: clamp(81px, 7.4vw, 118px);
-    animation-name: matisseSwayFooterRight;
-    animation-duration: 22s;
-  }
-}
-
-@keyframes matisseSwayFooterRight {
-  0%, 100% { transform: translateY(-50%) rotate(0deg); }
-  25%      { transform: translateY(calc(-50% + 2px)) rotate(-0.4deg); }
-  50%      { transform: translateY(calc(-50% - 1px)) rotate(0.3deg); }
-  75%      { transform: translateY(calc(-50% + 1px)) rotate(-0.15deg); }
-}
+/* (Removed 2026-04-18) the right-side la-que-mira sentinel was retired —
+   user asked to keep only one Matisse figure in the footer; la-caminante
+   stays on the left. The .footer__figure--right class and its
+   matisseSwayFooterRight @keyframes are gone. If a second figure is ever
+   re-introduced, do it symmetrically with a different SVG so the two
+   sentinels don't read as duplicates. */
 
 .footer__content {
   display: flex;
@@ -2775,14 +2900,21 @@ section.promise {
   pointer-events: none;
 }
 
+/* Editorial signoff wordmark — upgraded (2026-04-18) to match the Landing-
+   upgrade proposal's footer scale. Amber is Afín's third accent token (after
+   clay and sage), used sparingly for highlights — the footer wordmark is the
+   one moment it earns a full type treatment. Pairs with the clay hero
+   "Afín App": both warm accents, different notes (clay = terracotta letter
+   opening, amber = warm dusk signoff). */
 .footer__wordmark {
   font-family: var(--font-heading);
   font-weight: 500;
-  font-size: 28px;
-  color: var(--paper-on-dark);
-  margin-bottom: calc(var(--space-xs) * -1);
-  letter-spacing: -0.02em;
-  font-variation-settings: 'opsz' 36;
+  font-size: clamp(3rem, 5.2vw, 4.5rem);
+  line-height: 1;
+  color: var(--amber);
+  margin-bottom: var(--space-sm);
+  letter-spacing: -0.03em;
+  font-variation-settings: 'opsz' 72;
 }
 
 .footer__tagline {
@@ -2833,21 +2965,27 @@ section.promise {
   letter-spacing: 0.02em;
 }
 
-/* Footer language toggle on dark background */
+/* Footer language toggle on dark footer-ink ground. D3 text-only variant —
+   muted paper default, full paper when active, clay-pink on hover (warm +
+   visible against the dark). Dots inherit muted paper. */
+.footer .lang-toggle {
+  color: var(--paper-on-dark-mute);
+}
+
 .footer .lang-toggle__btn {
-  border-color: var(--paper-on-dark-hair);
-  color: var(--paper-on-dark-dim);
+  color: var(--paper-on-dark-mute);
 }
 
 .footer .lang-toggle__btn[aria-pressed="true"] {
-  background-color: var(--paper-on-dark-hair);
   color: var(--paper-on-dark);
-  border-color: var(--paper-on-dark-hair);
 }
 
 .footer .lang-toggle__btn:hover:not([aria-pressed="true"]) {
-  border-color: var(--paper-on-dark-mute);
-  color: var(--paper-on-dark);
+  color: var(--clay-pink);
+}
+
+.footer .lang-toggle__sep {
+  color: var(--paper-on-dark-mute);
 }
 
 
